@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wiki do Super Amigos</title>
+<meta name="description" content="Tudo do modpack Super Amigos: itens, receitas, criaturas, chefes, estruturas, biomas, encantamentos e mecânicas.">
+<meta name="theme-color" content="#fbfcf8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%235a381f'/%3E%3Cpath d='M4 4h3v8H4zM9 4h3v3H9zM9 9h3v3H9z' fill='%23ffe39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=National+Park:wght@600..800&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/superamigos/wiki/wiki.css">
+<script>try{const t=JSON.parse(localStorage.getItem("tema"));if(t)document.documentElement.dataset.theme=t}catch{}if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+</head>
+<body>
+<a class="pula" href="#conteudo">Pular pro conteúdo</a>
+<header class="barra">
+ <div class="barra-in">
+  <a class="logo" href="/superamigos/wiki/" aria-label="Wiki, página inicial"><span class="selo" aria-hidden="true"></span><span>Wiki <b>Super Amigos</b></span></a>
+  <form class="busca" id="busca-topo" role="search" action="/superamigos/wiki/busca">
+   <svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+   <input type="search" name="q" id="q-topo" placeholder="Buscar item, bicho, chefe, estrutura..." aria-label="Buscar na wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug-topo" aria-autocomplete="list">
+   <kbd class="atalho" aria-hidden="true">/</kbd>
+   <div class="sug" id="sug-topo" role="listbox" aria-label="Sugestões"></div>
+  </form>
+  <nav class="links" aria-label="Seções">
+   <a href="/superamigos/wiki/categoria/criaturas">Criaturas</a><a href="/superamigos/wiki/categoria/estruturas">Estruturas</a><a href="/superamigos/wiki/categoria/itens">Itens</a><a href="/superamigos/" class="fora">Manual</a>
+  </nav>
+  <button type="button" class="ico" id="tema" aria-label="Trocar tema"></button>
+ </div>
+</header>
+<main id="conteudo" tabindex="-1"><div class="carregando" role="status"><span></span>Abrindo a wiki...</div></main>
+<footer class="pe">
+ <p>Wiki do modpack Super Amigos. Receitas, saques e criaturas lidos direto dos arquivos dos mods desta versão. Feita pra quem só conhece o Minecraft normal.</p>
+ <p><a href="/superamigos/">Manual do Explorador</a> · <a href="/superamigos/#baixar">Baixar o launcher</a> · <a href="/superamigos/wiki/aleatoria" data-aleatoria>Página aleatória</a></p>
+</footer>
+<div class="dica" id="dica" role="tooltip"></div>
+<script src="/superamigos/conteudo.js"></script>
+<script src="/superamigos/wiki/textos.js"></script>
+<script src="/superamigos/wiki/wiki.js"></script>
+</body>
+</html>

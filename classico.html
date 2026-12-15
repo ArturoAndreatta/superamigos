@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do Explorador, versão clássica</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE8klEQVR42u2bb2jVVRjHv7etQqN5iW3ioots/kO0zLXAFwmSYzAzmDKmQrG6DWqJYAamIGMVugXLirGCOWYaluyFLyxBFDZ6EzhbWzNptcLdULnTF/OahKncXvzuszqP5/zOc35zknieN/ee8/tz7+X7Oc+/87sxGKy96aUsALy59W1l/mrmCgDgQFcnwmxz88EY7gF7APe5xVwJiGr/V3LuewLyXRV8tGCWMv/qptdDrzu+5BcAwNAr3QCAl5MNyvHr1yaUcd2G2iwApNOXlPm+3r5pIcf7ANOBTOrb7H8V/2nwNACg7YN9oUqbrLZoIQCg59KIMv/0uT+U8byK1cp4TUklAKDk8YQyP3t2kegHHv6qR0/01T89AaEEZCeGsmFrXao4NyKAlM9MDAMACuJLFQI4KTYjH0P28CPxUF+zr7PbE+AUBWyKm5Qf7T+pjMtyimcwrL2ezs9/Zi4A4OblW6LPLT/6mjI+9uweAECidL6WCB8FXAkwGffiA4Nc2WHRfbgvqInNAwAcKRxVSMgvzAu9D13X2d8FAHivtMXnAU4EUA1gUzpjWct3/IsalCfFTbbr8DsBCXUqCTs+PBLzBEh8ANUApPjdsjmJgkDhVM4XZEe1itO8lAjvA6JGAfLO003Cc+vXiUhwNZ4JegJMBFC9TmufrLXxSwDA9o6N00ICEWbzCRhT53mmSHmD1Bd4AkxrhefOF86nAAA/zH1Cmx9MlQi+9rl1jA2I7kNEEAlkDbkOU/f+LzwBoQRQLy5RGleIqB9q196AiIhKwvLKreQFROf/dfbv0OMPFuc5VZGeAD5B9XPq91+dbkQklA0eE3n7f9e8XvmLqYzq/ZnCN8b1CvN5Ot8TYCOAqkDqAhMJi9prtNWYaY2ZMkZbnJd6f1s/gBNAY+oit+3vjXkCXGoBqfK8X2Dr/JiM1r4pvtvM5CN8T9CVAF49TebWRfpurzS3p/lvupoBAGuSTVrlqeozxX2bdyfrrW/z1aCIAL5r+/7XLWp3ltfhub790tPnpvQFPvm+32ltQ7gvcWj8rDbD9QSYCOD7/nxvzhR/eXVImaCtg0THbZmbVPkt5RXKeBMWK2NeBXoCTFGAd4Jc4/Fvy6pFNcEkGTNVpW2ZnjQfaKhIip4j8ATclnt/t1u7pihO90C2by8lYdGF48H5xdWRlOe70SOfBwQn24pCM0BPABFg2guEoSu7JVHhFL+lRqSMrV6rzUB5j4+IoGhVi4WhGS2vAj0B3AdcvjjmdCH5CBsJPB8g32DKL6T9fH4dkVCFBfB7g1EIMOXKU13TiMv6+Kb4L90LrDqzQFT/ewI4AXUbatWZtNsN+BOgk50hJsDPJVXBm3F954Zee4pHRBkh2fN9ZYiyK+wJIAL4Wkk+2QgA6PqxA5Le3cCJvYHylq6vSfEZix+C5Kkv7gtsypO1tO71BIQSwHeD6ZWTwBWX9vtPzSwJCECek+KmKGBT/uPPWn0eECkP4N6SSGhcsTOYWJE7UHddOT+dPqNc98buJUrGR8pLvTp/Guy2zHAV6yv0qqUM72x5AhDx/wJ73qoJrRLXvviC0nGJmklWn9oh8vq2GuGjhk/1PzD+VMwTEIWAqLatflUoOVWVK4O8YXm54mtc1y6ET7gWJFZ6Au4qAdNFTtO7zaGkmLrZnoB7hYA7RU7hY3Ht/wI8AQb7B8evBXGlOAZKAAAAAElFTkSuQmCC">
+<meta name="claude:search" content="Manual de jogador de um modpack de Minecraft vanilla+: o que dá pra fazer no mundo, chefes e como chamar cada um, bichos, combate, coleta, comida, mochila e teclas, organizado por jogabilidade. Cada item vira um chip clicável que abre a receita, com busca em todos os itens. Visual com ícones de itens no estilo do jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, manual de jogo pra ler com calma, tom de amigo explicando
+   IDEA o livro de instruções do jogo, ilustrado com as texturas reais do seu pack; cada item é clicável como numa wiki
+   PICTURE diorama em blocos de verdade (grama, terra, pedra, árvore) com o horizonte sumindo na névoa
+   COLOUR céu de fim de tarde, chão branco (noite: ardósia), interface cinza de inventário nos slots e modal
+   TYPE Pixelify Sans em títulos e números, IBM Plex Sans no texto
+   LAYOUT cena larga no topo, faixa de capítulos com ícones, capítulos com vitrine de slots, inventário criativo no fim */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141619);--ink:light-dark(#1b1d20,#e8e9eb);--mute:light-dark(#5b616a,#a3a9b1);--line:light-dark(#e6e8eb,#272b30);--soft:light-dark(#f5f6f7,#1b1e22);--gui:#c6c6c6;--slot:#8b8b8b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans","IBM Plex Sans",monospace;font-weight:700}
+kbd{font:600 14px/1 "IBM Plex Sans",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:3px 7px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.ic{display:inline-block;width:var(--z,32px);height:var(--z,32px);background:url(atlas.png) no-repeat;background-size:calc(var(--z,32px)*48) auto;background-position:calc(var(--x)*var(--z,32px)*-1) calc(var(--y)*var(--z,32px)*-1);image-rendering:pixelated;flex:none}
+.ic.none{background:repeating-conic-gradient(#b0b0b0 0 25%,#8b8b8b 0 50%) 0 0/50% 50%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.volta{background:#2a1d24;color:#fff4e6;font:500 16px/1.4 "IBM Plex Sans",sans-serif}
+.volta div{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.volta a{color:#ffe39a;font-weight:600;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<div class="volta"><div><span>Este é o manual clássico.</span><a href="index.html">Ir pro manual novo</a></div></div>
+
+<style>
+.hero{position:relative;height:clamp(400px,60vh,580px);overflow:hidden;background:linear-gradient(#f2b48a,#f7d4a6 55%,#f9e3c0)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero .t{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.02;margin:0 0 12px;color:#2a1d24;max-width:12ch;text-wrap:balance}
+.hero p{margin:0;max-width:42ch;color:#4a3640;font-size:17px}
+.hero .go{display:inline-flex;gap:10px;align-items:center;margin-top:18px;background:#2a1d24;color:#fff4e6;border:0;border-radius:6px;padding:10px 16px 10px 12px;font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;min-height:44px}
+.hero .go:hover{background:#43303a}
+</style>
+<header class="hero">
+ <canvas id="scene" aria-hidden="true"></canvas>
+ <div class="t">
+  <h1>O que dá pra fazer nesse mundo</h1>
+  <p>Manual de jogador do seu modpack. Clica em qualquer item com ícone pra ver como se faz, igual na wiki.</p>
+  <a class="go" href="#inventario"><i class="ic" data-i="minecraft:crafting_table" style="--z:24px"></i>Abrir o inventário de itens novos</a>
+ </div>
+</header>
+
+<style>
+.join{max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.join h2{font-size:28px;line-height:1.1;margin:0}
+.join p{margin:6px 0 0;color:var(--mute);font-size:16px;max-width:46ch}
+.join .hd{display:flex;gap:14px;align-items:center}
+.sig{display:flex;align-items:flex-end;gap:3px;height:28px;flex:none}
+.sig i{width:5px;height:calc(6px + var(--n)*5.5px);background:var(--line);transition:background .3s cubic-bezier(.2,0,0,1) calc(var(--n)*45ms)}
+.join[data-s=on] .sig i{background:#4f9a2f}
+.join[data-s=wait] .sig i{animation:sig 1.2s calc(var(--n)*.12s) infinite}
+@keyframes sig{40%{background:var(--slot)}}
+.ipw{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,0,0,1),opacity .2s,visibility 0s .32s}
+.join[data-s=on] .ipw{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
+.ipw>div{overflow:hidden}
+.ip{display:flex;width:100%;max-width:480px;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 4px;padding:0 0 0 14px;min-height:50px;border:2px solid;border-color:#373737 #fff #fff #373737;background:#666;color:#fff;cursor:pointer;text-align:left;transition:filter .15s,transform .12s}
+.ip:hover{filter:brightness(1.07)}.ip:active{transform:scale(.985)}
+.ip code{font:600 16px/1.3 "IBM Plex Sans",sans-serif;overflow-wrap:anywhere;padding:8px 0;text-shadow:0 1px 0 #3f3f3f}
+.ip span{flex:none;align-self:stretch;display:grid;place-items:center;min-width:96px;background:#2a1d24;font:600 15px "IBM Plex Sans",sans-serif;transition:background .2s}
+.ip.ok span{background:#3c7a22}
+.join .dl{display:inline-flex;gap:10px;align-items:center;margin-top:16px;background:#2a1d24;color:#fff4e6;border-radius:6px;padding:10px 18px 10px 12px;font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;min-height:50px;transition:background .2s,transform .12s}
+:root .join .dl{border:1px solid light-dark(transparent,#4a3a43)}
+.join .dl:hover{background:#43303a}.join .dl:active{transform:scale(.985)}
+.join details{border-top:1px solid var(--line);interpolate-size:allow-keywords}
+.join details:first-of-type{margin-top:22px}
+.join summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between}
+.join summary::-webkit-details-marker{display:none}
+.join summary::after{content:"+";font:700 20px/1 "Pixelify Sans",monospace;color:var(--mute);transition:rotate .25s cubic-bezier(.2,0,0,1)}
+.join details[open] summary::after{rotate:45deg}
+.join details::details-content{height:0;overflow:clip;opacity:0;transition:height .28s cubic-bezier(.2,0,0,1),opacity .2s,content-visibility .28s allow-discrete}
+.join details[open]::details-content{height:auto;opacity:1}
+.join details :is(ol,ul){margin:0;padding:0 0 16px 22px;font-size:16px}
+.join li{margin:5px 0}
+.join li.ant{list-style:none;margin:14px 0 0 -22px;font-weight:600}.join .ant ul{padding-bottom:0;font-weight:400}
+.join :is(button,a,summary):focus-visible{outline:3px solid #7aa7e0;outline-offset:2px}
+@media(max-width:800px){.join{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="join" id="jogar" data-s="wait">
+ <div>
+  <div class="hd"><div class="sig" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div><h2 id="svt" role="status">Vendo o server</h2></div>
+  <p id="svd">Um instante.</p>
+  <div class="ipw"><div><button class="ip" id="ip" type="button" aria-label="Copiar o endereço do server"><code></code><span aria-live="polite">Copiar</span></button><p>No jogo: Multijogador, Conexão direta, e cola o endereço.</p></div></div>
+ </div>
+ <div id="baixar">
+  <h2 id="pkt">Modpack</h2>
+  <p id="pkd">O launcher atualiza o modpack sozinho e entra no server num clique.</p>
+  <a class="dl" id="dl" href="https://superamigos-launcher.notificacoes-push.workers.dev/Super-Amigos.zip"><i class="ic" data-i="minecraft:diamond_pickaxe" style="--z:24px"></i><span>Baixar o launcher</span></a>
+  <details><summary>Como instalar</summary><ol><li>Extrai o zip e abre o <b>Instalar Super Amigos.exe</b>. Se o Windows avisar, clica em Mais informações e Executar assim mesmo.</li><li>O launcher abre sozinho e fica na área de trabalho. Se faltar o <a href="https://modrinth.com/app" target="_blank" rel="noopener">app Modrinth</a> ou a sua conta do Minecraft, ele mostra o que fazer.</li><li>Já tem o modpack no app? Ele acha a sua instância e atualiza nela mesma: mapa, pontos, prints e ajustes ficam. Se não tem, ele instala<span id="pkm"></span>.</li><li>Daí pra frente é abrir e clicar em Jogar. Ele atualiza tudo sozinho e entra direto no server.</li></ol></details>
+  <details><summary>Sem o launcher</summary><ol><li>Baixa o <a id="mrp" href="https://arturoandreatta.github.io/superamigos/#baixar">arquivo .mrpack</a>. No app Modrinth, cria uma instância nova e escolhe importar de arquivo.</li><li>Nas opções da instância, em Java e memória, põe 8192 MB.</li><li>Cada versão nova entra como outra instância. Pra levar o mapa explorado, copia a pasta <b>xaero</b> da antiga pra nova.</li></ol></details>
+  <details id="nov" hidden><summary>O que mudou</summary><ul></ul></details>
+ </div>
+</section>
+
+<style>
+.toc{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .in{padding:8px max(3vw,12px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;--fl:0px;--fr:0px;mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.toc .in::-webkit-scrollbar{display:none}
+.toc .in>:first-child{margin-left:auto}.toc .in>:last-child{margin-right:auto}
+.toc .in.fl{--fl:56px}.toc .in.fr{--fr:56px}
+.toc .sc{position:absolute;top:50%;z-index:2;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px/1 "IBM Plex Sans",sans-serif;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,background .2s}
+.toc .sc:hover{background:var(--soft)}
+.toc .sc.l{left:8px}.toc .sc.r{right:8px}
+.toc .sc.vis{opacity:1;pointer-events:auto}
+@media(hover:none){.toc .sc{display:none}}
+.toc a{flex:none;display:flex;gap:8px;align-items:center;padding:6px 12px 6px 8px;border-radius:20px;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;min-height:42px;transition:background .2s,color .2s}
+.toc a:hover,.toc a.on{background:var(--soft);color:var(--ink)}
+.toc .grp{flex:none;align-self:center;font:500 11px/1 "Pixelify Sans",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:0 4px 0 14px;border-left:1px solid var(--line);margin-left:6px}
+.toc .grp:first-child{border-left:0;margin-left:0;padding-left:4px}
+</style>
+<nav class="toc" aria-label="Capítulos"><div class="in" id="toc"></div></nav>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.ch{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.side{position:sticky;top:80px;align-self:start}
+.badge{width:84px;height:84px;display:grid;place-items:center;background:var(--gui);border:3px solid;border-color:#fff #555 #555 #fff;margin-bottom:14px;box-shadow:0 6px 0 -2px color-mix(in srgb,var(--c) 70%,transparent)}
+.side .n{font:700 15px "Pixelify Sans",monospace;color:var(--c)}
+.side h2{font-size:clamp(28px,3vw,36px);line-height:1.05;margin:4px 0 0;text-wrap:balance}
+.intro{font-size:19px;line-height:1.55;margin:0 0 18px;max-width:62ch}
+.strip{display:flex;flex-wrap:wrap;gap:0;background:var(--gui);border:3px solid;border-color:#fff #555 #555 #fff;padding:6px;width:max-content;max-width:100%;margin:0 0 28px}
+.slot{width:44px;height:44px;display:grid;place-items:center;background:var(--slot);border:2px solid;border-color:#373737 #fff #fff #373737;cursor:pointer;position:relative;padding:0}
+.slot:hover,.slot:focus-visible{background:#a5a5a5;outline:none}
+.slot .ct{position:absolute;right:2px;bottom:1px;font:600 15px/1 "IBM Plex Sans",sans-serif;color:#fff;text-shadow:1px 1px 0 #2b2b2b,2px 2px 0 #3f3f3f}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px}
+.it h3{font:600 18px/1.35 "IBM Plex Sans",sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.it h3::before{content:"";width:9px;height:9px;flex:none;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);transform:translateY(-1px)}
+.it p{margin:0;color:var(--mute);font-size:16px}
+.it .how{margin-top:8px;font-size:15px;color:var(--ink)}
+.it .warn{margin-top:8px;font-size:14px;color:light-dark(#a3261c,#ff8a7d)}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:-4px;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--c,#888) 12%,transparent);border:0;border-bottom:1.5px dotted color-mix(in srgb,var(--ink) 45%,transparent);border-radius:4px 4px 0 0;padding:1px 5px 1px 3px;cursor:pointer;line-height:1.3}
+.chip:hover{background:color-mix(in srgb,var(--c,#888) 26%,transparent)}
+.chip .ic{--z:20px}
+.tip{grid-column:1/-1;background:color-mix(in srgb,var(--c) 12%,var(--bg));border-radius:8px;padding:16px 18px;font-size:16px}
+.tip b{font-family:"Pixelify Sans",monospace;margin-right:6px}
+.it a{color:var(--ink);text-underline-offset:3px}
+.runes{background:var(--gui);border:3px solid;border-color:#fff #555 #555 #fff;padding:12px 14px;margin:0 0 32px;color:#2b2b2b}
+.rtop{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.rtop p{margin:0;font-size:16px;font-weight:600}
+.rsw{display:flex}
+.rsw button{display:flex;gap:6px;align-items:center;font:600 14px "IBM Plex Sans",sans-serif;color:#2b2b2b;background:#a0a0a0;border:2px solid;border-color:#dcdcdc #555 #555 #dcdcdc;padding:6px 12px 6px 8px;min-height:44px;cursor:pointer;transition:background .18s ease-out,transform .12s ease-out}
+.rsw button:hover{background:#b4b4b4}.rsw button:active{transform:scale(.97)}
+.rsw button[aria-pressed=true]{background:#e6e6e6;border-color:#555 #fff #fff #555}
+.rsw button:focus-visible{outline:2px solid #2b2b2b;outline-offset:2px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 226px 226px;gap:12px 24px;align-items:start;padding:14px 0;border-top:2px solid #a9a9a9}
+.rname{align-self:center}
+.rname b{display:block;font:700 18px/1.2 "Pixelify Sans",monospace}.rname span{font-size:14px;color:#444}
+.rmat .rs{display:flex;align-items:center;gap:6px}
+.rmat .plus{font:700 20px/1 "IBM Plex Sans",sans-serif;color:#444}
+.rmat .arrow{transform:scale(.8);margin:0 -2px}
+.rmat p{margin:6px 0 0;font-size:14px;line-height:1.35;color:#333}
+.slot[data-cyc] .ic{animation:swap .22s ease-out}
+@keyframes swap{from{opacity:.25}}
+.slot.big .ct{font-size:18px}
+.ct.bump{animation:bump .22s cubic-bezier(.23,1,.32,1)}
+@keyframes bump{from{transform:translateY(-5px);opacity:.2}}
+@media(max-width:1100px){.rrow{grid-template-columns:repeat(2,minmax(0,1fr))}.rname{grid-column:1/-1}}
+@media(max-width:640px){.rrow{grid-template-columns:minmax(0,1fr)}}
+.rrow.fish{grid-template-columns:auto minmax(0,1fr) 190px;gap:6px 14px;align-items:center;padding:9px 0}.fish .rname{grid-column:auto}.bait{display:flex;align-items:center;gap:10px;font-size:14px;color:#444}
+@media(max-width:640px){.rrow.fish{grid-template-columns:auto minmax(0,1fr)}.bait{grid-column:2}}
+.sk{background:var(--gui);border:3px solid;border-color:#fff #555 #555 #fff;padding:12px 14px 16px;margin:32px 0 0;color:#2b2b2b}
+.skt{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.skt button{display:flex;gap:6px;align-items:center;font:600 14px "IBM Plex Sans",sans-serif;color:#2b2b2b;background:#a0a0a0;border:2px solid;border-color:#dcdcdc #555 #555 #dcdcdc;padding:6px 12px 6px 8px;min-height:44px;cursor:pointer;transition:background .18s ease-out,transform .12s ease-out}
+.skt button:hover{background:#b4b4b4}.skt button:active{transform:scale(.97)}
+.skt button[aria-selected=true]{background:#e6e6e6;border-color:#555 #fff #fff #555}
+.skt button:focus-visible{outline:2px solid #2b2b2b;outline-offset:2px}
+.skb.in>*{animation:skin .26s cubic-bezier(.23,1,.32,1) both}
+.skb.in>:nth-child(2){animation-delay:.04s}.skb.in>:nth-child(3){animation-delay:.08s}.skb.in>:nth-child(n+4){animation-delay:.12s}
+@keyframes skin{from{opacity:0;transform:translateY(8px)}}
+.sn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.sn .slot,.sn .slot:hover{cursor:default;background:var(--slot)}
+.sn b{display:block;font-size:16px;line-height:1.3}
+.sk .en{font:400 13px/1.3 "IBM Plex Sans",sans-serif;color:#555;white-space:nowrap}
+.sn p{margin:2px 0 0;font-size:15px;line-height:1.45;color:#3a3a3a}
+.sn small{display:block;margin-top:3px;font-size:13px;color:#555}
+.fl{border-top:2px solid #a9a9a9;margin-top:16px;padding-top:14px}
+.fl h3{font-size:20px;line-height:1.1;margin:0 0 12px}
+.fl h4{font:600 14px/1.3 "IBM Plex Sans",sans-serif;color:#444;margin:16px 0 8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.box{background:#d6d6d6;border:2px solid;border-color:#8b8b8b #fff #fff #8b8b8b;padding:12px}
+.box>.nm{font:700 17px/1.2 "Pixelify Sans",monospace;margin:0 0 10px}
+.box .sub{font-size:14px;font-weight:600;color:#444;margin:14px 0 8px}
+.box .sn+.sn{margin-top:12px}
+.altar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:var(--gui);border:3px solid;border-color:#fff #555 #555 #fff;padding:16px;margin:32px 0 0;color:#2b2b2b}
+.altar h3{margin:0 0 4px;font-size:20px}.altar p{margin:0 0 12px;font-size:15px}
+.altar .lay{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.altar figure{margin:0}.altar figcaption{font-size:14px;margin-top:6px}
+.altar .pl{display:grid;grid-template-columns:repeat(var(--n),max-content);gap:1px;background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;padding:3px;width:max-content}
+.altar .pl>*{width:calc(var(--z) + 2px);height:calc(var(--z) + 2px);padding:1px;border:0;background:#0001;display:grid;place-items:center}
+.altar .pl button{cursor:pointer;transition:background .15s ease-out}.altar .pl button:hover,.altar .pl button:focus-visible{background:#fff8;outline:0}
+@media(max-width:1000px){.two,.altar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;gap:16px;align-items:center}.badge{width:64px;height:64px;margin:0}}
+@media(max-width:640px){.items{grid-template-columns:minmax(0,1fr);gap:22px}.intro{font-size:17px}body{font-size:16px}.slot{width:40px;height:40px}}
+</style>
+<main id="book"></main>
+
+<style>
+.inv{background:light-dark(#e9e3d6,#211d17);border-top:1px solid var(--line)}
+.inv .in{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.inv h2{font-size:clamp(28px,3vw,36px);margin:0 0 6px}
+.inv .lede{color:var(--mute);margin:0 0 20px;max-width:64ch}
+.panel{background:var(--gui);border:3px solid;border-color:#fff #555 #555 #fff;padding:12px;color:#3f3f3f}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tab{font:600 14px "IBM Plex Sans",sans-serif;background:#a0a0a0;color:#2b2b2b;border:2px solid;border-color:#dcdcdc #555 #555 #dcdcdc;padding:6px 10px 6px 6px;display:flex;gap:6px;align-items:center;cursor:pointer;min-height:40px}
+.tab[aria-pressed=true]{background:var(--gui);border-bottom-color:var(--gui)}
+.tab .ic{--z:24px}
+.srch{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.srch input{font:16px "IBM Plex Sans",sans-serif;background:#000;color:#fff;border:2px solid;border-color:#373737 #fff #fff #373737;padding:8px 10px;width:min(100%,320px);min-height:42px}
+.srch span{font-size:14px;color:#3f3f3f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:0;max-height:min(62vh,560px);overflow:auto;padding:2px;background:#8b8b8b33}
+.empty{padding:20px;color:#3f3f3f}
+</style>
+<section class="inv" id="inventario"><div class="in">
+ <h2>Inventário dos itens novos</h2>
+ <p class="lede">Todos os itens que o pack adiciona, com a textura que você vê no jogo. Passa o mouse pra ver o nome e pra que serve, e clica pra abrir a receita.</p>
+ <div class="panel">
+  <div class="tabs" id="tabs"></div>
+  <div class="srch"><input id="q" type="search" placeholder="Nome em português ou inglês, ou uso" aria-label="Buscar item por nome em português, inglês ou pelo uso"><span id="cnt"></span></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</div></section>
+
+<style>
+.keys{background:var(--soft)}
+.keys .in{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.keys h2{font-size:clamp(28px,3vw,36px);margin:0 0 6px}
+.keys .lede{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.k{display:grid;grid-template-columns:minmax(4.6em,max-content) minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:8px;padding:12px 14px;font-size:15px}
+.end{font-size:14px;color:var(--mute);max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px}
+.end a{color:inherit}
+</style>
+<section class="keys" id="teclas"><div class="in">
+ <h2>Cola de teclas</h2>
+ <p class="lede">Tudo num lugar só, sem nenhuma tecla brigando. Dá pra trocar qualquer uma em Opções &gt; Controles.</p>
+ <div class="kg" id="kg"></div>
+</div></section>
+<p class="end">Montado a partir da sua instância "Distant Horizons" (Minecraft 26.3, Fabric) em 06/12/2026, com as receitas, nomes e texturas tirados direto dos arquivos dos mods.</p>
+
+<style>
+.tt{position:fixed;z-index:50;pointer-events:none;background:#100010f0;color:#fff;border:2px solid #25015b;outline:1px solid #100010;padding:5px 8px;font:500 15px/1.3 "Pixelify Sans",monospace;max-width:280px;display:none}
+.tt small{display:block;color:#a8a8a8;font-size:13px}
+.tt small.dsc{color:#d8d8f0;font:400 13px/1.35 "IBM Plex Sans",sans-serif;margin:3px 0 2px}
+.hg{display:inline-flex;vertical-align:middle;gap:1px}
+.hg i{width:18px;height:18px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAASklEQVR42mMgCVzR0vq/SULiP14F9zf2/wfRO1oisCsEmgBXMDfXGbfCRBvp/9WBuiBFYAwSw6cQjInyyKOrq4hT+P/7nf9EBw8AZbUuoVh+TXEAAAAASUVORK5CYII=) 0 0/100% 100%;image-rendering:pixelated}
+.hg i.h{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAR0lEQVR42mMgGWySkPiPV8GLI0v+X9HS+k9Q4fXpVWCFO1oi/uO1DoTn5jrjNy3RRvp/daDuf6I88ejqKuIU/v9+5z/RQQMAr2ohyKLxiYMAAAAASUVORK5CYII=)}
+.tt .hg{display:flex;margin:4px 0 3px}
+.tt.in{animation:ttin .12s ease-out}
+@keyframes ttin{from{opacity:0}}
+.eat{margin:0 0 14px;background:#d6d6d6;border:2px solid;border-color:#8b8b8b #fff #fff #8b8b8b;padding:10px 12px;color:#2b2b2b;font-size:15px;line-height:1.4}
+.eat>b{display:block;font:500 13px/1 "Pixelify Sans",monospace;color:#555;margin-bottom:8px;letter-spacing:.04em}
+.eat dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.eat dt{color:#555}
+.eat dd{margin:0;font-weight:600}
+.eat dd small{display:block;font-size:13px;font-weight:400;color:#555}
+.eat .hg{margin-right:8px;flex-wrap:wrap}
+.eat .bad{color:#8f1f1f}
+@media(prefers-reduced-motion:reduce){.tt.in{animation:none}}
+dialog.rec{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%}
+dialog.rec::backdrop{background:#0009;backdrop-filter:blur(2px)}
+dialog[open].rec{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.mbox{background:var(--gui);border:4px solid;border-color:#fff #555 #555 #fff;color:#3f3f3f;padding:16px;outline:2px solid #000}
+.mhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.mhead .ic{--z:48px}
+.mhead h3{margin:0;font-size:24px;line-height:1.1;color:#2b2b2b}
+.mhead .cat{font-size:14px;color:#555}
+.mhead button{margin-left:auto}
+.what{margin:0 0 14px;font-size:16px;line-height:1.5;color:#2b2b2b;background:#d6d6d6;border:2px solid;border-color:#8b8b8b #fff #fff #8b8b8b;padding:10px 12px}
+.what b{display:block;font:500 13px/1 "Pixelify Sans",monospace;color:#555;margin-bottom:6px;letter-spacing:.04em}
+.btn{font:600 14px "IBM Plex Sans",sans-serif;background:#a0a0a0;border:2px solid;border-color:#dcdcdc #555 #555 #dcdcdc;padding:6px 10px;min-height:40px;cursor:pointer;color:#2b2b2b}
+.btn:hover{background:#b4b4b4}
+.rtabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.rtabs .btn[aria-pressed=true]{background:var(--gui)}
+.rec-area{background:#b6b6b6;border:2px solid;border-color:#555 #fff #fff #555;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.station{display:flex;gap:6px;align-items:center;font-size:14px;color:#3f3f3f;align-self:flex-start}
+.station .ic{--z:24px}
+.layout{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.g3{display:grid;grid-template-columns:repeat(3,44px)}
+.g2{display:grid;grid-template-columns:repeat(3,44px)}
+.arrow{width:44px;height:30px;position:relative}
+.arrow::before{content:"";position:absolute;left:2px;top:11px;width:26px;height:8px;background:#8b8b8b}
+.arrow::after{content:"";position:absolute;left:26px;top:3px;border:12px solid transparent;border-left:14px solid #8b8b8b;border-right:0}
+.slot.big{width:56px;height:56px}
+.slot.big .ic{--z:40px}
+.slot.empty{cursor:default}
+.rec-area .note{margin:0}
+.extra{display:grid;gap:2px;justify-items:center}.extra>div{display:flex}
+.flame{width:28px;height:28px;background:radial-gradient(circle at 50% 70%,#ffd04a 0 30%,#ff7a1a 31% 55%,transparent 56%)}
+.note{font-size:14px;color:#3f3f3f;text-align:center}
+.uses h4{font:700 16px "Pixelify Sans",monospace;margin:14px 0 6px;color:#2b2b2b}
+.uses .row{display:flex;flex-wrap:wrap}
+.none-txt{font-size:15px;color:#3f3f3f;padding:6px 2px}
+@media(max-width:480px){.g3,.g2{grid-template-columns:repeat(3,40px)}.slot{width:40px;height:40px}.mbox{padding:12px}}
+</style>
+<div class="tt" id="tt"></div>
+<dialog class="rec" id="dlg"><div class="mbox" id="mbox"></div></dialog>
+
+<script>
+{
+const CATN={tool:["Ferramentas e armas","advancednetherite:netherite_diamond_sword"],arm:["Armaduras","advancednetherite:netherite_gold_chestplate"],food:["Comida","farmersdelight:hamburger"],item:["Itens","explorerscompass:explorerscompass"],block:["Blocos","farmersdelight:cooking_pot"]};
+const ST={craft:["Bancada de trabalho","minecraft:crafting_table"],shapeless:["Bancada de trabalho","minecraft:crafting_table"],smelting:["Fornalha","minecraft:furnace"],blasting:["Alto-forno","minecraft:blast_furnace"],smoking:["Defumador","minecraft:smoker"],campfire_cooking:["Fogueira","minecraft:campfire"],smithing:["Bancada de ferraria","minecraft:smithing_table"],stonecutting:["Cortador de pedra","minecraft:stonecutter"],cooking:["Panela","farmersdelight:cooking_pot"],cutting:["Tábua de corte","farmersdelight:cutting_board"],brewing:["Suporte de poções",null],carving:["Ossuário (entalhe em osso)","graveyard:ossuary"],runes:["Altar de runas","runes:crafting_altar"]};
+
+const GROUPS=[["mundo","O mundo"],["combate","Ficar forte"],["coletar","Viver nele"],["mochila","Facilidades"],["inventario","Consulta"]];
+/* tabela de runas: [runa, quem usa, materiais comuns, materiais fortes]. Rende 2 e 4 na mão, 8 e 16 no altar */
+const RUNES=[
+["runes:arcane_stone","Mago arcano",["minecraft:amethyst_shard"],["minecraft:ender_pearl","minecraft:amethyst_block","minecraft:amethyst_cluster"]],
+["runes:fire_stone","Mago de fogo",["minecraft:coal","minecraft:charcoal","minecraft:gunpowder"],["minecraft:blaze_powder"]],
+["runes:frost_stone","Mago de gelo",["minecraft:snowball"],["minecraft:ice","minecraft:packed_ice","minecraft:blue_ice"]],
+["runes:healing_stone","Paladino e sacerdote",["minecraft:gold_nugget"],["minecraft:honeycomb","minecraft:gold_ingot"]]];
+const runeTable=()=>{
+ const sl=(ids,c="")=>`<button class="slot${c}" data-id="${ids[0]}"${ids.length>1?` data-cyc='${JSON.stringify(ids)}'`:""} aria-label="${esc(ids.map(nm).join(" ou "))}">${icon(ids[0],32)}</button>`;
+ const list=m=>{const n=m.map(x=>esc(nm(x)));return n.length>1?n.slice(0,-1).join(", ")+" ou "+n[n.length-1]:n[0]};
+ const cell=(id,mats,hand)=>`<div class="rmat"><div class="rs">${sl(["minecraft:cobblestone"])}<b class="plus">+</b>${sl(mats)}<div class="arrow"></div><button class="slot big" data-id="${id}" aria-label="${esc(nm(id))}">${icon(id,40)}<span class="ct" data-hand="${hand}">${hand*4}</span></button></div><p><b>${hand>2?"Forte":"Comum"}:</b> pedregulho + 1 ${list(mats)}</p></div>`;
+ return `<div class="runes" id="runes"><div class="rtop"><p>Sempre 2 itens: 1 pedregulho e 1 material</p><div class="rsw" role="group" aria-label="Onde fazer"><button data-m="1" aria-pressed="false">${icon("minecraft:crafting_table",24)}Na mão</button><button data-m="4" aria-pressed="true">${icon("runes:crafting_altar",24)}No altar</button></div></div>${RUNES.map(r=>`<div class="rrow"><div class="rname"><b>${esc(nm(r[0]))}</b><span>${r[1]}</span></div>${cell(r[0],r[2],2)}${cell(r[0],r[3],4)}</div>`).join("")}</div>`};
+/* onde pesca cada peixe: [peixe, lugar, isca] */
+const FISH=[["splashtail","Qualquer oceano"],["pondie","Rio e água de floresta"],["islehopper","Na costa"],["wildsplash","Oceano, praia, selva, pântano e cavernas exuberantes","earthworms"],["plentifin","Oceano quente e morno, cavernas exuberantes e de espeleotema","earthworms"],["wrecker","No mar, a até 32 blocos de navio naufragado ou portal em ruínas","earthworms"],["ancientscale","Oceano morno, ruína no mar, cavernas exuberantes e de espeleotema","leeches"],["stormfish","Oceano e selva esparsa, só com tempestade de raios","leeches"],["devilfish","Água de caverna, da altura 0 pra baixo","grubs"],["battlegill","Monumento do oceano, posto de saqueadores, câmara de desafio ou durante uma invasão","grubs"]];
+const fishTable=()=>{const F="fishofthieves:",b=(id,z=32)=>`<button class="slot" data-id="${F+id}" aria-label="${esc(nm(F+id))}">${icon(F+id,z)}</button>`;
+ return `<div class="runes" id="peixes"><div class="rtop"><p>Onde pesca cada um, e com qual isca</p></div>${FISH.map(([f,l,i])=>`<div class="rrow fish">${b(f)}<div class="rname"><b>${f[0].toUpperCase()+f.slice(1)}</b><span>${l}</span></div><div class="bait">${i?b(i,24)+`<span>${esc(nm(F+i))}</span>`:"<span>Sem isca própria</span>"}</div></div>`).join("")}</div>`};
+/* árvore de habilidades: os dados (D.skills) saem de tools/skills.py, direto dos arquivos do jogo */
+const SKN={arcane:"Mago arcano",fire:"Mago de fogo",frost:"Mago de gelo",archer:"Arqueiro",paladin:"Paladino",priest:"Sacerdote",rogue:"Ladino",warrior:"Guerreiro"};
+const enName=(e,n)=>e&&e!==n?` <span class="en" lang="en">${esc(e)}</span>`:"";
+const skNode=n=>`<div class="sn"><div class="slot">${icon(n.i,32)}</div><div><b>${esc(n.n)}${enName(n.e,n.n)}</b><p>${esc(n.d)}</p>${n.c?`<small>Espera ${n.c} s pra acontecer de novo</small>`:""}</div></div>`;
+function skBody(id){
+ if(id==="weapons")return `<p style="margin:0;font-size:15px">Cada arma leva 2 pontos: o primeiro abre a arma, o segundo escolhe 1 dos 2 efeitos.</p><div class="two" style="margin-top:14px">${D.skills.weapons.map(w=>`<div class="box">${skNode(w.r)}<div class="sub">${w.b?`Muda o golpe ${esc(w.b)}${enName(w.be,w.b)}, escolhe 1:`:"Escolhe 1:"}</div>${w.m.map(skNode).join("")}</div>`).join("")}</div>`;
+ const c=D.skills.classes.find(x=>x.id===id);
+ return `<div class="two">${skNode({...c.r,d:c.r.d+" É o primeiro ponto, e é ele que escolhe a sua classe."})}${skNode({...c.b,d:c.b.d+" Aparece 3 vezes, um por andar, e é ele que abre o resto do andar."})}</div>`+c.t.map((t,k)=>`<section class="fl"><h3>Andar ${k+1}</h3><h4>Passiva: escolhe 1</h4><div class="two">${t.p.map(skNode).join("")}</div><h4>Feitiço: escolhe 1 dos dois, depois 1 melhoria dele</h4><div class="two">${t.s.map(x=>`<div class="box"><p class="nm">${esc(x.b)}${enName(x.be,x.b)}</p>${skNode(x.r)}<div class="sub">Depois, 1 destes:</div>${x.m.map(skNode).join("")}</div>`).join("")}</div></section>`).join("");
+}
+const skTree=()=>`<div class="sk" id="habilidades"><div class="skt" role="tablist" aria-label="Classe">${[...D.skills.classes.map(c=>[c.id,SKN[c.id],c.r.i]),["weapons","Armas","minecraft:iron_sword"]].map((x,k)=>`<button role="tab" data-sk="${x[0]}" aria-selected="${!k}">${icon(x[2],24)}${x[1]}</button>`).join("")}</div><div class="skb" role="tabpanel">${skBody("arcane")}</div></div>`;
+skTree.after=true;
+/* altares vistos de cima; as medidas saem do código do AdventureZ */
+const plan=(rows,map,z,cap)=>`<figure><div class="pl" style="--n:${rows[0].length};--z:${z}px">${rows.join("").split("").map(c=>map[c]?`<button data-id="${map[c]}" tabindex="-1" aria-label="${esc(nm(map[c]))}">${icon(map[c],z)}</button>`:"<i></i>").join("")}</div><figcaption>${cap}</figcaption></figure>`;
+const altares=()=>{
+ const b="minecraft:polished_blackstone_bricks",h="adventurez:chiseled_polished_blackstone_holder",o="minecraft:obsidian",c="minecraft:crying_obsidian",e="minecraft:dragon_egg",r="minecraft:end_rod";
+ return `<div class="altar" id="altares"><div><h3>Altar do Golem, no Nether</h3><p>81 blocos de pedra-negra e 4 suportes, tudo na mesma altura. Deixa livre o bloco de cima de cada suporte.</p><div class="lay">${plan([".....h.....",...Array(4).fill(".bbbbbbbbb."),"hbbbbbbbbbh",...Array(4).fill(".bbbbbbbbb."),".....h....."],{b,h},20,"Visto de cima")}</div></div><div><h3>Altar d'O Olho, no End</h3><p>Três camadas, uma em cima da outra, no mesmo centro.</p><div class="lay">${plan(Array(5).fill("ooooo"),{o},24,"1. Embaixo: 5 x 5")}${plan(["ccc","ccc","ccc"],{c},24,"2. No meio: 3 x 3")}${plan(["r.r",".e.","r.r"],{e,r},24,"3. Em cima")}</div></div></div>`};
+altares.after=true;
+const CH=[
+["mundo","minecraft:grass_block","#3a73c8","Mundo","Um mundo que não acaba","Você enxerga montanhas a centenas de chunks de distância, e o terreno ficou bem mais variado do que no vanilla. Vale subir num morro só pra olhar.",
+["minecraft:grass_block","minecraft:oak_log","minecraft:stone","minecraft:torch","minecraft:lantern","minecraft:oak_leaves"],[
+["Horizonte de verdade","O terreno distante é desenhado numa versão mais leve, muito além da distância normal. Num mundo novo ele vai aparecendo aos poucos enquanto o jogo gera.","Ajusta a distância no botão do horizonte, nas Opções de vídeo."],
+["Quase 100 biomas novos","Cânions, ilhas, florestas gigantes, desertos de pedra, tudo só com blocos normais. Os biomas antigos também foram refeitos com variações dentro deles.",""],
+["Rios que combinam com o clima","Rio no deserto tem margem de areia, rio na taiga tem margem fria. Acabou rio verde no meio do nada.",""],
+["Cor que muda de leve","Grama, folhas e água variam um pouco de tom de um lugar pro outro, então nenhuma paisagem fica chapada.",""],
+["Nether com o dobro de altura","O Nether vai até 256 blocos de altura, com terreno amplificado, paredões e cavernas enormes.","","Só vale em Nether que ainda não foi gerado."],
+["Shaders com o horizonte","Iluminação, sombra, reflexo na água e céu bonito, e o shader pinta até o terreno distante. Você tem quatro estilos pra escolher.","<kbd>I</kbd> abre a lista, <kbd>F10</kbd> liga e desliga, <kbd>F9</kbd> recarrega."],
+["Mais FPS com shader","O jogo desenha o mundo em resolução menor e reconstrói a imagem no tamanho da tela. Fica quase igual e roda bem mais leve.","<kbd>Shift</kbd> + <kbd>F8</kbd> liga e desliga, <kbd>Alt</kbd> + <kbd>F8</kbd> mostra o antes e depois.","Ao entrar no mundo pode sair um aviso no chat pedindo shader. Se o shader tá ligado, ignora."],
+["Minério que brilha","Ferro, ouro, cobre, redstone, lápis, esmeralda, diamante e os minérios do Nether brilham de leve, então dá pra achar veio em caverna escura. Carvão não brilha.","","Vem do shader: com o shader desligado, o minério volta ao normal."],
+["Folhas caindo e vidro conectado","Folhas caem devagar das árvores, e vidros e outros blocos se juntam numa textura só, sem a grade entre eles.",""],
+["Luz na mão","Segurar [[minecraft:torch|tocha]] ou [[minecraft:lantern|lanterna]] ilumina em volta, e mob pegando fogo ilumina também.",""],
+],""],
+["explorar","explorerscompass:explorerscompass","#5ea23a","Explorar","Explorar e viajar","Tem estrutura pra caramba espalhada pelo mundo, mas o jogo deixa elas mais espaçadas que o normal, então achar uma tem gosto de descoberta. E pra voltar, tem teleporte.",
+["explorerscompass:explorerscompass","naturescompass:naturescompass","waystones:andesite_waystone","waystones:warp_stone","waystones:return_scroll","waystones:portal_scroll","waystones:epitaph","minecraft:elytra"],[
+["Vilas de todo jeito","Mais de 20 estilos de vila, cada um combinando com o bioma onde nasce, mais vilas e navios extras. Todo villager tem nome próprio, e a profissão aparece na tela de troca.",""],
+["Tavernas, torres e castelos","Tavernas pra descansar, torres de vigia, quase 100 fortes e castelos medievais habitados por mobs, ruínas com um pouco de história e acampamentos.",""],
+["Lugares grandes e estranhos","Ilhas voadoras, pirâmides, mansões, ruínas de guerra dos piglins com arqueologia, e mais de 130 construções com saque, inimigos e villagers.",""],
+["Estruturas clássicas refeitas","Templos do deserto e da selva com salas secretas, minas com tipos raros que carregam minério, cidade ancestral, fortaleza do Nether, monumento oceânico, mansão da floresta com porão. Tudo maior e com mais saque.",""],
+["Cemitérios e casas assombradas","Cemitérios pequenos e grandes, cripta subterrânea, casa assombrada na floresta escura e vilas queimadas tomadas por mortos-vivos. Às vezes tem [[graveyard:diary_page|páginas de diário]] e [[graveyard:ruins_map|mapas]] pra achar.",""],
+["Dungeons por bioma","A dungeon simples virou mais de 30 tipos, cada bioma com a sua e com spawners diferentes.",""],
+["Fim de jogo","A fortaleza do End tem mais de 400 salas possíveis, e o End e o Nether ganharam construções novas pra explorar depois do dragão. O End em si virou outro lugar: ilhas despedaçadas, vales flutuantes e picos de cristal num vazio enorme, com o dobro da altura de antes.","","Na primeira vez que a fortaleza é gerada o jogo pode travar uns segundos."],
+["Bússolas que acham as coisas","A [[explorerscompass:explorerscompass]] lista as estruturas do mundo e aponta pra mais próxima do tipo que você escolher. A [[naturescompass:naturescompass]] faz o mesmo com biomas.","Clique direito com ela na mão abre a lista. Ela só aponta a direção, sem mostrar coordenada."],
+["Obeliscos de teleporte","Ache um [[waystones:andesite_waystone|obelisco]] em vilas e estruturas, ativa e depois viaja entre todos que você já ativou. Custa XP conforme a distância. A [[waystones:warp_stone]] faz o mesmo de qualquer lugar, com recarga.",""],
+["Pergaminhos e portais","O [[waystones:return_scroll]] te manda pro último obelisco, o [[waystones:warp_scroll]] deixa escolher o destino, e o [[waystones:portal_scroll]] abre um portal por 5 minutos que até mob e item atravessam. Todos gastam ao usar.",""],
+["Jogar com um amigo","Abre o seu mundo pra LAN e aparece no chat um endereço pronto. Manda pro seu amigo: ele entra pelo Multijogador > Conexão direta, de qualquer lugar, sem mexer no roteador. Ele precisa do mesmo modpack. Quando o Arturo abre o mundo dele, o endereço também aparece no <a href=\"#jogar\">começo desta página</a>.","<kbd>Esc</kbd> > Abrir pra LAN > Iniciar mundo; clica no endereço no chat pra copiar."],
+["Cópia do mundo sozinha","Toda vez que o mundo do server abre, o jogo guarda antes uma cópia dele inteira. Deu ruim, dá pra voltar pro começo de qualquer uma das últimas 20 vezes, e pro fim de cada dia das últimas duas semanas.","Aparece &quot;Backup do mundo feito&quot; no chat."],
+["Teleporte com os amigos","As [[waystones:copper_sharestone|pedras de compartilhamento]] da mesma cor formam uma rede própria. A [[waystones:twinbound_feather]] liga você a outro jogador pra um teleportar até o outro.",""],
+["Morrer tem preço","Você volta com todos os seus itens, mas cada morte tira 10% da durabilidade de tudo que tem durabilidade (nunca quebra, nunca passa de 10%), leva metade do seu XP e te faz nascer com metade da vida e a fome em 6. Por 1 minuto você fica 20% mais lento e bate 2 a menos. Parte do XP fica no chão onde você morreu, pra ir buscar.","A tela de morte mostra as coordenadas.","O mundo precisa ser criado com o keepInventory desligado: com ele ligado nada disso funciona."],
+["Voltar pro lugar da morte","Morreu com o [[waystones:epitaph]] no inventário? Surge um memorial no lugar da morte, e você teleporta pra lá de qualquer obelisco.",""],
+["Mapa e minimapa","Tudo que você explora vai pro [[minecraft:filled_map|mapa]] em tela cheia, e um minimapa no canto mostra os arredores e os seus pontos marcados.","<kbd>M</kbd> mapa grande, segura <kbd>Z</kbd> pra ampliar o minimapa, <kbd>J</kbd> marca um ponto, <kbd>U</kbd> lista os pontos, <kbd>Y</kbd> opções."],
+["Elytra como avião","Com a [[minecraft:elytra]], o mouse gira o corpo de verdade, A e D viram, W acelera. É outro jeito de voar.","Já vem ligado."],
+],""],
+["perigo","mutantmonsters:hulk_hammer","#8a9199","Perigo","Quanto mais longe, mais difícil","O mundo fica mais perigoso conforme você se afasta de casa, mas também te dá umas colher de chá.",
+["mutantmonsters:hulk_hammer","mutantmonsters:endersoul_hand","mutantmonsters:chemical_x","friendsandfoes:totem_of_freezing","friendsandfoes:totem_of_illusion","friendsandfoes:wildfire_crown","graveyard:vial_of_blood","minecraft:totem_of_undying"],[
+["Mobs ficam mais fortes com a distância","A cada 300 blocos longe do spawn (+10% por faixa), e conforme você desce ou sobe muito, os mobs ganham vida, dano, proteção e velocidade, com uma variação aleatória entre eles. No limite: 3x a vida, 3x o dano, 2x a proteção e 50% mais rápidos. Em troca dão até o dobro de XP e às vezes soltam saque extra.",""],
+["Mobs novos","Variações de mobs por bioma (como um zumbi das regiões frias que congela quem ele acerta), o Iceologer que lança gelo na neve, o Illusioner que cria cópias de si na taiga, a craca das profundezas do oceano e o Mauler, um predador que rouba XP no deserto e na savana.",""],
+["Monstros de cada canto","Orcs andam em bando nas planícies e roubam sua ferramenta. Na mina abandonada tem um [[alexsmobs:ghostly_pickaxe|minerador fantasma]] que só toma dano de magia. No fundo do mundo, abaixo da altura -30, mora o Murmúrio, com a cabeça solta do corpo. No teto do Nether ficam pendurados ursos que caem em cima de você, e os mosquitos carmesins sugam seu sangue.",""],
+["O chiador do deep dark","Fica no teto e grita quando te vê: o grito chama o Warden na hora. Acerta ele com flecha antes. A alma dele faz o [[alexsmobs:sculk_boomer]].",""],
+["Bastilhas e acampamentos","Os saqueadores agora têm bastilha e acampamento nas planícies, savanas e campinas. Lá e nas invasões aparecem arqueiros, legionários de escudo e batedores novos.",""],
+["Mutantes","Versões gigantes e brutais de zumbi, esqueleto, creeper e enderman. Valem a luta: dropam o [[mutantmonsters:hulk_hammer]], a [[mutantmonsters:endersoul_hand]] e os ossos da [[mutantmonsters:mutant_skeleton_chestplate|armadura de esqueleto mutante]]. O [[mutantmonsters:chemical_x]] transforma um mob comum em mutante.",""],
+["Mortos-vivos","Ghouls e revenants que queimam no sol, aparições, e ceifadores. Villagers atormentados só voltam ao normal se você tocar um sino perto deles. Matando essas criaturas cai [[graveyard:corruption]].",""],
+["Totens que salvam","O [[minecraft:totem_of_undying]] funciona em qualquer canto do inventário. O [[friendsandfoes:totem_of_freezing]] (cai do Iceologer) e o [[friendsandfoes:totem_of_illusion]] (cai do Illusioner) disparam sozinhos quando você fica com menos da metade da vida.",""],
+["Cair no void não mata","Em vez de morrer, você cai de volta lá do céu. Se estiver com a vida cheia, sobrevive à queda.",""],
+],""],
+["chefes","adventurez:gilded_netherite_fragment","#b5892f","Chefes","Os chefes e como chamar cada um","Uns nascem sozinhos, outros só vêm se você chamar. Vai de armadura boa, e longe da base: alguns quebram bloco.",
+["adventurez:gilded_blackstone_shard","adventurez:blackstone_golem_heart","adventurez:prime_eye","adventurez:source_stone","alexsmobs:mysterious_worm","alexsmobs:dimensional_carver","alexsmobs:hemolymph_blaster","friendsandfoes:wildfire_crown"],[
+["Golem de Pedra-negra","600 de vida. Só no Nether: monta o altar lá embaixo e põe um [[adventurez:gilded_blackstone_shard]] em cada [[adventurez:chiseled_polished_blackstone_holder|suporte]]. O fragmento cai do Piglin Bruto e às vezes vem em bastião. Deixa netherita, o [[adventurez:gilded_netherite_fragment]] e às vezes o [[adventurez:blackstone_golem_heart|coração]].","Clica com o fragmento na mão em cada suporte.","Ele destrói tudo em volta. Faz bem longe da sua casa do Nether."],
+["O Olho","800 de vida. Só no End: monta o altar lá embaixo, com o [[minecraft:dragon_egg]] no meio, e espera 1 minuto. O ovo é gasto, mas volta se você ganhar a próxima luta. Quando O Olho morre, sobra uma plataforma com um portal pro vazio.","","Só começa a luta se você já tiver ganhado do dragão: é ele que dá o ovo."],
+["Sombra do Vazio","1000 de vida, o chefe mais forte. Mora do outro lado do portal que O Olho deixa. Ganhou: aparece um [[adventurez:shadow_chest]] com o ovo de dragão e a [[adventurez:source_stone]], e você fica com Fama por 40 minutos.","","Depois de morta ela não volta naquela arena."],
+["Seu próprio dragão","Com Fama (ganhou da Sombra do Vazio), põe o [[minecraft:dragon_egg]] no chão e fica colado nele uns 10 minutos: nasce um dragão seu. Dá [[adventurez:orc_skin]] pra ele crescer. Na segunda fase cabe a [[adventurez:dragon_saddle]], na terceira cabe um [[minecraft:chest|baú]] e ele cospe fogo.","Montado: <kbd>Espaço</kbd> sobe, <kbd>Alt esquerdo</kbd> desce, a tecla do lado do <kbd>1</kbd> cospe fogo."],
+["Verme do Vazio","Aparece no void do End e se parte em dois quando você machuca o meio do corpo: bate na cabeça. Pra chamar: junta [[alexsmobs:maggot|larva]] e [[alexsmobs:mosquito_proboscis]] numa [[alexsmobs:mosquito_larva]], põe ela num [[alexsmobs:capsid]], e joga no void o [[alexsmobs:mysterious_worm]] que sair.","O prêmio faz o [[alexsmobs:dimensional_carver]], a picareta que abre portal pra casa."],
+["Mosco Distorcido","O mosquito carmesim vira um gigante quando pica um mungus com fungo distorcido nas costas. Ele deixa o que você precisa pro [[alexsmobs:hemolymph_blaster]].","Dá [[minecraft:warped_fungus]] pro mungus e traz o mosquito até ele."],
+["Perscrutador","Só existe perto da borda do mundo, a 30 milhões de blocos. Pra chegar lá tem um atalho: põe o [[alexsmobs:dimensional_carver]] num [[alexsmobs:capsid]], e ele passa a abrir portal que anda 1 milhão de blocos de cada vez. O braço dele faz a [[alexsmobs:transmutation_table]].","","O ataque dele ignora armadura."],
+["Wildfire","Guarda uma cidadela no Nether, protegido por quatro escudos, e deixa a [[friendsandfoes:wildfire_crown]].",""],
+["Campeão Corrompido","Tem três fases e só aparece se você montar o ritual no [[graveyard:altar]], à noite, com um [[graveyard:vial_of_blood]] e as três peças do [[graveyard:upper_bone_staff|cajado de osso]].",""],
+["Dragão do End de verdade","Mais vida, ataques novos, fases que ficam mais difíceis e música de chefe. Escala com a dificuldade do mundo e fica até 50% mais forte com o tempo.",""],
+["Fera Piglin","Vem tirar satisfação quando você mata muito piglin ou minera ouro no Nether. Às vezes deixa a [[adventurez:piglin_flag]], que acalma os piglins em volta.",""],
+["Invocador","Pode aparecer durante tempestade de raio e chama esqueletos pra lutar por ele.",""],
+["Chefes menores","Guardião Blaze e Necromante na fortaleza do Nether, Ceifador de Almas montado num cavalo de pesadelo no vale das almas, Golem de Ametista nos geodos, Rinoceronte no deserto, Golem de Terracota nas terras áridas e Xamã no pântano.",""],
+],"Antes de mexer com altar, lembra que o mundo de vocês ganha cópia sozinho toda vez que o Arturo abre ele.",altares],
+["combate","advancednetherite:netherite_diamond_sword","#d23c32","Combate","Combate e equipamento","A luta parece de jogo de ação: os golpes têm animação, alcance e até combo. E o equipamento vai além da netherite.",
+["advancednetherite:netherite_diamond_sword","advancednetherite:netherite_emerald_pickaxe","advancednetherite:netherite_gold_chestplate","advancednetherite:netherite_iron_ingot","advancednetherite:netherite_diamond_ingot","graveyard:bone_dagger","minecraft:shield","minecraft:bow"],[
+["Golpes com alcance","Você acerta tudo que estiver no caminho da arma, sem precisar mirar no pixel. Algumas armas fazem sequência de golpes diferentes.","Clique esquerdo, como sempre.","Enquanto ataca você anda um pouco mais devagar (25%)."],
+["Uma arma em cada mão","Coloca uma arma de uma mão na mão secundária e ataca alternando.",""],
+["Rolar pra esquivar","Rola na direção que você estiver andando. Tem recarga de 4 segundos e gasta um pouco de fome.","<kbd>R</kbd>. Precisa ter pelo menos 3 coxinhas de fome."],
+["Itens com qualidade","Todo item que você faz, acha ou compra vem com uma qualidade, de comum a lendária, que muda dano, defesa e durabilidade. Algumas qualidades boas ainda deixam você mais rápido; as ruins não te deixam mais lento.","O nome colorido no tooltip mostra a qualidade, e o bônus dela aparece entre parênteses do lado do dano, da velocidade e da defesa."],
+["Melhorar a qualidade","Na [[minecraft:anvil|bigorna]]: material do item à esquerda (ou sílex), o item no meio e um [[minecraft:amethyst_shard]] à direita. Cada tentativa aumenta a chance de vir algo melhor.",""],
+["Netherite além do netherite","Quatro níveis acima do netherite, cada um com bônus próprio. Primeiro você faz o lingote, tipo o [[advancednetherite:netherite_iron_ingot]] ou o [[advancednetherite:netherite_diamond_ingot]], e depois melhora a peça na bancada de ferraria, como a [[advancednetherite:netherite_diamond_sword]].",""],
+["Arco infinito de verdade","Com Infinidade, o [[minecraft:bow|arco]] atira mesmo sem nenhuma flecha no inventário.",""],
+],""],
+["classes","spell_engine:spell_binding","#2d7fb8","Classes","Classes, magia e árvore de habilidades","Agora dá pra seguir uma classe: mago, paladino, sacerdote, ladino, guerreiro ou arqueiro. Cada uma tem feitiços próprios, armas, armaduras e uma árvore de habilidades pra montar do seu jeito.",
+["spell_engine:spell_binding","wizards:spell_book/fire","wizards:staff_fire","paladins:holy_staff","rogues:iron_dagger","archers:composite_longbow","runes:fire_stone","jewelry:ruby_ring","relics_rpgs:lesser_use_health","skill_tree_rpgs:orb_of_oblivion"],[
+["Escolher a classe","São oito caminhos: mago arcano, de fogo ou de gelo, paladino, sacerdote, ladino, guerreiro e arqueiro. A classe vem do livro de feitiços que você equipa, tipo o [[wizards:spell_book/fire]]. Trocar de livro troca os feitiços.","O livro vai no espaço próprio de livro de feitiços, no inventário."],
+["Mesa de vinculação","A [[spell_engine:spell_binding]] cria o livro da sua classe a partir de um [[minecraft:book]] comum, por 1 nível de XP, e depois grava feitiços novos nele, gastando mais níveis. Também grava feitiço em arma mágica. Dá pra fazer uma ou achar pronta nos gazebos das vilas.",""],
+["Lançar feitiços","Com o livro equipado, os feitiços aparecem numa barra própria na tela. Armas da classe aumentam o poder deles, como o [[wizards:staff_fire]] pro mago de fogo.","O botão direito lança o primeiro feitiço; do segundo em diante é o número dele na barra: <kbd>2</kbd>, <kbd>3</kbd>... Com escudo ou outro item de usar na mão, o primeiro passa pro <kbd>1</kbd>. Pra trocar de item sem lançar, segura <kbd>Alt</kbd> esquerdo e aperta o número."],
+["Runas","São a munição da magia: feitiço de mago, paladino e sacerdote gasta uma runa do elemento dele, como a [[runes:fire_stone]]. Ladino e guerreiro não usam.","O passo a passo inteiro está no capítulo <a href=\"#runas\">Runas</a>."],
+["Árvore de habilidades","Matar mob dá pontos, e os pontos deixam os feitiços mais fortes, mudam o efeito deles e liberam passivas.","Tudo explicado, habilidade por habilidade, no capítulo <a href=\"#arvore\">Árvore</a>."],
+["Armas de classe","Adagas e foices rápidas, machados duplos e glaives, montantes, martelos e clavas pesados, lanças, arcos longos e curtos, bestas, cajados e varinhas. Qualquer um usa qualquer arma, mas o bônus de atributo combina com uma classe. A [[archers:medium_quiver|aljava]] guarda flechas pro arco.",""],
+["Armaduras de classe","Cada classe tem armaduras que somam os atributos dela, como poder de fogo ou chance de crítico. As melhores são as épicas: [[armory_rpgs:epic_armor_upgrade|modelo de ferraria]], a armadura da classe e um [[armory_rpgs:champion_upgrade_crystal|cristal de aprimoramento]] na mesa de ferraria. Os cristais só vêm de baús.",""],
+["Joias","Anéis e colares dão bônus de atributo: dois anéis e um colar ao mesmo tempo. As gemas saem da [[jewelry:gem_vein|veia de gema]] no subsolo. Com o [[jewelry:socket_mount]] na bigorna, a armadura ganha um encaixe.","Anel nas mãos, colar no peito, nos espaços de acessório."],
+["Relíquias e armas únicas","Relíquias como o [[relics_rpgs:lesser_use_health]] vão nos acessórios e dão efeitos especiais, algumas com uso ativo. As armas únicas, como a [[arsenal:unique_claymore_1]], estão entre as mais fortes do jogo. Nenhuma das duas tem receita: só aparecem em baús de estruturas.",""],
+["Vilas novas","As vilas ganharam taverna com taverneiro, gazebo com a mesa de vinculação e mercadores novos: armas, arqueria, monge e joalheiro. Cada um vira mercador perto da bancada dele, como o [[village_taverns:barrel]] do taverneiro ou o [[jewelry:jewelers_kit]] do joalheiro.","Só em terreno novo: vila já gerada não muda."],
+],"Começa pela mesa de vinculação: escolhe a classe, faz o livro e já sai com o primeiro feitiço. Depois é ganhar XP e ir gastando na árvore."],
+["runas","runes:arcane_stone","#5b63d6","Runas","Runas, do zero ao infinito","Runa é a munição da magia. Cada feitiço de mago, paladino ou sacerdote gasta uma do elemento dele, e sem ela o feitiço não sai. A boa notícia: é barata, e dá pra fazer já no primeiro dia.",
+["runes:arcane_stone","runes:fire_stone","runes:frost_stone","runes:healing_stone","runes:crafting_altar","runes:small_rune_pouch","runes:medium_rune_pouch","runes:large_rune_pouch"],[
+["1. Descobre qual é a sua","Mago arcano usa [[runes:arcane_stone]], de fogo usa [[runes:fire_stone]], de gelo usa [[runes:frost_stone]]. Paladino e sacerdote usam [[runes:healing_stone]]. Ladino e guerreiro não gastam runa, e o arqueiro usa flecha.","Na dúvida, passa o mouse no feitiço: aparece \"Requer\" com o nome da runa."],
+["2. Faz as primeiras na mão","São sempre 2 itens: 1 [[minecraft:cobblestone]] e 1 material do elemento, em qualquer lugar da grade. Se a tabela mostra mais de um material, é um ou outro, não todos juntos. Cabe até na grade 2x2 do inventário. Sai 2 runas com o material comum e 4 com o forte.","Pedra-negra e pedregulho de ardósia abissal também servem no lugar do pedregulho."],
+["3. Monta o altar logo","O [[runes:crafting_altar]] leva 2 [[minecraft:gold_ingot|lingotes de ouro]] e 5 [[minecraft:stone|pedras]], e rende 4 vezes mais com os mesmos materiais: 8 com o comum, 16 com o forte.","Clique direito no altar: pedregulho no primeiro espaço, material no segundo."],
+["4. Nem sempre o forte compensa","Um lingote de ouro no altar dá 16 runas de cura. O mesmo lingote virado em 9 [[minecraft:gold_nugget|pepitas]] dá 72. Com ametista é igual: 4 [[minecraft:amethyst_shard|fragmentos]] soltos dão 32 e o bloco feito com eles dá 16.","O forte vale quando já vem pronto: [[minecraft:blaze_powder]], [[minecraft:ender_pearl]], [[minecraft:ice]], [[minecraft:honeycomb]]."],
+["5. Carrega na bolsa","A [[runes:small_rune_pouch|bolsa comum]] guarda 4 packs (256 runas), a [[runes:medium_rune_pouch|fantasma]] 8 (512) e a [[runes:large_rune_pouch|mística]] 12 (768), tudo misturado. O feitiço gasta da bolsa primeiro e depois do inventário.","Equipa a bolsa no espaço de aljava, junto dos acessórios.","Bolsa guardada no inventário não conta: o feitiço só puxa dela equipada."],
+["6. Quanto gasta","Uma runa por conjuração, do feitiço mais fraco ao mais forte. Os contínuos, como o feixe arcano e o sopro de fogo, também gastam uma só, não importa quanto tempo você segura.","Um pack de 64 são 64 feitiços."],
+["7. Comprar e achar","O Mercador de magos pode vender 8 runas arcanas, de fogo ou de gelo por 2 [[minecraft:emerald|esmeraldas]], e o Monge pode vender 8 de cura pelo mesmo preço. As casas deles nas vilas também têm runa no baú.","Pra ter o seu: villager sem profissão perto de um [[runes:crafting_altar|altar de runas]] vira Mercador de magos, e perto da [[paladins:monk_workbench]] vira Monge."],
+["8. Runa infinita","O encantamento Magia infinita faz os feitiços pararem de gastar runa. Vai em cajado, varinha, espada, montante, clava, martelo e glaive, e só vale com a arma na mão principal.","É raro na mesa de encantamento. No [[enchantinginfuser:enchanting_infuser]] você escolhe direto."],
+],"Primeiro dia de mago de fogo: 8 carvões e 8 pedregulhos no altar viram 64 runas.",runeTable],
+["arvore","skill_tree_rpgs:orb_of_oblivion","#b3701f","Árvore","Árvore de habilidades, uma por uma","São duas árvores: a da classe, que melhora os seus feitiços, e a das armas, que vale pra qualquer um. Aqui tem como funciona e o que cada habilidade faz.",
+["wizards:spell_book/arcane","wizards:spell_book/fire","wizards:spell_book/frost","archers:spell_book/archer","paladins:spell_book/paladin","paladins:spell_book/priest","rogues:spell_book/rogue","rogues:spell_book/warrior","skill_tree_rpgs:orb_of_oblivion"],[
+["1. Ganha pontos matando mob","Cada mob enche a barra das duas árvores ao mesmo tempo, e quanto mais vida ele tem, mais enche. Barra cheia dá 1 ponto. Minerar, assar e frasco de XP não contam.","<kbd>K</kbd> abre a árvore.","Matar muito no mesmo lugar para de render: espera uns 5 minutos ou muda de lugar."],
+["2. O primeiro ponto escolhe a classe","Cada classe começa num símbolo próprio no meio da tela. Pegou um, os outros sete fecham.",""],
+["3. Sobe andar por andar","São 3 andares. Em cada um você pega o bônus, 1 passiva, 1 feitiço melhorado e 1 melhoria desse feitiço. As opções são sempre em dupla: pegou uma, a outra trava.",""],
+["4. São 13 pontos, e fecham certinho","1 da classe mais 4 em cada andar. Dá pra completar o caminho inteiro, mas não dá pra pegar tudo: o que você deixa de fora é a sua escolha.",""],
+["5. Só melhora o que você usa","A árvore não ensina feitiço. Ela melhora os que já estão no seu livro, então grava o feitiço na [[spell_engine:spell_binding]] antes de gastar ponto nele.",""],
+["6. A árvore das armas é separada","Tem 6 pontos só dela e cada arma leva 2, então dá pra completar 3 tipos de arma. Pode misturar como quiser, sem depender da classe.",""],
+["7. Errou? Dá pra refazer","O [[skill_tree_rpgs:orb_of_oblivion]] devolve os pontos das duas árvores de uma vez, pra você montar de novo.","Segura o orbe e clica com o botão direito."],
+["8. Como ler os números","\"50% do seu poder de fogo\" quer dizer que o dano cresce junto com a sua arma, armadura e joias. \"Acumula até 3 vezes\" soma o efeito até 3 vezes enquanto você não deixa o tempo acabar.",""],
+["9. Dá pra ler tudo em português","A aba com a bandeira do Brasil, no canto direito da árvore, traduz só a árvore: nomes, efeitos e números. O resto do jogo fica no idioma que você escolheu. Os nomes daqui são os mesmos dela, com o inglês do lado.","Clica na bandeira. Clica de novo pra voltar. O jogo lembra da sua escolha.",""],
+],"Na dúvida, gasta nessa ordem: classe, bônus, passiva, o feitiço que você mais usa e a melhoria dele.",skTree],
+["encantar","enchantinginfuser:enchanting_infuser","#9a6ad6","Encantar","Encantar e consertar sem sofrimento","Encantamento deixou de ser loteria e a bigorna parou de ficar cara demais.",
+["enchantinginfuser:enchanting_infuser","enchantinginfuser:advanced_enchanting_infuser","minecraft:enchanting_table","minecraft:bookshelf","minecraft:lapis_lazuli","minecraft:anvil","minecraft:experience_bottle"],[
+["Escolher o encantamento","O [[enchantinginfuser:enchanting_infuser]] deixa escolher exatamente qual encantamento você quer e paga em níveis. [[minecraft:bookshelf|Estantes]] em volta liberam os mais fortes. Encantamentos de tesouro, como Remendo, continuam só no mundo.",""],
+["Infinidade e Remendo no mesmo arco","No Minecraft puro os dois não combinam. Aqui dá, direto na [[minecraft:anvil|bigorna]]: [[minecraft:bow|arco]] com o livro de Infinidade, depois com o de Remendo. A ordem tanto faz.",""],
+["Infusor avançado","O [[enchantinginfuser:advanced_enchanting_infuser]] também muda encantamentos que o item já tem, conserta usando níveis e devolve XP de encantamento que você não quer.",""],
+["Saber o que cada encantamento faz","Todo livro e item encantado mostra no tooltip uma explicação curta do encantamento.","Segura <kbd>Shift</kbd> no tooltip."],
+["Rerrolar na mesa normal","Na [[minecraft:enchanting_table|mesa de encantamento]] comum, um botão troca as opções oferecidas por um pouco de [[minecraft:lapis_lazuli|lápis]] e XP. Os itens ficam guardados na mesa e flutuam em cima dela.",""],
+["Bigorna justa","Consertar não fica impossível depois de algumas vezes, os custos são menores e renomear sai de graça. Os itens também ficam guardados nela.",""],
+],""],
+["coletar","minecraft:diamond_pickaxe","#39c5bb","Coletar","Minerar, cortar e colher","As tarefas repetitivas ficaram rápidas, sem virar trapaça.",
+["minecraft:diamond_pickaxe","minecraft:iron_axe","minecraft:wheat","advancednetherite:netherite_iron_pickaxe"],[
+["O veio inteiro de uma vez","Agachado, quebra um minério com a [[minecraft:diamond_pickaxe|picareta]] certa e o veio todo vem junto, até 64 blocos. Gasta durabilidade e um pouco de fome por bloco.","Segura <kbd>Shift</kbd> e quebra. Em pé você minera um bloco só."],
+["A árvore inteira cai","Quebra um tronco com o [[minecraft:iron_axe|machado]] e a árvore toda vem abaixo. Até árvore gigante cai inteira. Árvore grande demora mais pra cortar e gasta durabilidade por tronco.","Agachado você corta bloco por bloco, normal."],
+["Colher com o botão direito","Clique direito na plantação madura colhe e já replanta a semente.",""],
+["Mão que se repõe","Quando a pack na mão acaba (blocos, comida, poção, ferramenta quebrada), o jogo puxa outra igual do inventário.",""],
+],""],
+["pesca","fishofthieves:splashtail","#2f8fa8","Pesca","Pescar virou coleção","São 10 peixes novos, cada um com 6 cores e um lugar certo pra pescar. A vara puxa e relança sozinha, então dá pra deixar pescando e ir vendo o que vem.",
+["minecraft:fishing_rod","fishofthieves:splashtail","fishofthieves:stormfish","fishofthieves:battlegill","fishofthieves:earthworms","fishofthieves:grubs","fishofthieves:leeches","fishofthieves:oak_fish_plaque","fishofthieves:guardian_fruit","fishofthieves:pineapple"],[
+["Pesca no automático","Lança a [[minecraft:fishing_rod|vara]] uma vez e ela puxa e relança sozinha quando o peixe morde. Funciona com os peixes novos e com as iscas.","Deixa varas reservas na barra: quebrou uma, ele pega a próxima sozinho, da esquerda pra direita. Pra desligar, <kbd>V</kbd> abre as opções."],
+["Isca","Basta ter [[fishofthieves:earthworms]], [[fishofthieves:grubs]] ou [[fishofthieves:leeches]] no inventário: vai uma pro anzol a cada arremesso. Com isca o peixe morde um pouco mais rápido, e o peixe que gosta dela vem muito mais. Acabou a isca, a pesca continua.","Pra escolher qual usar, põe ela na outra mão."],
+["Onde achar isca","Cavando, com 5% de chance: [[fishofthieves:earthworms|minhoca]] na terra e na grama longe da água, [[fishofthieves:grubs|larva]] na areia longe da água, [[fishofthieves:leeches|sanguessuga]] na areia encostada na água, em praia ou rio. O pescador da vila também pode vender.","Fortuna na pá sobe a chance até 20%. Com Toque Suave não vem."],
+["Cores raras e troféus","Cada peixe tem 6 cores, e algumas só aparecem em certas horas ou lugares. Os peixes maiores, que às vezes nadam no meio dos outros, são troféus: têm mais vida e largam de 2 a 4 peixes.",""],
+["Cardume","Um monte de peixe junto, dando voltas na água, é um cardume. Joga a boia bem no meio e vem um peixe dele a cada puxada. Aparece no mar, no rio e no pântano, mais quando chove, e some em até 3 dias.",""],
+["Peixe na parede","A [[fishofthieves:oak_fish_plaque|placa de peixe]] mostra o seu peixe de enfeite. Dá pra fazer com qualquer madeira e com moldura de ferro, cobre ou ouro.","Pega o peixe vivo com um [[minecraft:water_bucket]] e clica na placa com ele. Clica de novo pra girar, e com balde de água pra tirar."],
+["Peixe que vira poção","Na poção estranha, [[fishofthieves:islehopper]] faz Respiração Aquática e [[fishofthieves:plentifin]] faz poção de Sorte. Assado, todo peixe novo enche de 2 coxinhas e meia a 3.",""],
+["Posto no mar","Uma construção de madeira no meio do oceano, com barris de fruta, isca, pólvora e fogos.","A [[explorerscompass:explorerscompass]] acha: procura por Seapost.","Só em terreno novo."],
+["Fruta do guardião","No oceano profundo tem uma árvore submersa que brilha. A [[fishofthieves:guardian_fruit]] dela faz os guardiões te ignorarem por 3 minutos, e o Guardião Mestre não te dá fadiga. Come uma antes de entrar no monumento.","","Só em terreno novo."],
+["Ilha Tropical","Uma ilha de coqueiro, mangueira e bananeira no mar quente, com abacaxi, romã e melancia. Nasce em parte das ilhas de cogumelo, então é rara: são umas 10 num raio de 12 mil blocos.","A [[naturescompass:naturescompass]] acha: procura por Tropical Island.","Só em terreno novo."],
+["Frutas","Fora da Ilha Tropical, [[fishofthieves:pineapple]], [[fishofthieves:mango]], [[fishofthieves:pomegranate]] e [[fishofthieves:banana]] nascem na selva esparsa. O [[fishofthieves:coconut]] vem também em navio naufragado e nos barris do posto no mar, e plantado vira coqueiro. O abacaxi é o que mais enche, e ainda sobra metade pra comer depois.","Um abacaxi na bancada vira 4 sementes.","As árvores só nascem em terreno novo."],
+],"Pra completar a coleção, leva as três iscas: sete dos dez peixes têm uma preferida.",fishTable],
+["cozinha","farmersdelight:hamburger","#e07b39","Cozinha","Cozinha e horta","Comida deixou de ser só pão e bife: tem prato que enche mais e dá efeito bom, e horta nova pra cuidar.",
+["farmersdelight:cooking_pot","farmersdelight:skillet","farmersdelight:cutting_board","farmersdelight:stove","farmersdelight:iron_knife","farmersdelight:tomato","farmersdelight:rice","farmersdelight:beef_stew"],[
+["Panela, frigideira e tábua","A [[farmersdelight:cooking_pot|panela]] faz sopa e prato com até 6 ingredientes, a [[farmersdelight:skillet|frigideira]] frita, e a [[farmersdelight:cutting_board|tábua de corte]] fatia carne, legume e até tronco. O [[farmersdelight:stove|fogão]] cozinha 6 coisas em cima e esquenta a panela.","A panela precisa de fogo embaixo: fogueira, fogão ou fornalha acesa."],
+["Faca","A [[farmersdelight:iron_knife|faca]] é arma rápida e a ferramenta da tábua. Matando porco com ela cai [[farmersdelight:ham]], e cortando grama vem [[farmersdelight:straw]].",""],
+["Comida que dá efeito","Sopa, ensopado e prato completo, tipo [[farmersdelight:beef_stew]] e [[farmersdelight:fried_rice]], dão Nutrição: a fome para de cair por até 5 minutos, a não ser quando você tá recuperando vida. [[farmersdelight:fruit_salad]] dá Regeneração e fatia de torta dá Velocidade.","Aqui no manual, clica na comida pra ver quanto ela enche. No jogo, é só passar o mouse no item."],
+["Banquete","Uns pratos grandes, como o [[farmersdelight:roast_chicken_block]], vão no chão e servem várias porções.",""],
+["Bebidas que resolvem","[[farmersdelight:hot_cocoa]] tira 1 efeito ruim, [[farmersdelight:milk_bottle]] tira 1 efeito qualquer, e [[farmersdelight:melon_juice]] cura um pouco.",""],
+["Horta nova","[[farmersdelight:tomato]], [[farmersdelight:onion]], [[farmersdelight:cabbage]] e [[farmersdelight:rice]] nascem silvestres pelo mundo. Arroz planta em água rasa, e tomate cresce alto se tiver [[farmersdelight:rope]] em cima.",""],
+["Solo rico","[[farmersdelight:organic_compost]] vira [[farmersdelight:rich_soil]] com o tempo, e nele tudo cresce mais rápido. Cogumelo plantado nele vira colônia.",""],
+],""],
+["bichos","naturalist:butterfly","#c79a2e","Bichos","Bichos e pets","O mundo tá cheio de bicho novo, e cuidar dos seus ficou mais fácil.",
+["naturalist:capture_net","naturalist:butterfly","naturalist:venison","naturalist:antler","friendsandfoes:crab_claw","alexsmobs:banana","alexsmobs:falconry_glove","alexsmobs:animal_dictionary","animal_feeding_trough:feeding_trough","respawnable_pets:etheric_gem","naturalist:whistle"],[
+["Bicho pra todo lado","Mais de cem animais com comportamento próprio: ursos, tigres, elefantes, gorilas, cangurus, crocodilos, orcas, cachalotes, águias, veados, borboletas, vaga-lumes e muito mais. Não tem bicho repetido: quando dois eram o mesmo, ficou só o melhor. Alguns são caça e dão [[naturalist:venison]], [[naturalist:antler]] e [[naturalist:hide]], outros são predadores.",""],
+["Livro dos bichos","Todo mundo ganha um [[alexsmobs:animal_dictionary]] na primeira vez que entra, com a ficha dos bichos novos. Ele é em inglês.",""],
+["Quem dá pra domar","Gorila e macaco-prego com [[alexsmobs:banana]], elefante sem presa ou filhote com [[alexsmobs:acacia_blossom]], canguru com [[minecraft:carrot]], corvo com [[minecraft:pumpkin_seeds]], dragão-de-komodo com muita [[minecraft:rotten_flesh]], vespa-caçadora com [[minecraft:spider_eye]], camarão-louva-a-deus com [[minecraft:tropical_fish]] e guaxinim com [[minecraft:egg]] jogado no chão perto da água.",""],
+["Montaria nova","O elefante domado te carrega, e com baú leva bagagem. O dragão-de-komodo aceita sela. No Nether tem o laviatã, que leva até 4 pessoas na lava com a [[alexsmobs:straddle_saddle]]. No End, a Baleia do End vem com a [[adventurez:ender_flute]].","Guia a baleia com a [[adventurez:chorus_fruit_on_a_stick|fruta do coro na vara]]."],
+["Águia no braço","Doma a águia com [[alexsmobs:fish_oil]], pega ela com a [[alexsmobs:falconry_glove]] e lança em quem você tá olhando. Com o [[alexsmobs:falconry_hood]] é você que pilota o voo.","Clique esquerdo com a luva lança a águia."],
+["Corvo carteiro","Corvo domado junta item do chão e leva pro baú que tiver uma moldura com aquele item.","Clica nele pra trocar entre sentar, seguir, passear e juntar."],
+["Anjo da guarda do End","O cosmaw, domado com [[alexsmobs:cosmic_cod]], te busca se você cair da ilha.",""],
+["Equipamento de bicho","[[alexsmobs:centipede_leggings]] escalam parede, [[alexsmobs:roadrunner_boots]] correm na areia, [[alexsmobs:flying_fish_boots]] planam pra fora da água e o [[alexsmobs:unsettling_kimono]] faz quase todo morto-vivo te ignorar.",""],
+["Bichos simpáticos","O caranguejo da praia dá a [[friendsandfoes:crab_claw]] (poção de Alcance) e o pinguim dá a [[friendsandfoes:penguin_feather]] (poção que acelera barco). Tem também vaca de flor, golem de cobre que aperta botão e outros.",""],
+["Pegar bicho pequeno","A [[naturalist:capture_net]] captura borboletas, vaga-lumes e outros bichinhos como item. A [[naturalist:knapsack]] carrega um bicho com você.","Coloca o item no chão pra soltar."],
+["Apito","O [[naturalist:whistle]] faz seu bicho domado alternar entre te seguir e ficar passeando.",""],
+["Cocho pros animais","Coloca a comida favorita de cada bicho no [[animal_feeding_trough:feeding_trough|cocho]] e eles vão sozinhos comer e procriar.",""],
+["Pet que volta","Usa a [[respawnable_pets:etheric_gem]] no seu pet. Se ele morrer, volta quando você dormir.","Agachado com a gema marca vários pets de uma vez."],
+["Ração","[[farmersdelight:dog_food]] cura o lobo e dá efeitos bons, [[farmersdelight:horse_feed]] faz a montaria correr e pular mais por um tempo.",""],
+],""],
+["casa","farmersdelight:oak_cabinet","#7d8791","Casa","Casa e construção","Coisas que deixam a base mais viva, organizada e bonita.",
+["farmersdelight:oak_cabinet","farmersdelight:wooden_basket","farmersdelight:tomato_crate","graveyard:oak_coffin","graveyard:gravestone","graveyard:ossuary","minecraft:campfire","minecraft:crafting_table"],[
+["Fogueira que cura","Ficar a até 5 blocos de uma [[minecraft:campfire|fogueira]] acesa (normal ou de alma) dá regeneração pra você e pros animais: meio coração a cada 2,5 segundos.","O efeito só dura enquanto você está perto. Saiu do raio, acaba em uns 3 segundos."],
+["Portas duplas juntas","Abre uma porta dupla, alçapão ou portão e o par abre junto. Funciona com placa de pressão também.","Agachado abre só uma."],
+["Bloco e porta animados","Portas, alçapões, alavancas, botões, baús e lanternas se mexem suave, e o [[minecraft:bell|sino]] balança.",""],
+["Mesa de trabalho que guarda","Fechou a [[minecraft:crafting_table|bancada]] no meio da receita? Os itens continuam lá, desenhados em cima dela.",""],
+["Guardar com estilo","[[farmersdelight:oak_cabinet|Armários]] guardam como barril, [[farmersdelight:tomato_crate|caixotes]] juntam 9 vegetais num bloco, o [[farmersdelight:wooden_basket|cesto]] recolhe item que cai nele, e caixões e urnas também são baús.",""],
+["Decoração macabra","No [[graveyard:ossuary]] você entalha bloco de osso em esqueletos e crânios, e tem [[graveyard:gravestone|lápides]] onde dá pra escrever.",""],
+["Projeto em holograma","Carrega uma construção salva e ela aparece como holograma no mundo, pra você construir em cima bloco por bloco.","<kbd>N</kbd> abre o menu; <kbd>N</kbd> + letra abre os submenus.","Com shader ligado o holograma aparece mal."],
+["Seleção no formato do bloco","O contorno de seleção segue o formato de escadas, lajes e outros blocos tortos.",""],
+["Mais de 350 blocos novos","Madeira queimada, pedra de concha, colmeias de toda madeira, placas de lona, tatames e muito mais. Tá tudo no inventário lá embaixo.",""],
+],"Quer mudar qualquer coisa do pack? No menu principal tem o botão Mods: escolhe o mod e clica na engrenagem."],
+["mochila","travelersbackpack:standard","#b08a52","Mochila","Inventário e mochilas","Mexer em item ficou rápido e bonito, e tem mochila pra carregar o dobro.",
+["travelersbackpack:standard","travelersbackpack:backpack_tank","travelersbackpack:hose","travelersbackpack:iron_tier_upgrade","travelersbackpack:magnet_upgrade","travelersbackpack:crafting_upgrade","travelersbackpack:white_sleeping_bag","travelersbackpack:bee"],[
+["Mochila do viajante","A [[travelersbackpack:standard]] tem inventário próprio, dois [[travelersbackpack:backpack_tank|tanques]] de líquido e um [[travelersbackpack:white_sleeping_bag|saco de dormir]] que não muda seu ponto de spawn. Pra deixar maior, aplica as melhorias na bancada de ferraria, uma depois da outra: [[travelersbackpack:iron_tier_upgrade|ferro]], ouro, [[travelersbackpack:diamond_tier_upgrade|diamante]] e netherite.","<kbd>B</kbd> abre a mochila que você tá vestindo. Veste ela no espaço de costas do inventário: assim ela volta com você quando você morre."],
+["Melhorias de função","Encaixa no lado direito da mochila: [[travelersbackpack:crafting_upgrade|bancada]], [[travelersbackpack:furnace_upgrade|fornalha]], [[travelersbackpack:magnet_upgrade|ímã]] que puxa item, [[travelersbackpack:feeding_upgrade|alimentação]] automática, [[travelersbackpack:void_upgrade|vazio]] que apaga lixo e outras.",""],
+["Mangueira","Com a mochila vestida, a [[travelersbackpack:hose]] usa o líquido dos tanques: despeja, puxa do mundo ou bebe direto do tanque (útil com poção e leite).","Segura <kbd>Z</kbd> com ela na mão pra trocar o modo."],
+["Mais de 40 mochilas temáticas","Junta a mochila padrão com itens de um tema e ela vira, por exemplo, a [[travelersbackpack:bee|de abelha]], a [[travelersbackpack:creeper|de creeper]] ou a [[travelersbackpack:diamond|de diamante]]. A [[travelersbackpack:villager|de villager]] só sai do vendedor ambulante.",""],
+["Livro de receitas de verdade","No inventário aparece a lista de todos os itens do pack. Passa o mouse num item pra ver como faz ou pra que serve.","<kbd>R</kbd> mostra a receita, <kbd>U</kbd> mostra onde usa."],
+["Andar com o inventário aberto","Dá pra andar, correr e pular com o inventário ou um baú aberto.",""],
+["Organizar com um botão","Organiza o inventário ou o [[minecraft:chest|baú]] na hora.","<kbd>P</kbd> ou o botão na tela."],
+["Truques de mouse","Segura o botão direito e passa por cima dos slots pra distribuir. Segura o esquerdo pra juntar. A rodinha move itens entre inventário e baú.",""],
+["Ver antes de usar","Borda colorida por raridade, durabilidade no tooltip, quanto cada comida enche, o desenho do acabamento da armadura e o mob dentro de cada ovo só de passar o mouse. Um aviso no canto mostra cada item e XP que você pega.",""],
+],""],
+["tela","minecraft:spyglass","#f0c043","Tela","Tela e câmera","O que aparece na sua tela e como você olha pro mundo.",
+["minecraft:spyglass","minecraft:compass","minecraft:book","mutantmonsters:endersoul_hand"],[
+["Zoom","Aproxima a visão, como uma [[minecraft:spyglass|luneta]] sempre na mão. A rodinha aproxima ainda mais.","Segura <kbd>C</kbd>."],
+["Barra de vida nos mobs","Todo mob mostra a barra de vida em cima da cabeça.","<kbd>H</kbd> troca o estilo da barra."],
+["Saber o que é cada coisa","Olhando pra um bloco ou mob, aparece no topo da tela o nome, a vida e de qual parte do jogo ele vem.","Segura <kbd>Shift</kbd> pra ver mais detalhes."],
+["Ver o próprio corpo","Em primeira pessoa, olhando pra baixo você vê suas pernas, braços e armadura.","<kbd>F7</kbd> liga e desliga."],
+["Esconder a interface","O F1 ganhou um meio termo: some a HUD mas continua o item na mão, bom pra print.","<kbd>F1</kbd> várias vezes."],
+["F3 que dá pra ler","A tela de debug ficou organizada e com cores.",""],
+],""],
+["som","graveyard:incarnated_evil_music_disc","#c25e9a","Som","Som e detalhes","Grande parte do clima do pack você sente sem perceber: o som e os pequenos detalhes.",
+["minecraft:jukebox","minecraft:note_block","graveyard:incarnated_evil_music_disc","friendsandfoes:music_disc_around_the_corner","minecraft:amethyst_shard"],[
+["Som de ambiente","Cada bioma, altura, hora do dia e clima tem fundo próprio: vento nas montanhas, insetos de noite, eco nas cavernas.",""],
+["Passos com material","Cada bloco tem passo próprio. Baú range, armadura tilinta, e os mobs também fazem barulho ao andar.",""],
+["Som que bate e ecoa","Caverna tem eco de verdade e som atrás de parede chega abafado. Dá pra ouvir mob antes de ver.",""],
+["Chuva diferente","Chuva caindo no vidro, no metal, nas folhas e na água soa diferente, e a tempestade traz vento e trovão.",""],
+["Clima com vento","Chuva e neve vêm tortas com o vento, tem névoa e tempestade de areia no deserto.",""],
+["Trilha de cada bioma","Mais de 140 músicas novas no estilo das originais, e cada bioma tem as suas. Floresta, deserto, neve e caverna soam diferentes.",""],
+["Músicas novas","Discos novos pra achar e tocar na [[minecraft:jukebox]], como o [[graveyard:incarnated_evil_music_disc|Incarnated Evil]] dos cemitérios. Mais de 170 sons novos em menus, itens e blocos.",""],
+["Detalhes por todo lado","Faísca no fogo, villager roncando, [[minecraft:amethyst_shard|ametista]] e minério de ouro e diamante brilhando, cada poção com sua partícula, rastro em flecha e tela tremendo com explosão.",""],
+["Mobs mais vivos","Os mobs piscam, mexem orelha e rabo e se movem de um jeito mais natural, e o seu personagem também ganha animações novas. A camada de fora da skin aparece em 3D.",""],
+],""],
+];
+const KEYS=[["R","Rolar pra esquivar"],["C","Zoom (segura)"],["I","Lista de shaders"],["K","Árvore de habilidades"],["Botão direito","Lança o primeiro feitiço da barra"],["2 a 9","Lança os outros feitiços da barra"],["Alt + número","Troca de item sem lançar feitiço"],["F10","Liga e desliga o shader"],["F9","Recarrega o shader"],["Shift + F8","Liga e desliga o ganho de FPS"],["Alt + F8","Compara antes e depois do ganho de FPS"],["Alt esquerdo","Dragão desce (montado)"],["Tecla do lado do 1","Dragão cospe fogo (montado)"],["M","Mapa grande"],["Z","Amplia o minimapa (segura)"],["J","Marca um ponto no mapa"],["U","Lista de pontos marcados"],["Y","Opções do minimapa"],["B","Abre a mochila"],["P","Organizar inventário"],["F7","Mostrar o corpo em primeira pessoa"],["N","Menu de schematics"],["H","Estilo da barra de vida"],["V","Opções da pesca automática"],["Shift","Minerar o veio, cortar bloco a bloco, ver detalhes"],["R / U","No inventário: receita e usos do item"],["F1","Modos de esconder a HUD"],["W A D","Controle da elytra, voando"]];
+
+let D=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm=id=>D&&(D.names[id]||(D.items[id]&&D.items[id][0]))||id.split(":")[1].replace(/_/g," ");
+const icon=(id,z)=>{const i=D?D.icons[id]:undefined;if(i===undefined||i<0)return `<i class="ic none" style="--z:${z||32}px"></i>`;return `<i class="ic" style="--z:${z||32}px;--x:${i%D.cols};--y:${Math.floor(i/D.cols)}"></i>`};
+const enOf=id=>(D.en&&D.en[id])||"";
+/* receitas do mesmo lugar ficam juntas; nas runas, a comum vem antes da forte */
+const recOf=id=>{const l=D.recipes.filter(r=>r.o[0]===id);return id.startsWith("runes:")?l.sort((a,b)=>(a.t==="runes")-(b.t==="runes")||a.o[1]-b.o[1]):l};
+const usesOf=id=>{const out=[];for(const r of D.recipes){const s=JSON.stringify([r.g,r.i,r.c,r.tool]);if(s.includes('"'+id+'"')||Object.entries(D.tags).some(([t,l])=>l.includes(id)&&s.includes('"#'+t+'"'))){if(!out.includes(r.o[0])&&r.o[0]!==id)out.push(r.o[0])}}return out};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const dsc=id=>{let s=D.desc&&D.desc[id];if(!s)return"";const i=s.indexOf(". ");if(i>0&&norm(s.slice(0,i))===norm(nm(id)))s=s.slice(i+2);return s};
+const chipify=(t,c)=>t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,id,lab)=>`<button class="chip" data-id="${esc(id)}" style="--c:${c}">${D?icon(id,20):""}<span>${esc(lab||nm(id))}</span></button>`);
+
+/* comida: n fome e s saturação em pontos (2 pontos = 1 coxinha), t segundos comendo, a = come de barriga cheia, e efeitos, x extras, p = porção que sai da peça inteira */
+const num=v=>String(v).replace(".",",");
+const dur=s=>s<60?s+" s":Math.floor(s/60)+" min"+(s%60?" "+s%60+" s":"");
+const BAD=["Fome","Veneno","Náusea","Fraqueza"];
+const foodOf=id=>{const f=D.food&&D.food[id];return f&&f.p?{...D.food[f.p],part:f.p}:f};
+const hunger=n=>`<span class="hg" role="img" aria-label="${num(n/2)} ${n>2?"coxinhas":"coxinha"} de fome">${"<i></i>".repeat(n>>1)}${n%2?'<i class="h"></i>':""}</span>`;
+const effTxt=e=>`${e[0]}${e[1]>1?" "+["","I","II","III","IV"][e[1]]:""} por ${dur(e[2])}${e[3]<100?` (${e[3]}% de chance)`:""}`;
+function foodBox(id){
+ const f=foodOf(id);if(!f)return"";
+ const drink=!f.n;const row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;let h="";
+ if(f.n)h+=row("Fome",`${hunger(f.n)}${num(f.n/2)} ${f.n>2?"coxinhas":"coxinha"}`)+row("Saturação",`${num(f.s||0)}<small>Reserva escondida: gasta antes de a fome começar a cair.</small>`);
+ else h+=row("Fome","Não enche");
+ const fx=[...(f.e||[]).map(e=>`<div${BAD.includes(e[0])?' class="bad"':""}>${esc(effTxt(e))}</div>`),...(f.x||[]).map(x=>`<div>${esc(x)}</div>`)];
+ if(fx.length)h+=row("Efeito",fx.join(""));
+ h+=row(drink?"Tempo tomando":"Tempo comendo",`${num(f.t)} s`);
+ if(f.a&&f.n)h+=row("Barriga cheia","Dá pra comer mesmo assim");
+ return `<div class="eat"><b>${f.part?(f.part.endsWith("_slice")?"CADA FATIA":"CADA PORÇÃO"):drink?"AO TOMAR":"AO COMER"}</b><dl>${h}</dl></div>`;
+}
+const foodTip=id=>{const f=foodOf(id);if(!f)return"";return(f.n?hunger(f.n):"")+[...(f.e||[]).map(effTxt),...(f.x||[])].map(t=>`<small>${esc(t)}</small>`).join("")};
+
+function renderBook(){
+ const G=Object.fromEntries(GROUPS);const lk=(id,ic,l)=>`${G[id]?`<span class="grp">${G[id]}</span>`:""}<a href="#${id}" data-id="${id}">${ic?icon(ic,22):""}${l}</a>`;
+ document.getElementById("toc").innerHTML=lk("jogar","minecraft:ender_pearl","Server e download")+CH.map(c=>lk(c[0],c[1],c[3])).join("")+lk("inventario","minecraft:crafting_table","Todos os itens")+lk("teclas",null,"Teclas");
+ document.getElementById("book").innerHTML=CH.map((c,i)=>`<section class="ch" id="${c[0]}" style="--c:${c[2]}"><div class="side"><div class="badge">${icon(c[1],56)}</div><div><div class="n">Capítulo ${i+1}</div><h2>${c[4]}</h2></div></div><div><p class="intro">${c[5]}</p><div class="strip">${c[6].map(id=>`<button class="slot" data-id="${id}" aria-label="${esc(nm(id))}">${icon(id,32)}</button>`).join("")}</div>${c[9]&&!c[9].after?c[9]():""}<div class="items">${c[7].map(t=>`<div class="it"><h3>${t[0]}</h3><p>${chipify(t[1],c[2])}</p>${t[2]?`<div class="how">${chipify(t[2],c[2])}</div>`:""}${t[3]?`<div class="warn">${t[3]}</div>`:""}</div>`).join("")}${c[8]?`<div class="tip"><b>Dica</b>${chipify(c[8],c[2])}</div>`:""}</div>${c[9]&&c[9].after?c[9]():""}</div></section>`).join("");
+ document.getElementById("kg").innerHTML=KEYS.map(k=>`<div class="k"><kbd>${k[0]}</kbd><span>${k[1]}</span></div>`).join("");
+ document.querySelectorAll(".hero [data-i],.join [data-i]").forEach(el=>{el.outerHTML=icon(el.dataset.i,24)});
+ const links=[...document.querySelectorAll(".toc a")];
+ const bar=document.querySelector(".toc .in");let lock=0;
+ const mark=id=>{links.forEach(a=>a.classList.toggle("on",a.dataset.id===id));const on=links.find(a=>a.dataset.id===id);if(on){const br=bar.getBoundingClientRect(),r=on.getBoundingClientRect();bar.scrollTo({left:bar.scrollLeft+r.left-br.left-(bar.clientWidth-r.width)/2,behavior:"smooth"})}};
+ /* bordas: esmaece e mostra seta só do lado que ainda tem capítulo escondido */
+ const nav=document.querySelector(".toc");nav.insertAdjacentHTML("beforeend",'<button class="sc l" aria-label="Capítulos anteriores">‹</button><button class="sc r" aria-label="Mais capítulos">›</button>');
+ const sl=nav.querySelector(".sc.l"),sr=nav.querySelector(".sc.r");
+ const edges=()=>{const max=bar.scrollWidth-bar.clientWidth;const a=bar.scrollLeft>2,b=bar.scrollLeft<max-2;bar.classList.toggle("fl",a);bar.classList.toggle("fr",b);sl.classList.toggle("vis",a);sr.classList.toggle("vis",b)};
+ bar.addEventListener("scroll",edges,{passive:true});new ResizeObserver(edges).observe(bar);edges();
+ sl.addEventListener("click",()=>bar.scrollBy({left:-bar.clientWidth*.7,behavior:"smooth"}));sr.addEventListener("click",()=>bar.scrollBy({left:bar.clientWidth*.7,behavior:"smooth"}));
+ const io=new IntersectionObserver(es=>{if(Date.now()<lock)return;es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)})},{rootMargin:"-30% 0px -65% 0px"});
+ bar.addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.id);if(!t)return;lock=Date.now()+1200;mark(a.dataset.id);const off=document.querySelector(".toc").offsetHeight+12;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"","#"+a.dataset.id)});
+ document.querySelectorAll("#jogar,.ch,#inventario,#teclas").forEach(s=>io.observe(s));
+}
+
+/* troca de classe na árvore */
+document.getElementById("book").addEventListener("click",e=>{const b=e.target.closest("[data-sk]");if(!b||b.getAttribute("aria-selected")==="true")return;const box=b.closest(".sk"),p=box.querySelector(".skb");box.querySelectorAll("[data-sk]").forEach(x=>x.setAttribute("aria-selected",x===b));p.innerHTML=skBody(b.dataset.sk);p.classList.remove("in");void p.offsetWidth;p.classList.add("in")});
+
+/* troca mão/altar na tabela de runas */
+document.getElementById("book").addEventListener("click",e=>{const b=e.target.closest(".rsw button");if(!b)return;const box=b.closest(".runes");box.querySelectorAll(".rsw button").forEach(x=>x.setAttribute("aria-pressed",x===b));box.querySelectorAll(".ct[data-hand]").forEach(c=>{c.textContent=c.dataset.hand*b.dataset.m;c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")})});
+
+/* materiais que servem no mesmo espaço se revezam, como no livro de receitas; param com o mouse ou o foco em cima */
+let turn=0;
+setInterval(()=>{if(document.hidden)return;turn++;document.querySelectorAll(".runes .slot[data-cyc]").forEach(b=>{if(b.matches(":hover,:focus"))return;const v=JSON.parse(b.dataset.cyc);b.dataset.id=v[turn%v.length];b.innerHTML=icon(b.dataset.id,32)})},1600);
+
+/* inventário */
+let tab="all";
+function renderTabs(){
+ const t=[["all","Tudo","minecraft:chest"],...Object.entries(CATN).map(([k,v])=>[k,v[0],v[1]])];
+ document.getElementById("tabs").innerHTML=t.map(x=>`<button class="tab" data-t="${x[0]}" aria-pressed="${x[0]===tab}">${icon(x[2],24)}${x[1]}</button>`).join("");
+}
+function renderGrid(){
+ const q=norm(document.getElementById("q").value.trim());
+ const order=["tool","arm","food","item","block"];
+ const ids=Object.keys(D.items).filter(id=>(tab==="all"||D.items[id][1]===tab)&&(!q||norm(D.items[id][0]).includes(q)||norm(enOf(id)).includes(q)||(D.desc&&D.desc[id]&&norm(D.desc[id]).includes(q)))).sort((a,b)=>order.indexOf(D.items[a][1])-order.indexOf(D.items[b][1])||D.items[a][0].localeCompare(D.items[b][0],"pt"));
+ document.getElementById("grid").innerHTML=ids.length?ids.map(id=>`<button class="slot" data-id="${id}" aria-label="${esc(D.items[id][0])}">${icon(id,32)}</button>`).join(""):`<div class="empty">Nenhum item com esse nome.</div>`;
+ document.getElementById("cnt").textContent=`${ids.length} ${ids.length===1?"item":"itens"}`;
+}
+
+/* tooltip: com a janela aberta ele mora dentro do <dialog>, que fica na camada de cima do navegador e cobriria qualquer z-index */
+const tt=document.getElementById("tt");
+document.addEventListener("pointerover",e=>{const s=e.target.closest(".slot[data-id]");if(!s||!D){return}const id=s.dataset.id;const tag=s.dataset.tag;const has=recOf(id).length;const ds=dsc(id);tt.innerHTML=`${esc(nm(id))}${enOf(id)?`<small>${esc(enOf(id))}</small>`:""}${foodTip(id)}${ds&&!(dlg.open&&id===mbox.dataset.id)?`<small class="dsc">${esc(ds.length>150?ds.slice(0,ds.lastIndexOf(" ",147))+"...":ds)}</small>`:""}${tag?`<small>Qualquer item de: ${esc(tag)}</small>`:""}<small>${has?"Clique pra ver a receita":(D.items[id]?"Clique pra ver detalhes":"Item do Minecraft")}</small>`;const home=dlg.open?dlg:document.body;if(tt.parentNode!==home)home.appendChild(tt);if(tt.style.display!=="block"){tt.style.display="block";tt.classList.remove("in");void tt.offsetWidth;tt.classList.add("in")}});
+document.addEventListener("pointermove",e=>{if(tt.style.display!=="block")return;const x=Math.min(e.clientX+14,innerWidth-tt.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tt.offsetHeight-8);tt.style.left=x+"px";tt.style.top=y+"px"});
+document.addEventListener("pointerout",e=>{if(e.target.closest(".slot[data-id]"))tt.style.display="none"});
+
+/* modal de receita */
+const dlg=document.getElementById("dlg"),mbox=document.getElementById("mbox");
+let hist=[],cyc=null,ri=0;
+const variants=x=>{if(x==null)return[];let v;if(typeof x==="object"&&x.any)v=x.any.flatMap(variants);else if(typeof x==="string"&&x.startsWith("#"))v=D.tags[x.slice(1)]||[];else v=[x];const ok=v.filter(i=>D.icons[i]!==undefined);return ok.length?ok:v};
+/* aba: o lugar e, quando há mais de uma receita nele, o material que muda */
+const parts=r=>[...new Set([...(r.g||[]).flat(),...(r.i||[])].filter(x=>x!=null).map(x=>JSON.stringify(x)))];
+function tabNames(rs){
+ const st=r=>(ST[r.t]||["Receita"])[0];
+ const out=rs.map(r=>{if(r.lbl)return r.lbl;const same=rs.filter(o=>!o.lbl&&st(o)===st(r));if(same.length<2)return st(r);
+  const dif=parts(r).filter(p=>!same.every(o=>parts(o).includes(p))).map(p=>{const v=[...new Set(variants(JSON.parse(p)).map(nm))];return v.length>1&&v.length<4?v.slice(0,-1).join(", ")+" ou "+v[v.length-1]:v[0]});
+  return st(r)+(dif.length?": "+dif[0]:"")});
+ return out.map((n,k)=>out.filter(x=>x===n).length>1?n+" "+(out.slice(0,k+1).filter(x=>x===n).length):n)}
+/* espaços que aceitam mais de um item, por escrito */
+function choices(r){
+ const sets=[...new Set([...parts(r),...[r.c,r.tool].filter(Boolean).map(x=>JSON.stringify(x))].map(p=>[...new Set(variants(JSON.parse(p)).map(nm))]).filter(v=>v.length>1).map(v=>JSON.stringify(v)))].map(x=>JSON.parse(x));
+ return sets.map(v=>{const l=v.slice(0,6),m=v.length-l.length;return`<p class="note"><b>Serve qualquer um:</b> ${esc(m?l.join(", ")+` e mais ${m}`:l.slice(0,-1).join(", ")+" ou "+l[l.length-1])}.</p>`}).join("")}
+const slot=(x,big,count)=>{if(x==null)return`<div class="slot empty"></div>`;const v=variants(x);const tag=typeof x==="string"&&x.startsWith("#")?x.slice(1):"";if(!v.length)return`<div class="slot empty" title="${esc(tag)}"></div>`;return`<button class="slot${big?" big":""}" data-id="${esc(v[0])}" data-v='${esc(JSON.stringify(v))}'${tag?` data-tag="${esc(tag)}"`:""}>${icon(v[0],big?40:32)}${count>1?`<span class="ct">${count}</span>`:""}</button>`};
+function layout(r){
+ const st=ST[r.t]||["Receita",null];
+ let h=`<div class="station">${st[1]?icon(st[1],24):""}${st[0]}${r.lbl?`: <b>${esc(r.lbl)}</b>`:""}</div><div class="layout">`;
+ if(r.t==="craft"){const g=[0,1,2].map(y=>[0,1,2].map(x=>(r.g[y]||[])[x]??null));h+=`<div class="g3">${g.flat().map(c=>slot(c)).join("")}</div>`}
+ else if(r.t==="shapeless"){const c=[...r.i];while(c.length<9)c.push(null);h+=`<div class="g3">${c.slice(0,9).map(x=>slot(x)).join("")}</div>`}
+ else if(["smelting","blasting","smoking","campfire_cooking"].includes(r.t)){h+=`<div style="display:grid;gap:4px;justify-items:center">${slot(r.i[0])}<div class="flame"></div></div>`}
+ else if(r.t==="smithing"){h+=`<div style="display:flex">${r.i.map(x=>slot(x)).join("")}</div>`}
+ else if(r.t==="stonecutting"){h+=slot(r.i[0])}
+ else if(r.t==="cooking"){const c=[...r.i];while(c.length<6)c.push(null);h+=`<div class="g2">${c.slice(0,6).map(x=>slot(x)).join("")}</div>${r.c?`<div style="display:grid;gap:2px;justify-items:center"><span class="note">pote</span>${slot(r.c)}</div>`:""}`}
+ else if(r.t==="brewing"){h+=`<div style="display:grid;gap:4px;justify-items:center"><span class="note">ingrediente</span>${slot(r.i[1])}<span class="note">na poção</span>${slot(r.i[0])}</div>`}
+ else if(r.t==="carving"){h+=slot(r.i[0])}
+ else if(r.t==="cutting"){h+=`<div style="display:flex;gap:6px;align-items:center">${slot(r.i[0])}<span class="note">com</span>${slot(r.tool)}</div>`}
+ else{h+=`<div style="display:flex">${(r.i||[]).map(x=>slot(x)).join("")}</div>`}
+ h+=`<div class="arrow"></div>${slot(r.o[0],true,r.o[1])}${(r.x||[]).length?`<div class="extra"><span class="note">e também</span><div>${r.x.map(x=>slot(x[0],false,x[1])).join("")}</div></div>`:""}</div>`;
+ h+=choices(r);
+ const luck=[[r.o[0],r.o[1],r.p],...(r.x||[])].filter(x=>x[2]);if(luck.length)h+=`<p class="note">${luck.map(x=>`${esc(nm(x[0]))}: ${x[2]}% de chance`).join(". ")}.</p>`;
+ if(r.t==="shapeless")h+=`<p class="note">Sem forma: os itens podem ir em qualquer lugar da grade.</p>`;
+ if(["smelting","blasting","smoking","campfire_cooking"].includes(r.t))h+=`<p class="note">Coloca qualquer combustível embaixo.</p>`;
+ if(r.t==="brewing")h+=`<p class="note">Precisa de pó de blaze como combustível no suporte.</p>`;
+ if(r.t==="carving")h+=`<p class="note">Clique direito no ossuário com o bloco de osso na mão.</p>`;
+ if(r.t==="runes")h+=`<p class="note">Pedregulho no primeiro espaço, material no segundo.</p>`;
+ if(r.t==="cooking")h+=`<p class="note">A panela precisa de fogo embaixo.</p>`;
+ return h;
+}
+function openItem(id,push){
+ if(!D)return;
+ if(push!==false&&dlg.open&&hist[hist.length-1]!==id)hist.push(id);else if(!dlg.open)hist=[id];
+ ri=0;draw(id);
+ if(!dlg.open)dlg.showModal();
+}
+function draw(id){
+ const rs=recOf(id),us=usesOf(id).slice(0,32),it=D.items[id];
+ const cat=it?CATN[it[1]][0]:"Item do Minecraft";
+ let h=`<div class="mhead">${icon(id,48)}<div><h3>${esc(nm(id))}</h3><div class="cat">${enOf(id)?`${esc(enOf(id))} · `:""}${cat}</div></div>${hist.length>1?`<button class="btn" data-back>Voltar</button>`:""}<button class="btn" data-close aria-label="Fechar">Fechar</button></div>`;
+ if(dsc(id))h+=`<p class="what"><b>PRA QUE SERVE</b>${esc(dsc(id))}</p>`;
+ h+=foodBox(id);
+ const tn=tabNames(rs);
+ if(rs.length>1)h+=`<div class="rtabs">${rs.map((r,k)=>`<button class="btn" data-r="${k}" aria-pressed="${k===ri}">${esc(tn[k])}</button>`).join("")}</div>`;
+ if(rs.length)h+=`<div class="rec-area">${layout(rs[ri])}</div>`;
+  else h+=`<div class="rec-area"><p class="none-txt">${D.how&&D.how[id]?esc(D.how[id]):it?"Esse não tem receita de craft.":"Item do Minecraft normal."}</p></div>`;
+ if(us.length)h+=`<div class="uses"><h4>Usado pra fazer</h4><div class="row">${us.map(u=>`<button class="slot" data-id="${u}">${icon(u,32)}</button>`).join("")}</div></div>`;
+ mbox.innerHTML=h;mbox.dataset.id=id;
+ clearInterval(cyc);let k=0;
+ cyc=setInterval(()=>{k++;mbox.querySelectorAll(".slot[data-v]").forEach(s=>{const v=JSON.parse(s.dataset.v);if(v.length<2)return;const n=v[k%v.length];s.dataset.id=n;const big=s.classList.contains("big");const ct=s.querySelector(".ct");s.innerHTML=icon(n,big?40:32)+(ct?ct.outerHTML:"")})},1200);
+}
+mbox.addEventListener("click",e=>{
+ if(e.target.closest("[data-close]")){dlg.close();return}
+ if(e.target.closest("[data-back]")){hist.pop();ri=0;draw(hist[hist.length-1]);return}
+ const t=e.target.closest("[data-r]");if(t){ri=+t.dataset.r;draw(mbox.dataset.id);return}
+ const s=e.target.closest(".slot[data-id]");if(s&&s.dataset.id!==mbox.dataset.id){tt.style.display="none";openItem(s.dataset.id)}
+});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{clearInterval(cyc);tt.style.display="none"});
+document.addEventListener("click",e=>{if(dlg.contains(e.target))return;const b=e.target.closest(".chip[data-id],.slot[data-id]");if(b){tt.style.display="none";openItem(b.dataset.id)}});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.t;renderTabs();renderGrid()});
+document.getElementById("q").addEventListener("input",()=>D&&renderGrid());
+
+/* cena com blocos reais */
+const cv=document.getElementById("scene");const atlas=new Image();atlas.src="atlas.png";
+function drawScene(){
+ if(!D||!atlas.complete)return;
+ const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const dpr=Math.min(2,devicePixelRatio||1);
+ cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);c.imageSmoothingEnabled=false;
+ const tile=(id,x,y,s,a)=>{const i=D.icons[id];if(i===undefined)return;c.globalAlpha=a??1;c.drawImage(atlas,(i%D.cols)*32,Math.floor(i/D.cols)*32,32,32,x,y,s,s);c.globalAlpha=1};
+ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ c.fillStyle="#fff3d6";c.globalAlpha=.9;c.beginPath();c.arc(W*(W<700?.82:.78),H*(W<700?.6:.3),Math.min(W,H)*(W<700?.07:.09),0,7);c.fill();c.globalAlpha=1;
+ const fog=[["#ecc0a6",.74,10],["#cf9f8f",.8,14],["#a99c80",.86,18]];
+ fog.forEach(([col,base,s])=>{let h=0;c.fillStyle=col;for(let x=0;x<W;x+=s){h+=(rnd()-.5)*s*1.2;h=Math.max(-H*.08,Math.min(H*.06,h));const y=Math.round((H*base+h)/s)*s;c.fillRect(x,y,s,H-y)}});
+ const s=Math.max(16,Math.min(W<700?Math.round(W/16):Math.round(W/34),Math.round(H/14)));let col=[];let hgt=3;
+ /* o chão não pode subir por trás do texto: mede onde o texto termina e limita a altura das colunas embaixo dele */
+ const cr=cv.getBoundingClientRect(),txt=[...document.querySelectorAll(".hero .t > *")].map(e=>e.getBoundingClientRect());
+ const tL=Math.min(...txt.map(r=>r.left))-cr.left-s,tR=Math.max(...txt.map(r=>r.right))-cr.left+s,tB=Math.max(...txt.map(r=>r.bottom))-cr.top+10;
+ const capTxt=Math.max(1,Math.floor((H-tB)/s));
+ for(let x=0;x<=W/s+1;x++){hgt+=Math.round((rnd()-.5)*1.6);hgt=Math.max(2,Math.min(5,hgt));const under=(x+1)*s>tL&&x*s<tR;col.push(under?Math.min(hgt,capTxt):hgt)}
+ const top=H;col.forEach((n,i)=>{const x=i*s;for(let k=0;k<n;k++){const y=top-(k+1)*s;const id=k===n-1?"minecraft:grass_block":(k>=n-3?"minecraft:dirt":"minecraft:stone");tile(id,x,y,s)}});
+ const trees=(W<700?[.84]:[.66,.9]).filter(f=>{const x=W*f;return x+3*s<tL||x-2*s>tR});trees.forEach((f,você)=>{const tx=Math.round(W*f/s);const th=col[tx]||3;const gy=top-th*s;const hh=você?3:4;
+ for(let k=1;k<=hh;k++)tile("minecraft:oak_log",tx*s,gy-k*s,s);
+ for(let dy=hh-1;dy<=hh+1;dy++)for(let dx=-2;dx<=2;dx++){if(dy===hh+1&&Math.abs(dx)===2)continue;tile("minecraft:oak_leaves",(tx+dx)*s,gy-(dy+1)*s,s)}});
+ c.fillStyle="rgba(0,0,0,.12)";c.fillRect(0,0,W,0);
+}
+const ro=new ResizeObserver(drawScene);ro.observe(cv);atlas.onload=drawScene;document.fonts&&document.fonts.ready.then(drawScene);
+
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;renderBook();renderTabs();renderGrid();drawScene()}).catch(()=>{document.getElementById("book").innerHTML='<p style="padding:40px 0">Não consegui carregar os itens. Recarrega a página.</p>'});
+renderTabs&&0;
+/* server ao vivo: o PC de quem hospeda grava no banco (tools/vigia.py) e o navegador escuta; sem sinal há 150 s, conta como fechado */
+{
+ const box=document.getElementById("jogar"),T=document.getElementById("svt"),P=document.getElementById("svd"),ip=document.getElementById("ip");
+ const SITE="https://arturoandreatta.github.io/superamigos";let st,seen=0;
+ const put=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+ const ago=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?m+" min":Math.floor(m/60)+"h"+String(m%60).padStart(2,"0")};
+ const draw=()=>{
+  const on=!!(st&&st.on&&st.ip&&Date.now()-seen<15e4);box.dataset.s=on?"on":"off";
+  put(T,on?"Server aberto":"Server fechado");
+  if(on){put(ip.firstElementChild,st.ip);const n=st.jogadores||0;put(P,`${n?n+" jogando":"Ninguém jogando"}, aberto há ${ago(Date.now()-st.desde)}.`)}
+  else put(P,"Quando o mundo abrir, o endereço aparece aqui sozinho. Ele muda a cada vez.");
+ };
+ const lost=()=>{if(st!==undefined)return;box.dataset.s="off";put(T,"Server");P.innerHTML=`Não deu pra ver daqui se está aberto. O status ao vivo fica em <a href="${SITE}/#jogar" target="_blank" rel="noopener">arturoandreatta.github.io/superamigos</a>.`};
+ try{
+  const es=new EventSource("https://modpack-superamigos-default-rtdb.firebaseio.com/status.json");
+  const got=e=>{const m=JSON.parse(e.data);const first=st===undefined;if(m.path==="/")st=e.type==="put"?m.data:{...st,...m.data};else st={...st,[m.path.slice(1)]:m.data};seen=first?(st&&st.visto||0):Date.now();draw()};
+  es.addEventListener("put",got);es.addEventListener("patch",got);setTimeout(lost,8000);
+ }catch{lost()}
+ setInterval(()=>{if(st!==undefined)draw()},15e3);
+ let back;
+ ip.addEventListener("click",async()=>{
+  const t=ip.firstElementChild.textContent,l=ip.lastElementChild;let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();ok=document.execCommand("copy");a.remove();ip.focus()}
+  l.textContent=ok?"Copiado":"Não deu";ip.classList.toggle("ok",ok);clearTimeout(back);back=setTimeout(()=>{l.textContent="Copiar";ip.classList.remove("ok")},1800);
+ });
+ fetch("pack.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{
+  put(document.getElementById("pkt"),"Modpack "+p.versao);
+  put(document.getElementById("pkd"),`O launcher atualiza tudo sozinho e entra no server num clique. São ${p.mods} mods, shaders, texturas e as teclas já configuradas. Última versão em ${p.data.split("-").reverse().join("/")}.`);
+  document.getElementById("mrp").href=SITE+"/"+p.arquivo;
+  put(document.getElementById("pkm"),` (uns ${p.mb} MB)`);
+  const n=document.getElementById("nov");n.hidden=!p.mudancas.length;n.querySelector("ul").innerHTML=[...p.mudancas.map(x=>`<li>${esc(x)}</li>`),...(p.anteriores||[]).map(v=>`<li class="ant">Na ${v.versao}<ul>${v.mudancas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`)].join("");
+ }).catch(()=>{});
+}
+
+}
+</script>
+</body>
+</html>

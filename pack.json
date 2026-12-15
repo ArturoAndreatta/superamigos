@@ -1,0 +1,57 @@
+{
+ "versao": "1.17.0",
+ "data": "2026-12-15",
+ "arquivo": "Distant-Horizons-Arturo-1.17.0.mrpack",
+ "tamanho": 4789600,
+ "mods": 210,
+ "mb": 658,
+ "mudancas": [
+  "Totem ficou raro: o Evocador solta mais ou menos 1 em cada 3 e quase nenhum baú tem",
+  "Chefes pagam melhor: Golem de Pedra-negra dá equipamento das classes e o coração em 1 de cada 3 lutas, O Olho solta o Olho primordial em 1 de cada 5, e Invocador, Necromante e Guardião Blaze dão equipamento",
+  "Baús de vários mods de estrutura voltaram a dar quantidade e encantamento de verdade (antes vinha 1 item seco)",
+  "Cidade do Nether com menos sucata de netherita e Wildfire sem arma única",
+  "Magia Infinita não sai mais na mesa nem no Infusor: só em livro achado no mundo",
+  "Bicho de spawner rende metade do XP da árvore (tecla K) também"
+ ],
+ "anteriores": [
+  {
+   "versao": "1.16.0",
+   "mudancas": [
+    "Emoji no chat, colorido: Windows + ponto, escolhe e manda",
+    "Dá pra marcar gente no chat: escreve @ e escolhe na lista. Quem foi marcado vê a mensagem em amarelo e ouve um sininho. @todos chama todo mundo",
+    "A mira não some mais com cajado e varinha"
+   ]
+  },
+  {
+   "versao": "1.15.0",
+   "mudancas": [
+    "Na arena nada mais gasta durabilidade: armadura e arma saem como entraram",
+    "Botão Lugar no menu da arena: luta ali mesmo ou leva todo mundo pra um coliseu, onde nada do mundo quebra",
+    "Todos contra todos não começa mais do nada: só quem abriu a sala começa, e o jogo mostra quem falta entrar",
+    "Pescar com isca não derruba mais o server"
+   ]
+  },
+  {
+   "versao": "1.14.0",
+   "mudancas": [
+    "O Wither agora é outra luta: 600 de vida, ataques novos e esqueletos especiais com nome. Luta longe da base, ele quebra tudo",
+    "Cada amigo por perto deixa ele mais resistente, e no fim o chat mostra quem bateu mais"
+   ]
+  },
+  {
+   "versao": "1.13.0",
+   "mudancas": [
+    "Chat de cara nova: cada conversa num cartão, nome na cor que a pessoa tem no mapa e ícone pra morte e conquista",
+    "Com o chat aberto, o histórico fica num painel, e o mouse em cima de uma mensagem mostra a hora",
+    "Herobrine removido."
+   ]
+  },
+  {
+   "versao": "1.12.0",
+   "mudancas": [
+    "Onde alguém morreu, um fantasma repete os últimos 10 segundos da pessoa, com golpe e tudo",
+    "O fantasma aparece 30 segundos depois da morte. Pra tirar um, chega perto e digita /eco apagar"
+   ]
+  }
+ ]
+}
