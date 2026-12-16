@@ -1,15 +1,21 @@
 {
- "versao": "1.20.1",
+ "versao": "1.21.0",
  "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.20.1.mrpack",
- "tamanho": 4855685,
- "mods": 213,
+ "arquivo": "Distant-Horizons-Arturo-1.21.0.mrpack",
+ "tamanho": 4993280,
+ "mods": 214,
  "mb": 658,
  "mudancas": [
-  "O pé de cannabis ficou de verdade: 6 fases, de muda até 2 blocos de altura, folha em leque, e no fim fica carregado de flor com pelinho laranja e brilhando de leve",
-  "Precisa de 1 bloco livre em cima pra crescer"
+  "Cassino: /blackjack leva pra um salão com mesa de blackjack pra 4 amigos e o crupiê Valentim. Aposta em esmeralda (1 a 50), blackjack paga 3 pra 2."
  ],
  "anteriores": [
+  {
+   "versao": "1.20.1",
+   "mudancas": [
+    "O pé de cannabis ficou de verdade: 6 fases, de muda até 2 blocos de altura, folha em leque, e no fim fica carregado de flor com pelinho laranja e brilhando de leve",
+    "Precisa de 1 bloco livre em cima pra crescer"
+   ]
+  },
   {
    "versao": "1.20.0",
    "mudancas": [
@@ -40,17 +46,6 @@
     "Vara de blaze cai em 30% dos blazes (com Pilhagem até 65%) e pérola ficou rara na troca com piglin",
     "Minimapa desenha mais rápido",
     "Arena: flecha, comida, poção, pérola e runa usadas na luta não gastam"
-   ]
-  },
-  {
-   "versao": "1.17.0",
-   "mudancas": [
-    "Totem ficou raro: o Evocador solta mais ou menos 1 em cada 3 e quase nenhum baú tem",
-    "Chefes pagam melhor: Golem de Pedra-negra dá equipamento das classes e o coração em 1 de cada 3 lutas, O Olho solta o Olho primordial em 1 de cada 5, e Invocador, Necromante e Guardião Blaze dão equipamento",
-    "Baús de vários mods de estrutura voltaram a dar quantidade e encantamento de verdade (antes vinha 1 item seco)",
-    "Cidade do Nether com menos sucata de netherita e Wildfire sem arma única",
-    "Magia Infinita não sai mais na mesa nem no Infusor: só em livro achado no mundo",
-    "Bicho de spawner rende metade do XP da árvore (tecla K) também"
    ]
   }
  ]
