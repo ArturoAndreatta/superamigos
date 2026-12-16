@@ -222,7 +222,7 @@ function pCriatura(id){
  const linhas=[["Nome no jogo",c.n!==n?esc(c.n):null],["Tipo",chefe?"Chefe":c.cat?CATC[c.cat]||c.cat:null],chefe&&chefe[2]?["Vida",`${chefe[2]} <small>(${chefe[2]/2} corações)</small>`]:null,["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["ID",`<code>${esc(id)}</code>`]];
  let corpo="";
  if(CRI[id])corpo+=CRI[id].map((p,k)=>`<p${k?"":` class="lead"`}>${texto(p)}</p>`).join("");
- if(c.x&&c.x.length)corpo+=`<section class="sec livro"><h2>No Livro dos bichos</h2>${c.x.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="nota-r">Texto do próprio jogo, do ${chip("item","alexsmobs:animal_dictionary","Livro dos bichos")} que todo mundo ganha ao entrar${c.xl!=="pt_br"?" (só tem em inglês)":""}.</p></section>`;
+ if(c.x&&c.x.length)corpo+=`<section class="sec livro"><h2>No Livro dos bichos</h2>${c.x.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="nota-r">Texto do próprio jogo, do ${chip("item","alexsmobs:animal_dictionary","Livro dos bichos")}, feito na bancada${c.xl!=="pt_br"?" (só tem em inglês)":""}.</p></section>`;
  if(!corpo)corpo=`<p class="lead">${esc(n)} é ${chefe?"um chefe":"uma criatura"} ${ns==="minecraft"?"do Minecraft normal":`que vem do ${esc(modDe(ns))}`}.</p>`;
  if(chefe&&chefe[1]&&MEC[chefe[1]])corpo+=secao("Como enfrentar",`<div class="chips">${chip("mecanica",chefe[1])}</div>`);
  corpo+=secao("O que deixa",c.dr&&c.dr.length?tabelaSaque(c.dr):"");
