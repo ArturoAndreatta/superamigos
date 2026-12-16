@@ -1,14 +1,20 @@
 {
- "versao": "1.21.1",
+ "versao": "1.21.2",
  "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.21.1.mrpack",
- "tamanho": 4993354,
+ "arquivo": "Distant-Horizons-Arturo-1.21.2.mrpack",
+ "tamanho": 4993400,
  "mods": 214,
  "mb": 658,
  "mudancas": [
-  "Cassino: cadeira mais alta e cartas maiores e mais perto, pra ler bem as suas cartas sentado"
+  "Cassino: animações mais calmas, dá pra acompanhar a carta virando no ar"
  ],
  "anteriores": [
+  {
+   "versao": "1.21.1",
+   "mudancas": [
+    "Cassino: cadeira mais alta e cartas maiores e mais perto, pra ler bem as suas cartas sentado"
+   ]
+  },
   {
    "versao": "1.21.0",
    "mudancas": [
@@ -34,12 +40,6 @@
    "mudancas": [
     "Olhando pra baixo, seu corpo desliza pra trás e sai da frente da câmera, e volta quando você levanta o olhar",
     "A armadura voltou a aparecer na primeira pessoa"
-   ]
-  },
-  {
-   "versao": "1.19.1",
-   "mudancas": [
-    "Armadura não tapa mais a visão olhando pra baixo: some só na primeira pessoa, os outros continuam vendo"
    ]
   }
  ]
