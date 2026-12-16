@@ -1,19 +1,31 @@
 {
- "versao": "1.17.0",
+ "versao": "1.19.0",
  "data": "2026-12-15",
- "arquivo": "Distant-Horizons-Arturo-1.17.0.mrpack",
- "tamanho": 4789600,
- "mods": 210,
+ "arquivo": "Distant-Horizons-Arturo-1.19.0.mrpack",
+ "tamanho": 4799567,
+ "mods": 211,
  "mb": 658,
  "mudancas": [
-  "Totem ficou raro: o Evocador solta mais ou menos 1 em cada 3 e quase nenhum baú tem",
-  "Chefes pagam melhor: Golem de Pedra-negra dá equipamento das classes e o coração em 1 de cada 3 lutas, O Olho solta o Olho primordial em 1 de cada 5, e Invocador, Necromante e Guardião Blaze dão equipamento",
-  "Baús de vários mods de estrutura voltaram a dar quantidade e encantamento de verdade (antes vinha 1 item seco)",
-  "Cidade do Nether com menos sucata de netherita e Wildfire sem arma única",
-  "Magia Infinita não sai mais na mesa nem no Infusor: só em livro achado no mundo",
-  "Bicho de spawner rende metade do XP da árvore (tecla K) também"
+  "Marcação com @nome no chat: a etiqueta não deixa mais um espaço sobrando antes do @",
+  "Baú, barril e caixa de shulker se arrumam sozinhos por categoria quando você fecha (/arrumar desliga só pra você)",
+  "Arena: menu com 5 botões e dá pra assistir a luta como plateia",
+  "Fogo amigo desligado também protege pet e invocação de amigo, como o Elemental de Gelo",
+  "Vara de blaze cai em 30% dos blazes (com Pilhagem até 65%) e pérola ficou rara na troca com piglin",
+  "Minimapa desenha mais rápido",
+  "Arena: flecha, comida, poção, pérola e runa usadas na luta não gastam"
  ],
  "anteriores": [
+  {
+   "versao": "1.17.0",
+   "mudancas": [
+    "Totem ficou raro: o Evocador solta mais ou menos 1 em cada 3 e quase nenhum baú tem",
+    "Chefes pagam melhor: Golem de Pedra-negra dá equipamento das classes e o coração em 1 de cada 3 lutas, O Olho solta o Olho primordial em 1 de cada 5, e Invocador, Necromante e Guardião Blaze dão equipamento",
+    "Baús de vários mods de estrutura voltaram a dar quantidade e encantamento de verdade (antes vinha 1 item seco)",
+    "Cidade do Nether com menos sucata de netherita e Wildfire sem arma única",
+    "Magia Infinita não sai mais na mesa nem no Infusor: só em livro achado no mundo",
+    "Bicho de spawner rende metade do XP da árvore (tecla K) também"
+   ]
+  },
   {
    "versao": "1.16.0",
    "mudancas": [
@@ -44,13 +56,6 @@
     "Chat de cara nova: cada conversa num cartão, nome na cor que a pessoa tem no mapa e ícone pra morte e conquista",
     "Com o chat aberto, o histórico fica num painel, e o mouse em cima de uma mensagem mostra a hora",
     "Herobrine removido."
-   ]
-  },
-  {
-   "versao": "1.12.0",
-   "mudancas": [
-    "Onde alguém morreu, um fantasma repete os últimos 10 segundos da pessoa, com golpe e tudo",
-    "O fantasma aparece 30 segundos depois da morte. Pra tirar um, chega perto e digita /eco apagar"
    ]
   }
  ]
