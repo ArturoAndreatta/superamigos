@@ -1,14 +1,20 @@
 {
- "versao": "1.21.0",
+ "versao": "1.21.1",
  "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.21.0.mrpack",
- "tamanho": 4993280,
+ "arquivo": "Distant-Horizons-Arturo-1.21.1.mrpack",
+ "tamanho": 4993354,
  "mods": 214,
  "mb": 658,
  "mudancas": [
-  "Cassino: /blackjack leva pra um salão com mesa de blackjack pra 4 amigos e o crupiê Valentim. Aposta em esmeralda (1 a 50), blackjack paga 3 pra 2."
+  "Cassino: cadeira mais alta e cartas maiores e mais perto, pra ler bem as suas cartas sentado"
  ],
  "anteriores": [
+  {
+   "versao": "1.21.0",
+   "mudancas": [
+    "Cassino: /blackjack leva pra um salão com mesa de blackjack pra 4 amigos e o crupiê Valentim. Aposta em esmeralda (1 a 50), blackjack paga 3 pra 2."
+   ]
+  },
   {
    "versao": "1.20.1",
    "mudancas": [
@@ -34,18 +40,6 @@
    "versao": "1.19.1",
    "mudancas": [
     "Armadura não tapa mais a visão olhando pra baixo: some só na primeira pessoa, os outros continuam vendo"
-   ]
-  },
-  {
-   "versao": "1.19.0",
-   "mudancas": [
-    "Marcação com @nome no chat: a etiqueta não deixa mais um espaço sobrando antes do @",
-    "Baú, barril e caixa de shulker se arrumam sozinhos por categoria quando você fecha (/arrumar desliga só pra você)",
-    "Arena: menu com 5 botões e dá pra assistir a luta como plateia",
-    "Fogo amigo desligado também protege pet e invocação de amigo, como o Elemental de Gelo",
-    "Vara de blaze cai em 30% dos blazes (com Pilhagem até 65%) e pérola ficou rara na troca com piglin",
-    "Minimapa desenha mais rápido",
-    "Arena: flecha, comida, poção, pérola e runa usadas na luta não gastam"
    ]
   }
  ]
