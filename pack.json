@@ -1,14 +1,21 @@
 {
- "versao": "1.19.1",
- "data": "2026-12-15",
- "arquivo": "Distant-Horizons-Arturo-1.19.1.mrpack",
- "tamanho": 4799607,
- "mods": 211,
+ "versao": "1.19.2",
+ "data": "2026-12-16",
+ "arquivo": "Distant-Horizons-Arturo-1.19.2.mrpack",
+ "tamanho": 4801416,
+ "mods": 212,
  "mb": 658,
  "mudancas": [
-  "Armadura não tapa mais a visão olhando pra baixo: some só na primeira pessoa, os outros continuam vendo"
+  "Olhando pra baixo, seu corpo desliza pra trás e sai da frente da câmera, e volta quando você levanta o olhar",
+  "A armadura voltou a aparecer na primeira pessoa"
  ],
  "anteriores": [
+  {
+   "versao": "1.19.1",
+   "mudancas": [
+    "Armadura não tapa mais a visão olhando pra baixo: some só na primeira pessoa, os outros continuam vendo"
+   ]
+  },
   {
    "versao": "1.19.0",
    "mudancas": [
@@ -47,13 +54,6 @@
     "Botão Lugar no menu da arena: luta ali mesmo ou leva todo mundo pra um coliseu, onde nada do mundo quebra",
     "Todos contra todos não começa mais do nada: só quem abriu a sala começa, e o jogo mostra quem falta entrar",
     "Pescar com isca não derruba mais o server"
-   ]
-  },
-  {
-   "versao": "1.14.0",
-   "mudancas": [
-    "O Wither agora é outra luta: 600 de vida, ataques novos e esqueletos especiais com nome. Luta longe da base, ele quebra tudo",
-    "Cada amigo por perto deixa ele mais resistente, e no fim o chat mostra quem bateu mais"
    ]
   }
  ]
