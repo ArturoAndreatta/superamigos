@@ -1,15 +1,22 @@
 {
- "versao": "1.20.0",
+ "versao": "1.20.1",
  "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.20.0.mrpack",
- "tamanho": 4835757,
+ "arquivo": "Distant-Horizons-Arturo-1.20.1.mrpack",
+ "tamanho": 4855685,
  "mods": 213,
  "mb": 658,
  "mudancas": [
-  "Mod novo: dá pra plantar cannabis (a semente sai às vezes da grama) e fazer um baseado do zero: dichavar, bolar, acender e fumar, com animação que os amigos veem",
-  "Cada tapa dá Brisa (anda um pouco mais devagar, mais sorte e a tela balança de leve), um pouco de vida e larica. Quase 2 baseados seguidos passa do ponto"
+  "O pé de cannabis ficou de verdade: 6 fases, de muda até 2 blocos de altura, folha em leque, e no fim fica carregado de flor com pelinho laranja e brilhando de leve",
+  "Precisa de 1 bloco livre em cima pra crescer"
  ],
  "anteriores": [
+  {
+   "versao": "1.20.0",
+   "mudancas": [
+    "Mod novo: dá pra plantar cannabis (a semente sai às vezes da grama) e fazer um baseado do zero: dichavar, bolar, acender e fumar, com animação que os amigos veem",
+    "Cada tapa dá Brisa (anda um pouco mais devagar, mais sorte e a tela balança de leve), um pouco de vida e larica. Quase 2 baseados seguidos passa do ponto"
+   ]
+  },
   {
    "versao": "1.19.2",
    "mudancas": [
@@ -44,14 +51,6 @@
     "Cidade do Nether com menos sucata de netherita e Wildfire sem arma única",
     "Magia Infinita não sai mais na mesa nem no Infusor: só em livro achado no mundo",
     "Bicho de spawner rende metade do XP da árvore (tecla K) também"
-   ]
-  },
-  {
-   "versao": "1.16.0",
-   "mudancas": [
-    "Emoji no chat, colorido: Windows + ponto, escolhe e manda",
-    "Dá pra marcar gente no chat: escreve @ e escolhe na lista. Quem foi marcado vê a mensagem em amarelo e ouve um sininho. @todos chama todo mundo",
-    "A mira não some mais com cajado e varinha"
    ]
   }
  ]
