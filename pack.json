@@ -1,14 +1,20 @@
 {
- "versao": "1.21.2",
+ "versao": "1.21.3",
  "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.21.2.mrpack",
- "tamanho": 4993400,
+ "arquivo": "Distant-Horizons-Arturo-1.21.3.mrpack",
+ "tamanho": 4993389,
  "mods": 214,
  "mb": 658,
  "mudancas": [
-  "Cassino: animações mais calmas, dá pra acompanhar a carta virando no ar"
+  "Cassino: a soma da mão só aparece quando a segunda carta chega na mesa"
  ],
  "anteriores": [
+  {
+   "versao": "1.21.2",
+   "mudancas": [
+    "Cassino: animações mais calmas, dá pra acompanhar a carta virando no ar"
+   ]
+  },
   {
    "versao": "1.21.1",
    "mudancas": [
@@ -33,13 +39,6 @@
    "mudancas": [
     "Mod novo: dá pra plantar cannabis (a semente sai às vezes da grama) e fazer um baseado do zero: dichavar, bolar, acender e fumar, com animação que os amigos veem",
     "Cada tapa dá Brisa (anda um pouco mais devagar, mais sorte e a tela balança de leve), um pouco de vida e larica. Quase 2 baseados seguidos passa do ponto"
-   ]
-  },
-  {
-   "versao": "1.19.2",
-   "mudancas": [
-    "Olhando pra baixo, seu corpo desliza pra trás e sai da frente da câmera, e volta quando você levanta o olhar",
-    "A armadura voltou a aparecer na primeira pessoa"
    ]
   }
  ]
