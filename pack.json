@@ -1,15 +1,22 @@
 {
- "versao": "1.19.2",
+ "versao": "1.20.0",
  "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.19.2.mrpack",
- "tamanho": 4801416,
- "mods": 212,
+ "arquivo": "Distant-Horizons-Arturo-1.20.0.mrpack",
+ "tamanho": 4835757,
+ "mods": 213,
  "mb": 658,
  "mudancas": [
-  "Olhando pra baixo, seu corpo desliza pra trás e sai da frente da câmera, e volta quando você levanta o olhar",
-  "A armadura voltou a aparecer na primeira pessoa"
+  "Mod novo: dá pra plantar cannabis (a semente sai às vezes da grama) e fazer um baseado do zero: dichavar, bolar, acender e fumar, com animação que os amigos veem",
+  "Cada tapa dá Brisa (anda um pouco mais devagar, mais sorte e a tela balança de leve), um pouco de vida e larica. Quase 2 baseados seguidos passa do ponto"
  ],
  "anteriores": [
+  {
+   "versao": "1.19.2",
+   "mudancas": [
+    "Olhando pra baixo, seu corpo desliza pra trás e sai da frente da câmera, e volta quando você levanta o olhar",
+    "A armadura voltou a aparecer na primeira pessoa"
+   ]
+  },
   {
    "versao": "1.19.1",
    "mudancas": [
@@ -45,15 +52,6 @@
     "Emoji no chat, colorido: Windows + ponto, escolhe e manda",
     "Dá pra marcar gente no chat: escreve @ e escolhe na lista. Quem foi marcado vê a mensagem em amarelo e ouve um sininho. @todos chama todo mundo",
     "A mira não some mais com cajado e varinha"
-   ]
-  },
-  {
-   "versao": "1.15.0",
-   "mudancas": [
-    "Na arena nada mais gasta durabilidade: armadura e arma saem como entraram",
-    "Botão Lugar no menu da arena: luta ali mesmo ou leva todo mundo pra um coliseu, onde nada do mundo quebra",
-    "Todos contra todos não começa mais do nada: só quem abriu a sala começa, e o jogo mostra quem falta entrar",
-    "Pescar com isca não derruba mais o server"
    ]
   }
  ]

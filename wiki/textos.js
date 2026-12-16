@@ -143,7 +143,8 @@ const PROPRIOS=[
 ["Infusor Caro","O Infusor cobra o encantamento em níveis, aos poucos ou de uma vez.",["m:encantar-0","m:encantar-2"]],
 ["Spawner Fraco","Bicho de spawner rende metade dos itens e do XP.",["m:perigo-9"]],
 ["Backup do Mundo","Toda vez que o mundo do server abre, uma cópia é guardada antes.",["m:explorar-11"]],
-["Árvore em Português","Aba na árvore de habilidades com tudo traduzido.",["m:arvore-8"]]
+["Árvore em Português","Aba na árvore de habilidades com tudo traduzido.",["m:arvore-8"]],
+["Baseado","Pé de cannabis pra plantar, dichavador, seda e baseado, com animação pra dichavar, bolar, acender e fumar.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"]]
 ];
 
 /* Estrutura do Minecraft que não tem nome em português no jogo */
