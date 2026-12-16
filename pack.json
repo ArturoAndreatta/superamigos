@@ -1,24 +1,24 @@
 {
- "versao": "1.19.0",
+ "versao": "1.19.1",
  "data": "2026-12-15",
- "arquivo": "Distant-Horizons-Arturo-1.19.0.mrpack",
- "tamanho": 4799567,
+ "arquivo": "Distant-Horizons-Arturo-1.19.1.mrpack",
+ "tamanho": 4799607,
  "mods": 211,
  "mb": 658,
  "mudancas": [
-  "Marcação com @nome no chat: a etiqueta não deixa mais um espaço sobrando antes do @",
-  "Baú, barril e caixa de shulker se arrumam sozinhos por categoria quando você fecha (/arrumar desliga só pra você)",
-  "Arena: menu com 5 botões e dá pra assistir a luta como plateia",
-  "Fogo amigo desligado também protege pet e invocação de amigo, como o Elemental de Gelo",
-  "Vara de blaze cai em 30% dos blazes (com Pilhagem até 65%) e pérola ficou rara na troca com piglin",
-  "Minimapa desenha mais rápido",
-  "Arena: flecha, comida, poção, pérola e runa usadas na luta não gastam"
+  "Armadura não tapa mais a visão olhando pra baixo: some só na primeira pessoa, os outros continuam vendo"
  ],
  "anteriores": [
   {
-   "versao": "1.19.1",
+   "versao": "1.19.0",
    "mudancas": [
-    "Armadura não tapa mais a visão olhando pra baixo: some só na primeira pessoa, os outros continuam vendo"
+    "Marcação com @nome no chat: a etiqueta não deixa mais um espaço sobrando antes do @",
+    "Baú, barril e caixa de shulker se arrumam sozinhos por categoria quando você fecha (/arrumar desliga só pra você)",
+    "Arena: menu com 5 botões e dá pra assistir a luta como plateia",
+    "Fogo amigo desligado também protege pet e invocação de amigo, como o Elemental de Gelo",
+    "Vara de blaze cai em 30% dos blazes (com Pilhagem até 65%) e pérola ficou rara na troca com piglin",
+    "Minimapa desenha mais rápido",
+    "Arena: flecha, comida, poção, pérola e runa usadas na luta não gastam"
    ]
   },
   {
