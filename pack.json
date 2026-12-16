@@ -1,14 +1,24 @@
 {
- "versao": "1.21.3",
+ "versao": "1.22.0",
  "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.21.3.mrpack",
- "tamanho": 4993389,
+ "arquivo": "Distant-Horizons-Arturo-1.22.0.mrpack",
+ "tamanho": 5009541,
  "mods": 214,
  "mb": 658,
  "mudancas": [
-  "Cassino: a soma da mão só aparece quando a segunda carta chega na mesa"
+  "Baseado com animação nova, de verdade: dá pra ver o dichavador girando, o papel com a erva nas mãos, a lambida pra fechar, o isqueiro acendendo a ponta e o tapa, em terceira e em primeira pessoa",
+  "Isqueiro novo (pepita de ferro, sílex e corante vermelho): acende o baseado e também serve de pederneira",
+  "A seda agora é o próprio papel",
+  "Dichavador aceita Inquebrável, Remendo, Fotossíntese e Eficiência (dichava mais rápido)",
+  "Chapado, o jeito de andar muda: cabeça baixa e braço solto, e os amigos veem"
  ],
  "anteriores": [
+  {
+   "versao": "1.21.3",
+   "mudancas": [
+    "Cassino: a soma da mão só aparece quando a segunda carta chega na mesa"
+   ]
+  },
   {
    "versao": "1.21.2",
    "mudancas": [
@@ -22,23 +32,10 @@
    ]
   },
   {
-   "versao": "1.21.0",
-   "mudancas": [
-    "Cassino: /blackjack leva pra um salão com mesa de blackjack pra 4 amigos e o crupiê Valentim. Aposta em esmeralda (1 a 50), blackjack paga 3 pra 2."
-   ]
-  },
-  {
    "versao": "1.20.1",
    "mudancas": [
     "O pé de cannabis ficou de verdade: 6 fases, de muda até 2 blocos de altura, folha em leque, e no fim fica carregado de flor com pelinho laranja e brilhando de leve",
     "Precisa de 1 bloco livre em cima pra crescer"
-   ]
-  },
-  {
-   "versao": "1.20.0",
-   "mudancas": [
-    "Mod novo: dá pra plantar cannabis (a semente sai às vezes da grama) e fazer um baseado do zero: dichavar, bolar, acender e fumar, com animação que os amigos veem",
-    "Cada tapa dá Brisa (anda um pouco mais devagar, mais sorte e a tela balança de leve), um pouco de vida e larica. Quase 2 baseados seguidos passa do ponto"
    ]
   }
  ]
