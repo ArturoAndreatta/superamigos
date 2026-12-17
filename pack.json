@@ -1,14 +1,20 @@
 {
- "versao": "1.28.1",
+ "versao": "1.28.2",
  "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.28.1.mrpack",
- "tamanho": 5453363,
+ "arquivo": "Distant-Horizons-Arturo-1.28.2.mrpack",
+ "tamanho": 5453860,
  "mods": 219,
  "mb": 658,
  "mudancas": [
-  "Cadeira de praia: o corpo agora deita em cima do pano, com as mãos na barriga, sem atravessar a armação"
+  "Cadeira de praia: agora o corpo encosta de verdade, perna apoiada no pano e costas coladas no encosto, sem flutuar e sem atravessar"
  ],
  "anteriores": [
+  {
+   "versao": "1.28.1",
+   "mudancas": [
+    "Cadeira de praia: o corpo agora deita em cima do pano, com as mãos na barriga, sem atravessar a armação"
+   ]
+  },
   {
    "versao": "1.28.0",
    "mudancas": [
@@ -36,17 +42,6 @@
    "versao": "1.25.0",
    "mudancas": [
     "Pesca agora pode dar livro de Fotossíntese (conserta o item sozinho na luz), o dobro de chance do livro de Remendo"
-   ]
-  },
-  {
-   "versao": "1.24.0",
-   "mudancas": [
-    "Melhoria de bigorna da mochila ganhou o botão de reforja (martelo no alto da aba), igual à bigorna normal",
-    "Poções agora juntam até 8 no mesmo espaço",
-    "Lobo Espiritual do arqueiro agora nasce 1,5x maior, com cara de lobo espiritual de verdade",
-    "Remendo agora conserta o item da segunda mão mesmo com arma de duas mãos (arco longo, besta pesada) na principal",
-    "Vara de pesca na segunda mão pesca mesmo com arma de magia na principal (o feitiço fica nas teclas 1 a 9)",
-    "Livro de Remendo bem mais raro na pesca (uns 3x menos); arco e vara pescados não mudam"
    ]
   }
  ]
