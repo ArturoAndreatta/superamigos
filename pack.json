@@ -1,14 +1,22 @@
 {
- "versao": "1.28.2",
+ "versao": "1.29.0",
  "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.28.2.mrpack",
- "tamanho": 5453860,
+ "arquivo": "Distant-Horizons-Arturo-1.29.0.mrpack",
+ "tamanho": 5540335,
  "mods": 219,
  "mb": 658,
  "mudancas": [
-  "Cadeira de praia: agora o corpo encosta de verdade, perna apoiada no pano e costas coladas no encosto, sem flutuar e sem atravessar"
+  "Cassino: Creeper Crash (o creeper incha, saque antes de explodir, até 10x)",
+  "Cassino: truco paulista em duplas, com bots e aposta opcional",
+  "/cassino abre o menu dos três jogos"
  ],
  "anteriores": [
+  {
+   "versao": "1.28.2",
+   "mudancas": [
+    "Cadeira de praia: agora o corpo encosta de verdade, perna apoiada no pano e costas coladas no encosto, sem flutuar e sem atravessar"
+   ]
+  },
   {
    "versao": "1.28.1",
    "mudancas": [
@@ -36,12 +44,6 @@
     "Isqueiro do baseado em qualquer cor: a receita usa um corante qualquer e o isqueiro sai daquela cor; na bancada, isqueiro + corante troca a cor",
     "Dichavar, bolar e fumar mostram as mãos em primeira pessoa",
     "Animações do baseado acertadas: a chama do isqueiro encosta na ponta, o papel e o dichavador ficam presos nas mãos e o corpo vira junto com a cabeça"
-   ]
-  },
-  {
-   "versao": "1.25.0",
-   "mudancas": [
-    "Pesca agora pode dar livro de Fotossíntese (conserta o item sozinho na luz), o dobro de chance do livro de Remendo"
    ]
   }
  ]
