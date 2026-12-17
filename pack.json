@@ -1,16 +1,22 @@
 {
- "versao": "1.29.0",
+ "versao": "1.29.1",
  "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.29.0.mrpack",
- "tamanho": 5540335,
+ "arquivo": "Distant-Horizons-Arturo-1.29.1.mrpack",
+ "tamanho": 5540179,
  "mods": 219,
  "mb": 658,
  "mudancas": [
-  "Cassino: Creeper Crash (o creeper incha, saque antes de explodir, até 10x)",
-  "Cassino: truco paulista em duplas, com bots e aposta opcional",
-  "/cassino abre o menu dos três jogos"
+  "Cassino: /cassino agora só leva pro salão, sem menu"
  ],
  "anteriores": [
+  {
+   "versao": "1.29.0",
+   "mudancas": [
+    "Cassino: Creeper Crash (o creeper incha, saque antes de explodir, até 10x)",
+    "Cassino: truco paulista em duplas, com bots e aposta opcional",
+    "/cassino abre o menu dos três jogos"
+   ]
+  },
   {
    "versao": "1.28.2",
    "mudancas": [
@@ -36,14 +42,6 @@
    "versao": "1.27.0",
    "mudancas": [
     "Cadeira de praia em 16 cores: deita com o botão direito, dá pra beber e fumar deitado, cura devagar fora de briga e a bebida dura 25% a mais"
-   ]
-  },
-  {
-   "versao": "1.26.0",
-   "mudancas": [
-    "Isqueiro do baseado em qualquer cor: a receita usa um corante qualquer e o isqueiro sai daquela cor; na bancada, isqueiro + corante troca a cor",
-    "Dichavar, bolar e fumar mostram as mãos em primeira pessoa",
-    "Animações do baseado acertadas: a chama do isqueiro encosta na ponta, o papel e o dichavador ficam presos nas mãos e o corpo vira junto com a cabeça"
    ]
   }
  ]
