@@ -1,18 +1,29 @@
 {
- "versao": "1.22.0",
- "data": "2026-12-16",
- "arquivo": "Distant-Horizons-Arturo-1.22.0.mrpack",
- "tamanho": 5009541,
- "mods": 214,
+ "versao": "1.24.0",
+ "data": "2026-12-17",
+ "arquivo": "Distant-Horizons-Arturo-1.24.0.mrpack",
+ "tamanho": 5026686,
+ "mods": 217,
  "mb": 658,
  "mudancas": [
-  "Baseado com animação nova, de verdade: dá pra ver o dichavador girando, o papel com a erva nas mãos, a lambida pra fechar, o isqueiro acendendo a ponta e o tapa, em terceira e em primeira pessoa",
-  "Isqueiro novo (pepita de ferro, sílex e corante vermelho): acende o baseado e também serve de pederneira",
-  "A seda agora é o próprio papel",
-  "Dichavador aceita Inquebrável, Remendo, Fotossíntese e Eficiência (dichava mais rápido)",
-  "Chapado, o jeito de andar muda: cabeça baixa e braço solto, e os amigos veem"
+  "Melhoria de bigorna da mochila ganhou o botão de reforja (martelo no alto da aba), igual à bigorna normal",
+  "Poções agora juntam até 8 no mesmo espaço",
+  "Lobo Espiritual do arqueiro agora nasce 1,5x maior, com cara de lobo espiritual de verdade",
+  "Remendo agora conserta o item da segunda mão mesmo com arma de duas mãos (arco longo, besta pesada) na principal",
+  "Vara de pesca na segunda mão pesca mesmo com arma de magia na principal (o feitiço fica nas teclas 1 a 9)",
+  "Livro de Remendo bem mais raro na pesca (uns 3x menos); arco e vara pescados não mudam"
  ],
  "anteriores": [
+  {
+   "versao": "1.22.0",
+   "mudancas": [
+    "Baseado com animação nova, de verdade: dá pra ver o dichavador girando, o papel com a erva nas mãos, a lambida pra fechar, o isqueiro acendendo a ponta e o tapa, em terceira e em primeira pessoa",
+    "Isqueiro novo (pepita de ferro, sílex e corante vermelho): acende o baseado e também serve de pederneira",
+    "A seda agora é o próprio papel",
+    "Dichavador aceita Inquebrável, Remendo, Fotossíntese e Eficiência (dichava mais rápido)",
+    "Chapado, o jeito de andar muda: cabeça baixa e braço solto, e os amigos veem"
+   ]
+  },
   {
    "versao": "1.21.3",
    "mudancas": [
