@@ -1,19 +1,25 @@
 {
- "versao": "1.24.0",
+ "versao": "1.25.0",
  "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.24.0.mrpack",
- "tamanho": 5026686,
+ "arquivo": "Distant-Horizons-Arturo-1.25.0.mrpack",
+ "tamanho": 5026677,
  "mods": 217,
  "mb": 658,
  "mudancas": [
-  "Melhoria de bigorna da mochila ganhou o botão de reforja (martelo no alto da aba), igual à bigorna normal",
-  "Poções agora juntam até 8 no mesmo espaço",
-  "Lobo Espiritual do arqueiro agora nasce 1,5x maior, com cara de lobo espiritual de verdade",
-  "Remendo agora conserta o item da segunda mão mesmo com arma de duas mãos (arco longo, besta pesada) na principal",
-  "Vara de pesca na segunda mão pesca mesmo com arma de magia na principal (o feitiço fica nas teclas 1 a 9)",
-  "Livro de Remendo bem mais raro na pesca (uns 3x menos); arco e vara pescados não mudam"
+  "Pesca agora pode dar livro de Fotossíntese (conserta o item sozinho na luz), o dobro de chance do livro de Remendo"
  ],
  "anteriores": [
+  {
+   "versao": "1.24.0",
+   "mudancas": [
+    "Melhoria de bigorna da mochila ganhou o botão de reforja (martelo no alto da aba), igual à bigorna normal",
+    "Poções agora juntam até 8 no mesmo espaço",
+    "Lobo Espiritual do arqueiro agora nasce 1,5x maior, com cara de lobo espiritual de verdade",
+    "Remendo agora conserta o item da segunda mão mesmo com arma de duas mãos (arco longo, besta pesada) na principal",
+    "Vara de pesca na segunda mão pesca mesmo com arma de magia na principal (o feitiço fica nas teclas 1 a 9)",
+    "Livro de Remendo bem mais raro na pesca (uns 3x menos); arco e vara pescados não mudam"
+   ]
+  },
   {
    "versao": "1.22.0",
    "mudancas": [
@@ -40,13 +46,6 @@
    "versao": "1.21.1",
    "mudancas": [
     "Cassino: cadeira mais alta e cartas maiores e mais perto, pra ler bem as suas cartas sentado"
-   ]
-  },
-  {
-   "versao": "1.20.1",
-   "mudancas": [
-    "O pé de cannabis ficou de verdade: 6 fases, de muda até 2 blocos de altura, folha em leque, e no fim fica carregado de flor com pelinho laranja e brilhando de leve",
-    "Precisa de 1 bloco livre em cima pra crescer"
    ]
   }
  ]
