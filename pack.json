@@ -1,17 +1,23 @@
 {
- "versao": "1.28.0",
+ "versao": "1.28.1",
  "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.28.0.mrpack",
- "tamanho": 5452504,
+ "arquivo": "Distant-Horizons-Arturo-1.28.1.mrpack",
+ "tamanho": 5453363,
  "mods": 219,
  "mb": 658,
  "mudancas": [
-  "Montanha da Tormenta: uma montanha de neve gigante a uns 3 km a nordeste do spawn, com trilha, acampamentos e bicho novo no caminho",
-  "No cume mora a Águia-rainha da Tormenta. Derrubar ela dá a Pena da Tormenta e um ovo",
-  "O ovo choca do lado de uma fogueira e vira uma águia sua, que cresce e dá pra montar",
-  "Aba nova no inventário (E) pra guardar e chamar qualquer montaria sua, de qualquer lugar"
+  "Cadeira de praia: o corpo agora deita em cima do pano, com as mãos na barriga, sem atravessar a armação"
  ],
  "anteriores": [
+  {
+   "versao": "1.28.0",
+   "mudancas": [
+    "Montanha da Tormenta: uma montanha de neve gigante a uns 3 km a nordeste do spawn, com trilha, acampamentos e bicho novo no caminho",
+    "No cume mora a Águia-rainha da Tormenta. Derrubar ela dá a Pena da Tormenta e um ovo",
+    "O ovo choca do lado de uma fogueira e vira uma águia sua, que cresce e dá pra montar",
+    "Aba nova no inventário (E) pra guardar e chamar qualquer montaria sua, de qualquer lugar"
+   ]
+  },
   {
    "versao": "1.27.0",
    "mudancas": [
@@ -41,16 +47,6 @@
     "Remendo agora conserta o item da segunda mão mesmo com arma de duas mãos (arco longo, besta pesada) na principal",
     "Vara de pesca na segunda mão pesca mesmo com arma de magia na principal (o feitiço fica nas teclas 1 a 9)",
     "Livro de Remendo bem mais raro na pesca (uns 3x menos); arco e vara pescados não mudam"
-   ]
-  },
-  {
-   "versao": "1.22.0",
-   "mudancas": [
-    "Baseado com animação nova, de verdade: dá pra ver o dichavador girando, o papel com a erva nas mãos, a lambida pra fechar, o isqueiro acendendo a ponta e o tapa, em terceira e em primeira pessoa",
-    "Isqueiro novo (pepita de ferro, sílex e corante vermelho): acende o baseado e também serve de pederneira",
-    "A seda agora é o próprio papel",
-    "Dichavador aceita Inquebrável, Remendo, Fotossíntese e Eficiência (dichava mais rápido)",
-    "Chapado, o jeito de andar muda: cabeça baixa e braço solto, e os amigos veem"
    ]
   }
  ]
