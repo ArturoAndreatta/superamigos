@@ -1,16 +1,22 @@
 {
- "versao": "1.26.0",
+ "versao": "1.27.0",
  "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.26.0.mrpack",
- "tamanho": 5034936,
- "mods": 217,
+ "arquivo": "Distant-Horizons-Arturo-1.27.0.mrpack",
+ "tamanho": 5191701,
+ "mods": 218,
  "mb": 658,
  "mudancas": [
-  "Isqueiro do baseado em qualquer cor: a receita usa um corante qualquer e o isqueiro sai daquela cor; na bancada, isqueiro + corante troca a cor",
-  "Dichavar, bolar e fumar mostram as mãos em primeira pessoa",
-  "Animações do baseado acertadas: a chama do isqueiro encosta na ponta, o papel e o dichavador ficam presos nas mãos e o corpo vira junto com a cabeça"
+  "Cadeira de praia em 16 cores: deita com o botão direito, dá pra beber e fumar deitado, cura devagar fora de briga e a bebida dura 25% a mais"
  ],
  "anteriores": [
+  {
+   "versao": "1.26.0",
+   "mudancas": [
+    "Isqueiro do baseado em qualquer cor: a receita usa um corante qualquer e o isqueiro sai daquela cor; na bancada, isqueiro + corante troca a cor",
+    "Dichavar, bolar e fumar mostram as mãos em primeira pessoa",
+    "Animações do baseado acertadas: a chama do isqueiro encosta na ponta, o papel e o dichavador ficam presos nas mãos e o corpo vira junto com a cabeça"
+   ]
+  },
   {
    "versao": "1.25.0",
    "mudancas": [
@@ -42,12 +48,6 @@
    "versao": "1.21.3",
    "mudancas": [
     "Cassino: a soma da mão só aparece quando a segunda carta chega na mesa"
-   ]
-  },
-  {
-   "versao": "1.21.2",
-   "mudancas": [
-    "Cassino: animações mais calmas, dá pra acompanhar a carta virando no ar"
    ]
   }
  ]
