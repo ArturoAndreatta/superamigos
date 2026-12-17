@@ -1,14 +1,23 @@
 {
- "versao": "1.27.0",
+ "versao": "1.28.0",
  "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.27.0.mrpack",
- "tamanho": 5191701,
- "mods": 218,
+ "arquivo": "Distant-Horizons-Arturo-1.28.0.mrpack",
+ "tamanho": 5452504,
+ "mods": 219,
  "mb": 658,
  "mudancas": [
-  "Cadeira de praia em 16 cores: deita com o botão direito, dá pra beber e fumar deitado, cura devagar fora de briga e a bebida dura 25% a mais"
+  "Montanha da Tormenta: uma montanha de neve gigante a uns 3 km a nordeste do spawn, com trilha, acampamentos e bicho novo no caminho",
+  "No cume mora a Águia-rainha da Tormenta. Derrubar ela dá a Pena da Tormenta e um ovo",
+  "O ovo choca do lado de uma fogueira e vira uma águia sua, que cresce e dá pra montar",
+  "Aba nova no inventário (E) pra guardar e chamar qualquer montaria sua, de qualquer lugar"
  ],
  "anteriores": [
+  {
+   "versao": "1.27.0",
+   "mudancas": [
+    "Cadeira de praia em 16 cores: deita com o botão direito, dá pra beber e fumar deitado, cura devagar fora de briga e a bebida dura 25% a mais"
+   ]
+  },
   {
    "versao": "1.26.0",
    "mudancas": [
@@ -42,12 +51,6 @@
     "A seda agora é o próprio papel",
     "Dichavador aceita Inquebrável, Remendo, Fotossíntese e Eficiência (dichava mais rápido)",
     "Chapado, o jeito de andar muda: cabeça baixa e braço solto, e os amigos veem"
-   ]
-  },
-  {
-   "versao": "1.21.3",
-   "mudancas": [
-    "Cassino: a soma da mão só aparece quando a segunda carta chega na mesa"
    ]
   }
  ]
