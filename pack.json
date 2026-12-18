@@ -1,16 +1,22 @@
 {
- "versao": "1.33.0",
+ "versao": "1.33.1",
  "data": "2026-12-18",
- "arquivo": "Distant-Horizons-Arturo-1.33.0.mrpack",
- "tamanho": 5672730,
+ "arquivo": "Distant-Horizons-Arturo-1.33.1.mrpack",
+ "tamanho": 5672742,
  "mods": 222,
  "mb": 658,
  "mudancas": [
-  "Montanha refeita depois da primeira subida: trilha sem buraco e sem degrau, só se sobe por ela (nevasca), frio que machuca com a altura, mais bicho e patrulha conforme o número de pessoas",
-  "Águia-rainha mais difícil: só desce com todo mundo no cume, pousa com impacto, teto de dano por golpe, raio nos bichos invocados, matilha de reforço e vida por pessoa",
-  "Pelo de gelo forra a armadura que você usa (bancada: peça + 2 pelos), sem perder encantamento"
+  "Montanha: a nevasca fora da trilha só vale perto do chão; voando alto, quem segura é o vento da tormenta, como antes"
  ],
  "anteriores": [
+  {
+   "versao": "1.33.0",
+   "mudancas": [
+    "Montanha refeita depois da primeira subida: trilha sem buraco e sem degrau, só se sobe por ela (nevasca), frio que machuca com a altura, mais bicho e patrulha conforme o número de pessoas",
+    "Águia-rainha mais difícil: só desce com todo mundo no cume, pousa com impacto, teto de dano por golpe, raio nos bichos invocados, matilha de reforço e vida por pessoa",
+    "Pelo de gelo forra a armadura que você usa (bancada: peça + 2 pelos), sem perder encantamento"
+   ]
+  },
   {
    "versao": "1.32.0",
    "mudancas": [
@@ -43,12 +49,6 @@
     "Cassino: Creeper Crash (o creeper incha, saque antes de explodir, até 10x)",
     "Cassino: truco paulista em duplas, com bots e aposta opcional",
     "/cassino abre o menu dos três jogos"
-   ]
-  },
-  {
-   "versao": "1.28.2",
-   "mudancas": [
-    "Cadeira de praia: agora o corpo encosta de verdade, perna apoiada no pano e costas coladas no encosto, sem flutuar e sem atravessar"
    ]
   }
  ]
