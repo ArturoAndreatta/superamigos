@@ -1,14 +1,20 @@
 {
- "versao": "1.33.2",
+ "versao": "1.33.3",
  "data": "2026-12-18",
- "arquivo": "Distant-Horizons-Arturo-1.33.2.mrpack",
- "tamanho": 5673276,
+ "arquivo": "Distant-Horizons-Arturo-1.33.3.mrpack",
+ "tamanho": 5673300,
  "mods": 222,
  "mb": 658,
  "mudancas": [
-  "Montanha: qualquer voo (elytra baixa, águia jovem, fantasma feliz, montaria de mod) leva o vento da tormenta em cima da montanha; só a águia adulta, do ovo da Águia-rainha, voa livre"
+  "Tremor de tela e efeito colorido do rugido do dragão bem mais curtos"
  ],
  "anteriores": [
+  {
+   "versao": "1.33.2",
+   "mudancas": [
+    "Montanha: qualquer voo (elytra baixa, águia jovem, fantasma feliz, montaria de mod) leva o vento da tormenta em cima da montanha; só a águia adulta, do ovo da Águia-rainha, voa livre"
+   ]
+  },
   {
    "versao": "1.33.1",
    "mudancas": [
@@ -41,12 +47,6 @@
     "Com o corpo desligado no F7 o golpe da arma volta a aparecer, e flecha presa não tapa mais a visão em primeira pessoa",
     "Waystone cobra níveis fixos: 1 a cada 400 blocos, no máximo 8",
     "Bigorna da mochila igual à de bloco: renomear de graça e sem Caro demais"
-   ]
-  },
-  {
-   "versao": "1.29.1",
-   "mudancas": [
-    "Cassino: /cassino agora só leva pro salão, sem menu"
    ]
   }
  ]
