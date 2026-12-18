@@ -1,14 +1,25 @@
 {
- "versao": "1.29.1",
- "data": "2026-12-17",
- "arquivo": "Distant-Horizons-Arturo-1.29.1.mrpack",
- "tamanho": 5540179,
- "mods": 219,
+ "versao": "1.31.0",
+ "data": "2026-12-18",
+ "arquivo": "Distant-Horizons-Arturo-1.31.0.mrpack",
+ "tamanho": 5552208,
+ "mods": 221,
  "mb": 658,
  "mudancas": [
-  "Cassino: /cassino agora só leva pro salão, sem menu"
+  "Host entra direto no mundo: sem aviso de atualização do Distant Horizons e sem a tela de Experimental Settings",
+  "X1: no fim da luta os lobos do arqueiro somem, pet para de atacar e as flechas presas no corpo saem",
+  "Item na segunda mão dá velocidade, armadura e os outros bônus que não são de ataque",
+  "Com o corpo desligado no F7 o golpe da arma volta a aparecer, e flecha presa não tapa mais a visão em primeira pessoa",
+  "Waystone cobra níveis fixos: 1 a cada 400 blocos, no máximo 8",
+  "Bigorna da mochila igual à de bloco: renomear de graça e sem Caro demais"
  ],
  "anteriores": [
+  {
+   "versao": "1.29.1",
+   "mudancas": [
+    "Cassino: /cassino agora só leva pro salão, sem menu"
+   ]
+  },
   {
    "versao": "1.29.0",
    "mudancas": [
@@ -36,12 +47,6 @@
     "No cume mora a Águia-rainha da Tormenta. Derrubar ela dá a Pena da Tormenta e um ovo",
     "O ovo choca do lado de uma fogueira e vira uma águia sua, que cresce e dá pra montar",
     "Aba nova no inventário (E) pra guardar e chamar qualquer montaria sua, de qualquer lugar"
-   ]
-  },
-  {
-   "versao": "1.27.0",
-   "mudancas": [
-    "Cadeira de praia em 16 cores: deita com o botão direito, dá pra beber e fumar deitado, cura devagar fora de briga e a bebida dura 25% a mais"
    ]
   }
  ]
