@@ -1,17 +1,25 @@
 {
- "versao": "1.32.0",
+ "versao": "1.33.0",
  "data": "2026-12-18",
- "arquivo": "Distant-Horizons-Arturo-1.32.0.mrpack",
- "tamanho": 5653780,
+ "arquivo": "Distant-Horizons-Arturo-1.33.0.mrpack",
+ "tamanho": 5672730,
  "mods": 222,
  "mb": 658,
  "mudancas": [
-  "Emotes: segure X pra abrir a roda e escolher entre acenar, dançar, palmas, rir, joinha, comemorar, facepalm e sentar. Todo mundo perto vê",
-  "Cadeira de praia nova: encosto até atrás da cabeça, almofada e braços de apoio; deitado, os braços ficam apoiados e a primeira pessoa mostra a praia",
-  "Baseado agora tem 8 tapas (cada tapa rende metade, o baseado inteiro dá o mesmo de antes)",
-  "Todo mundo entra no mundo com o livro de receitas completo"
+  "Montanha refeita depois da primeira subida: trilha sem buraco e sem degrau, só se sobe por ela (nevasca), frio que machuca com a altura, mais bicho e patrulha conforme o número de pessoas",
+  "Águia-rainha mais difícil: só desce com todo mundo no cume, pousa com impacto, teto de dano por golpe, raio nos bichos invocados, matilha de reforço e vida por pessoa",
+  "Pelo de gelo forra a armadura que você usa (bancada: peça + 2 pelos), sem perder encantamento"
  ],
  "anteriores": [
+  {
+   "versao": "1.32.0",
+   "mudancas": [
+    "Emotes: segure X pra abrir a roda e escolher entre acenar, dançar, palmas, rir, joinha, comemorar, facepalm e sentar. Todo mundo perto vê",
+    "Cadeira de praia nova: encosto até atrás da cabeça, almofada e braços de apoio; deitado, os braços ficam apoiados e a primeira pessoa mostra a praia",
+    "Baseado agora tem 8 tapas (cada tapa rende metade, o baseado inteiro dá o mesmo de antes)",
+    "Todo mundo entra no mundo com o livro de receitas completo"
+   ]
+  },
   {
    "versao": "1.31.0",
    "mudancas": [
@@ -41,12 +49,6 @@
    "versao": "1.28.2",
    "mudancas": [
     "Cadeira de praia: agora o corpo encosta de verdade, perna apoiada no pano e costas coladas no encosto, sem flutuar e sem atravessar"
-   ]
-  },
-  {
-   "versao": "1.28.1",
-   "mudancas": [
-    "Cadeira de praia: o corpo agora deita em cima do pano, com as mãos na barriga, sem atravessar a armação"
    ]
   }
  ]
