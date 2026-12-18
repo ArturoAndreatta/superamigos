@@ -1,14 +1,20 @@
 {
- "versao": "1.33.1",
+ "versao": "1.33.2",
  "data": "2026-12-18",
- "arquivo": "Distant-Horizons-Arturo-1.33.1.mrpack",
- "tamanho": 5672742,
+ "arquivo": "Distant-Horizons-Arturo-1.33.2.mrpack",
+ "tamanho": 5673276,
  "mods": 222,
  "mb": 658,
  "mudancas": [
-  "Montanha: a nevasca fora da trilha só vale perto do chão; voando alto, quem segura é o vento da tormenta, como antes"
+  "Montanha: qualquer voo (elytra baixa, águia jovem, fantasma feliz, montaria de mod) leva o vento da tormenta em cima da montanha; só a águia adulta, do ovo da Águia-rainha, voa livre"
  ],
  "anteriores": [
+  {
+   "versao": "1.33.1",
+   "mudancas": [
+    "Montanha: a nevasca fora da trilha só vale perto do chão; voando alto, quem segura é o vento da tormenta, como antes"
+   ]
+  },
   {
    "versao": "1.33.0",
    "mudancas": [
@@ -41,14 +47,6 @@
    "versao": "1.29.1",
    "mudancas": [
     "Cassino: /cassino agora só leva pro salão, sem menu"
-   ]
-  },
-  {
-   "versao": "1.29.0",
-   "mudancas": [
-    "Cassino: Creeper Crash (o creeper incha, saque antes de explodir, até 10x)",
-    "Cassino: truco paulista em duplas, com bots e aposta opcional",
-    "/cassino abre o menu dos três jogos"
    ]
   }
  ]
