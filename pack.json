@@ -1,14 +1,20 @@
 {
- "versao": "1.33.3",
+ "versao": "1.34.0",
  "data": "2026-12-18",
- "arquivo": "Distant-Horizons-Arturo-1.33.3.mrpack",
- "tamanho": 5673300,
+ "arquivo": "Distant-Horizons-Arturo-1.34.0.mrpack",
+ "tamanho": 5679609,
  "mods": 222,
  "mb": 658,
  "mudancas": [
-  "Tremor de tela e efeito colorido do rugido do dragão bem mais curtos"
+  "Avisos do chat, da barra de ação e do meio da tela agora saem em português (horda, waystone, morte e outros), com o resto do jogo em inglês"
  ],
  "anteriores": [
+  {
+   "versao": "1.33.3",
+   "mudancas": [
+    "Tremor de tela e efeito colorido do rugido do dragão bem mais curtos"
+   ]
+  },
   {
    "versao": "1.33.2",
    "mudancas": [
@@ -36,17 +42,6 @@
     "Cadeira de praia nova: encosto até atrás da cabeça, almofada e braços de apoio; deitado, os braços ficam apoiados e a primeira pessoa mostra a praia",
     "Baseado agora tem 8 tapas (cada tapa rende metade, o baseado inteiro dá o mesmo de antes)",
     "Todo mundo entra no mundo com o livro de receitas completo"
-   ]
-  },
-  {
-   "versao": "1.31.0",
-   "mudancas": [
-    "Host entra direto no mundo: sem aviso de atualização do Distant Horizons e sem a tela de Experimental Settings",
-    "X1: no fim da luta os lobos do arqueiro somem, pet para de atacar e as flechas presas no corpo saem",
-    "Item na segunda mão dá velocidade, armadura e os outros bônus que não são de ataque",
-    "Com o corpo desligado no F7 o golpe da arma volta a aparecer, e flecha presa não tapa mais a visão em primeira pessoa",
-    "Waystone cobra níveis fixos: 1 a cada 400 blocos, no máximo 8",
-    "Bigorna da mochila igual à de bloco: renomear de graça e sem Caro demais"
    ]
   }
  ]
