@@ -139,6 +139,7 @@ const PASSOS=[
 
 /* Mods feitos pro pack (só o que os amigos veem). [nome, o que faz, mecânicas do Manual, ícone] (ícone: item, ou c:ns:id pra criatura) */
 const PROPRIOS=[
+["Classes novas","Três classes a mais na árvore de habilidades: Tritão (tridente), Guardião (escudo) e Engenheiro (crossbow), cada uma com livro, habilidades e passivas.",["m:classes-12","m:classes-13","m:classes-14","m:arvore-0"],"superamigos:spell_book/tritao"],
 ["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
 ["Cassino","Salão fora do mundo com blackjack, Creeper Crash e truco, valendo esmeralda. Comando /cassino.",["m:explorar-23","m:explorar-24","m:explorar-25"],"minecraft:emerald"],
 ["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-17","m:explorar-18"],"minecraft:diamond_sword"],

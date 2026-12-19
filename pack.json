@@ -1,16 +1,24 @@
 {
- "versao": "1.45.0",
+ "versao": "1.46.0",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.45.0.mrpack",
- "tamanho": 5917052,
- "mods": 228,
+ "arquivo": "Distant-Horizons-Arturo-1.46.0.mrpack",
+ "tamanho": 6054772,
+ "mods": 229,
  "mb": 658,
  "mudancas": [
-  "Truco: chat bem mais limpo, só aparece truco, aceite, ponto e fim da partida (o resto já está na mesa e na roda)",
-  "Nether bem mais leve: o horizonte de lá agora para na névoa, onde ninguém via nada mesmo (no teste, de 27 pra 107 FPS)",
-  "O jogo não fica mais pesado depois de voltar do Nether"
+  "Três classes novas na árvore do K: Tritão (tridente), Guardião (escudo) e Engenheiro (crossbow), cada uma com livro, 6 habilidades e passivas próprias",
+  "Os livros saem na Mesa de vinculação, igual aos outros, e seus pontos já gastos continuam no lugar",
+  "Impaling agora aumenta o dano do tridente em qualquer alvo, não só em bicho da água"
  ],
  "anteriores": [
+  {
+   "versao": "1.45.0",
+   "mudancas": [
+    "Truco: chat bem mais limpo, só aparece truco, aceite, ponto e fim da partida (o resto já está na mesa e na roda)",
+    "Nether bem mais leve: o horizonte de lá agora para na névoa, onde ninguém via nada mesmo (no teste, de 27 pra 107 FPS)",
+    "O jogo não fica mais pesado depois de voltar do Nether"
+   ]
+  },
   {
    "versao": "1.44.0",
    "mudancas": [
@@ -36,12 +44,6 @@
    "versao": "1.40.3",
    "mudancas": [
     "Corações de cima não ficam mais apagados ao entrar no server com mais de 10 corações"
-   ]
-  },
-  {
-   "versao": "1.40.2",
-   "mudancas": [
-    "AFK: Enter e Esc da tela /afk opcoes funcionando, e a tela mais larga pra caber o texto"
    ]
   }
  ]
