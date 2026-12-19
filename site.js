@@ -142,7 +142,7 @@ arvore(e){
  const mexe=i=>{if(tem(i))tira(i);else{const a=aviso(i);if(a[0]==="nao"){avisa(a[1]);return}S[S.m].push(...caminho(i))}pinta();if(G.n[i][3]&&S.m==="classes"&&tem(i))S.foco=G.n[i][2].split(".")[0];guarda.poe("arvore",S)};
  const pinta=()=>{G.n.forEach((n,i)=>{const s=tem(i)?"on":fechado(i)!==undefined?"no":livre(i)&&S[S.m].length<G.max?"da":"";if(nd[i].dataset.s!==s)nd[i].dataset.s=s;nd[i].setAttribute("aria-pressed",tem(i))});
   G.l.forEach(([a,b],k)=>li[k].setAttribute("class",tem(a)&&tem(b)?"on":(tem(a)||tem(b))&&fechado(a)===undefined&&fechado(b)===undefined?"da":""));
-  const n=S[S.m].length;$(".arv-p ol",e).innerHTML=Array.from({length:G.max},(_,i)=>`<li${i<n?' class="on"':""}></li>`).join("");$(".arv-p span",e).innerHTML=`Pontos restantes: <b>${G.max-n}/${G.max}</b>`;if(sel>=0)mostra(sel)};
+  const n=S[S.m].length;$(".arv-p ol",e).innerHTML=Array.from({length:G.max>20?Math.min(G.max,13*Math.ceil((n+1)/13)):G.max},(_,i)=>`<li${i<n?' class="on"':""}></li>`).join("");$(".arv-p span",e).innerHTML=`Pontos restantes: <b>${G.max-n}/${G.max}</b>`;if(sel>=0)mostra(sel)};
  const mostra=i=>{sel=i;nd.forEach((b,k)=>b.classList.toggle("sel",toque&&k===i));if(!toque)return;const a=aviso(i);det.hidden=false;det.innerHTML=`${icon(dado(G.n[i][2]).i,44)}<div>${texto1(i)}</div><button type="button" class="bt" data-go ${a[0]==="nao"?"disabled":""}>${tem(i)?"Tirar":"Pegar"}</button>`};
  const balao=i=>{tt.innerHTML=texto1(i);tt.classList.add("arv-tt");if(tt.parentNode!==document.body)document.body.append(tt);tt.style.display="block"};
  const some1=()=>{some();tt.classList.remove("arv-tt");c.querySelectorAll(".ex").forEach(l=>l.remove())};

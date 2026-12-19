@@ -1,16 +1,22 @@
 {
- "versao": "1.35.1",
+ "versao": "1.36.0",
  "data": "2026-12-18",
- "arquivo": "Distant-Horizons-Arturo-1.35.1.mrpack",
- "tamanho": 5685985,
+ "arquivo": "Distant-Horizons-Arturo-1.36.0.mrpack",
+ "tamanho": 5686522,
  "mods": 222,
  "mb": 658,
  "mudancas": [
-  "Sumiu o aviso do upscaler no chat que aparecia toda vez que o mundo abria",
-  "Montanha: nada quebra no começo da trilha e no Posto da base, e a trilha só se sobe do começo e em ordem (pular pra dentro dela mais à frente leva de volta)",
-  "Bússola de bioma e de estrutura: segurando ela, aparece a distância em blocos até o que ela achou (e as coordenadas)"
+  "Árvore K: dá pra subir mais de uma classe no mesmo personagem (arqueiro e ladino, por exemplo). Cada classe fecha em 13 pontos e cada classe nova custa mais XP: a 2ª 50% a mais que a 1ª, a 3ª o dobro"
  ],
  "anteriores": [
+  {
+   "versao": "1.35.1",
+   "mudancas": [
+    "Sumiu o aviso do upscaler no chat que aparecia toda vez que o mundo abria",
+    "Montanha: nada quebra no começo da trilha e no Posto da base, e a trilha só se sobe do começo e em ordem (pular pra dentro dela mais à frente leva de volta)",
+    "Bússola de bioma e de estrutura: segurando ela, aparece a distância em blocos até o que ela achou (e as coordenadas)"
+   ]
+  },
   {
    "versao": "1.34.0",
    "mudancas": [
@@ -33,14 +39,6 @@
    "versao": "1.33.1",
    "mudancas": [
     "Montanha: a nevasca fora da trilha só vale perto do chão; voando alto, quem segura é o vento da tormenta, como antes"
-   ]
-  },
-  {
-   "versao": "1.33.0",
-   "mudancas": [
-    "Montanha refeita depois da primeira subida: trilha sem buraco e sem degrau, só se sobe por ela (nevasca), frio que machuca com a altura, mais bicho e patrulha conforme o número de pessoas",
-    "Águia-rainha mais difícil: só desce com todo mundo no cume, pousa com impacto, teto de dano por golpe, raio nos bichos invocados, matilha de reforço e vida por pessoa",
-    "Pelo de gelo forra a armadura que você usa (bancada: peça + 2 pelos), sem perder encantamento"
    ]
   }
  ]
