@@ -1,14 +1,20 @@
 {
- "versao": "1.38.4",
+ "versao": "1.39.0",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.38.4.mrpack",
- "tamanho": 5773356,
+ "arquivo": "Distant-Horizons-Arturo-1.39.0.mrpack",
+ "tamanho": 5780525,
  "mods": 225,
  "mb": 658,
  "mudancas": [
-  "Chat fala como gamer: shaders, waystone, respawn, debug e modo cheat em inglês"
+  "Frases de morte novas e sorteadas, sempre com a arma de quem matou (afogar, cair e queimar também)"
  ],
  "anteriores": [
+  {
+   "versao": "1.38.4",
+   "mudancas": [
+    "Chat fala como gamer: shaders, waystone, respawn, debug e modo cheat em inglês"
+   ]
+  },
   {
    "versao": "1.38.3",
    "mudancas": [
@@ -38,12 +44,6 @@
    "versao": "1.37.2",
    "mudancas": [
     "Marcações do mapa podem ficar fora da vista: em Y, configurações de waypoint, \"WPs no jogo só com zoom\" faz elas aparecerem no mundo só enquanto você segura Z (a da última morte continua sempre)"
-   ]
-  },
-  {
-   "versao": "1.37.1",
-   "mudancas": [
-    "Lista de itens e de marcados do JEI, dos lados do inventário, começam escondidas: com o inventário aberto, O mostra ou esconde (o jogo lembra a escolha)"
    ]
   }
  ]
