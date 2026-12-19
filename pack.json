@@ -1,15 +1,21 @@
 {
- "versao": "1.37.0",
+ "versao": "1.37.1",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.37.0.mrpack",
- "tamanho": 5731572,
+ "arquivo": "Distant-Horizons-Arturo-1.37.1.mrpack",
+ "tamanho": 5731530,
  "mods": 223,
  "mb": 658,
  "mudancas": [
-  "Montanha: o raio da tormenta não mata mais invocação no primeiro golpe, menos bicho na trilha, e acampamento é lugar seguro (bicho hostil não entra) com bigorna e 4 camas de palha",
-  "Status: botão no inventário, à direita do livro de receitas, com todos os seus status somados (vida, defesa, ataque, crítico, magia, rolagem...) e de onde veio cada parte"
+  "Lista de itens e de marcados do JEI, dos lados do inventário, começam escondidas: com o inventário aberto, O mostra ou esconde (o jogo lembra a escolha)"
  ],
  "anteriores": [
+  {
+   "versao": "1.37.0",
+   "mudancas": [
+    "Montanha: o raio da tormenta não mata mais invocação no primeiro golpe, menos bicho na trilha, e acampamento é lugar seguro (bicho hostil não entra) com bigorna e 4 camas de palha",
+    "Status: botão no inventário, à direita do livro de receitas, com todos os seus status somados (vida, defesa, ataque, crítico, magia, rolagem...) e de onde veio cada parte"
+   ]
+  },
   {
    "versao": "1.36.0",
    "mudancas": [
@@ -34,12 +40,6 @@
    "versao": "1.33.3",
    "mudancas": [
     "Tremor de tela e efeito colorido do rugido do dragão bem mais curtos"
-   ]
-  },
-  {
-   "versao": "1.33.2",
-   "mudancas": [
-    "Montanha: qualquer voo (elytra baixa, águia jovem, fantasma feliz, montaria de mod) leva o vento da tormenta em cima da montanha; só a águia adulta, do ovo da Águia-rainha, voa livre"
    ]
   }
  ]
