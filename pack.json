@@ -1,14 +1,23 @@
 {
- "versao": "1.39.2",
+ "versao": "1.40.1",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.39.2.mrpack",
- "tamanho": 5781760,
- "mods": 225,
+ "arquivo": "Distant-Horizons-Arturo-1.40.1.mrpack",
+ "tamanho": 5812612,
+ "mods": 226,
  "mb": 658,
  "mudancas": [
-  "Ossos do Esqueleto Mutante mais fáceis: crânio 35% e o resto 50%, armadura completa em uns 3 mutantes"
+  "/afk: os bichos ignoram você e nada causa dano até você voltar. Volta pulando, com /afk de novo ou com a tecla, botão do mouse ou mexida de mouse que você gravar em /afk opcoes",
+  "Não serve pra fugir: só entra fora de briga, no chão e sem bicho atrás. Andar, bater ou atirar tira do AFK",
+  "Cadeira de praia: levantar não derruba mais da plataforma (fica em cima da cadeira ou num bloco com chão)",
+  "Cadeira de praia: sem o som de coral ao deitar e levantar"
  ],
  "anteriores": [
+  {
+   "versao": "1.39.2",
+   "mudancas": [
+    "Ossos do Esqueleto Mutante mais fáceis: crânio 35% e o resto 50%, armadura completa em uns 3 mutantes"
+   ]
+  },
   {
    "versao": "1.39.1",
    "mudancas": [
@@ -31,16 +40,6 @@
    "versao": "1.38.3",
    "mudancas": [
     "Pesca: livro encantado comum vem pela metade, com peixe no lugar. Remendo e Fotossíntese continuam com a mesma chance"
-   ]
-  },
-  {
-   "versao": "1.38.2",
-   "mudancas": [
-    "Vassourinha de arrumar não fica mais em cima de outros botões: na mochila ela tampava o botão \"...\" e os de ordenar. Agora procura um espaço livre, em qualquer tela",
-    "Águia da Tormenta não apanha mais de gente: nem o dono nem os amigos tiram vida dela, com golpe, flecha, magia ou bicho domado",
-    "Waystones não aparecem mais sem nome: a que ninguém achou fica fora da lista, e toda waystone ativada já ganha um nome",
-    "Pesca: arco e vara encantados vêm 4x menos, com peixe no lugar. Livro, etiqueta, sela e concha continuam com a mesma chance",
-    "Arqueiro: Flecha Mágica Aprimorada agora dá +5% de poder e todo acerto da Flecha Mágica é crítico. Flecha Conjurada zera a recarga quando a Flecha Mágica mata o alvo"
    ]
   }
  ]
