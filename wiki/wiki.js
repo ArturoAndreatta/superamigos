@@ -434,7 +434,6 @@ function pArmaduras(q){
  <div class="seg" role="group" aria-label="Efeito">${bt("ef","","Com ou sem efeito")}${bt("ef","sim","Com efeito")}${bt("ef","conj","Efeito de conjunto")}</div>
  <label class="ordem">Ordenar por <select id="af-o">${Object.entries(ORDENS).map(([k,v])=>`<option value="${k}"${k===AC.o?" selected":""}>${v[0]}</option>`).join("")}</select></label><span id="af-n" role="status"></span></div>
  <div id="af-l" class="armas"></div>
- <section class="sec"><h2>Como ler</h2><dl class="poderes"><dt>Armadura</dt><dd>Quanto menos dano você leva. O jogo conta até 30.</dd><dt>Dureza</dt><dd>Segura a armadura contra golpe forte. Faz diferença em chefe, quase nada em zumbi.</dd><dt>Golpe de 20</dt><dd>Quanto passa de um golpe de 10 corações, pela conta do próprio jogo, sem encantamento.</dd><dt>Durabilidade</dt><dd>Da peça que quebra primeiro.</dd><dt>Encantabilidade</dt><dd>Quanto maior, melhores os encantamentos na mesa.</dd></dl></section>
  <div class="bandeja" id="bandeja" hidden></div>`}
 function listaArm(){
  const ps=palavras(norm(AC.q)),l=Object.keys(W.cj).map(armadura).filter(a=>{

@@ -173,7 +173,7 @@ const CAPA=["mutantmonsters:mutant_zombie","zz_montanha:roc","alexsmobs:elephant
 
 /* O (i) do comparador: o que é cada linha, pra quem nunca viu. Chave = nome que aparece na linha */
 const AJUDA={
-"Armadura":"Diminui o dano que você leva. Quanto maior, melhor.",
+"Armadura":"Diminui o dano que você leva. Quanto maior, melhor. O jogo conta até 30.",
 "Dureza":"Faz a armadura continuar funcionando contra golpe muito forte, tipo de chefe. Contra zumbi quase não muda nada.",
 "Golpe de 20 vira":"Exemplo: um bicho bate 20 de dano (10 corações) em você. Este é o dano que passa pela armadura. Quanto menor, melhor.",
 "Resistência a empurrão":"Quanto menos você é jogado pra trás quando apanha.",
