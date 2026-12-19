@@ -1,14 +1,21 @@
 {
- "versao": "1.36.0",
- "data": "2026-12-18",
- "arquivo": "Distant-Horizons-Arturo-1.36.0.mrpack",
- "tamanho": 5686522,
- "mods": 222,
+ "versao": "1.37.0",
+ "data": "2026-12-19",
+ "arquivo": "Distant-Horizons-Arturo-1.37.0.mrpack",
+ "tamanho": 5731572,
+ "mods": 223,
  "mb": 658,
  "mudancas": [
-  "Árvore K: dá pra subir mais de uma classe no mesmo personagem (arqueiro e ladino, por exemplo). Cada classe fecha em 13 pontos e cada classe nova custa mais XP: a 2ª 50% a mais que a 1ª, a 3ª o dobro"
+  "Montanha: o raio da tormenta não mata mais invocação no primeiro golpe, menos bicho na trilha, e acampamento é lugar seguro (bicho hostil não entra) com bigorna e 4 camas de palha",
+  "Status: botão no inventário, à direita do livro de receitas, com todos os seus status somados (vida, defesa, ataque, crítico, magia, rolagem...) e de onde veio cada parte"
  ],
  "anteriores": [
+  {
+   "versao": "1.36.0",
+   "mudancas": [
+    "Árvore K: dá pra subir mais de uma classe no mesmo personagem (arqueiro e ladino, por exemplo). Cada classe fecha em 13 pontos e cada classe nova custa mais XP: a 2ª 50% a mais que a 1ª, a 3ª o dobro"
+   ]
+  },
   {
    "versao": "1.35.1",
    "mudancas": [
@@ -33,12 +40,6 @@
    "versao": "1.33.2",
    "mudancas": [
     "Montanha: qualquer voo (elytra baixa, águia jovem, fantasma feliz, montaria de mod) leva o vento da tormenta em cima da montanha; só a águia adulta, do ovo da Águia-rainha, voa livre"
-   ]
-  },
-  {
-   "versao": "1.33.1",
-   "mudancas": [
-    "Montanha: a nevasca fora da trilha só vale perto do chão; voando alto, quem segura é o vento da tormenta, como antes"
    ]
   }
  ]
