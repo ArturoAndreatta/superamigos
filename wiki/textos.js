@@ -33,12 +33,16 @@ const CHEFES=[
 ["minecraft:wither","chefes-13",600],["minecraft:warden","perigo-3"],["minecraft:elder_guardian",null],
 ["adventurez:blaze_guardian","chefes-12"],["adventurez:necromancer","chefes-12"],["adventurez:soul_reaper","chefes-12"],["adventurez:amethyst_golem","chefes-12"],
 ["adventurez:desert_rhino","chefes-12"],["adventurez:terracotta_golem","chefes-12"],["adventurez:shaman","chefes-12"],
+["zz_montanha:roc","chefes-18",400],
 ["mutantmonsters:mutant_zombie","perigo-5"],["mutantmonsters:mutant_skeleton","perigo-5"],["mutantmonsters:mutant_creeper","perigo-5"],["mutantmonsters:mutant_enderman","perigo-5"]
 ];
 
 /* Texto de criatura que não tem livro dentro do jogo. Fonte: livro do AdventureZ (dentro do jar), wiki do Friends&Foes,
    página do The Graveyard pra 26.3, página do Variants&Ventures e o Manual. */
 const CRI={
+"zz_montanha:roc":["Dona do cume da [[m:chefes-14]]. Só desce quando todo mundo que está na montanha se junta no platô lá em cima. Passa quase a luta toda voando: mergulha, sopra vento, chama raio e gira com a asa aberta.","Quebre um cristal de tormenta e ela despenca por uns 8 segundos: é a hora de bater de perto. Vida e golpe crescem com quantos estão lutando. Derrotada, deixa a [[zz_montanha:pena_tormenta]] e um [[zz_montanha:ovo_aguia]] no ninho, e volta depois de 7 dias de jogo."],
+"zz_montanha:lobo_gelo":["Anda em matilha no pinheiral e na encosta da [[m:chefes-14]], maior de noite. Um uiva e os outros vêm, e a mordida deixa lento.","O [[zz_montanha:pelo_gelo|pelo]] dele forra a armadura contra o [[m:chefes-16]]."],
+"zz_montanha:espreitador":["Fica enterrado na neve do glaciar e do paredão da [[m:chefes-14]], do lado da trilha, só com a crista de fora. Passou perto, ele pula e arrasta você morro abaixo.","Dê 6 de dano nele e ele solta você."],
 "adventurez:blackstone_golem":["O bicho mais perigoso do pack. Só aparece se você chamar, no altar de [[minecraft:blackstone|pedra-negra]] montado no Nether, com um [[adventurez:gilded_blackstone_shard]] em cada um dos 4 [[adventurez:chiseled_polished_blackstone_holder|suportes]]. A plataforma do altar pode ser de qualquer tipo de pedra-negra.","Destrói tudo em volta enquanto luta, então lute longe da base. Quando morre, se parte em dois [[c:adventurez:mini_blackstone_golem|mini golens]].","O [[adventurez:blackstone_golem_heart|coração]] que às vezes cai dele faz o [[adventurez:blackstone_golem_arm|braço de pedra-negra]], dá um bônus se você usar em você mesmo e fortalece um golem de ferro."],
 "adventurez:mini_blackstone_golem":["O que sobra do [[c:adventurez:blackstone_golem]] depois da luta. Também anda pelos deltas de basalto do Nether."],
 "adventurez:the_eye":["Chefe do End. Monte o santuário com o [[minecraft:dragon_egg|ovo do dragão]] no meio e espere: ele vem sugando a energia de quem estiver perto. A camada de baixo do santuário também pode ser de [[minecraft:crying_obsidian|obsidiana chorona]].","Quando morre, abre um portal pra dimensão do vazio, onde mora a [[c:adventurez:void_shadow]]. Às vezes deixa o [[adventurez:prime_eye]]."],
@@ -109,7 +113,7 @@ const CRI={
 /* Portais da página inicial: [id, título, ícone, frase, links] */
 const PORTAIS=[
 ["comecar","Começando","minecraft:oak_sapling","O que muda em relação ao Minecraft normal.",["m:explorar-13","m:combate-3","m:mochila-0","m:mochila-4","m:explorar-8","m:perigo-0","m:arvore-0"]],
-["combate","Combate","minecraft:iron_sword","Golpes, esquiva, qualidade dos itens e equipamento.",["m:combate-0","m:combate-2","m:combate-3","m:combate-4","m:combate-5","cat:arm","cat:tool"]],
+["combate","Combate","minecraft:iron_sword","Golpes, esquiva, qualidade dos itens e equipamento.",["cat:comparador","m:combate-0","m:combate-2","m:combate-3","m:combate-4","m:combate-5","cat:arm","cat:tool"]],
 ["exploracao","Exploração","explorerscompass:explorerscompass","Estruturas, bússolas, teleporte e mapa.",["m:explorar-7","m:explorar-8","m:explorar-9","m:explorar-15","cat:estruturas","cat:biomas"]],
 ["magia","Magia e classes","wizards:spell_book/fire","Classes, feitiços, runas, árvore de habilidades e encantamento.",["m:classes-0","m:classes-1","m:runas-0","m:arvore-0","m:encantar-0","cat:encantos"]],
 ["criaturas","Criaturas","alexsmobs:animal_dictionary","Bichos, monstros, quem doma e o que cada um deixa.",["cat:criaturas","m:bichos-2","m:bichos-3","m:perigo-1","m:perigo-2"]],
@@ -133,19 +137,96 @@ const PASSOS=[
 ["Chefe novo não vem sozinho","Os chefes mais fortes só aparecem se você montar o altar ou o ritual. Faça longe da base: alguns destroem tudo em volta.",["cat:chefes"]]
 ];
 
-/* Mods feitos pro pack (só o que os amigos veem). [nome, o que faz, mecânicas do Manual] */
+/* Mods feitos pro pack (só o que os amigos veem). [nome, o que faz, mecânicas do Manual, ícone] (ícone: item, ou c:ns:id pra criatura) */
 const PROPRIOS=[
-["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-17","m:explorar-18"]],
-["Eco","Fantasma que repete os últimos 10 segundos de quem morreu ali.",["m:explorar-20"]],
-["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido e @nome pra marcar alguém.",["m:explorar-21","m:explorar-22"]],
-["Mapa Junto","Pontos do mapa públicos ou privados, e a cabeça de cada amigo no mapa.",["m:explorar-15","m:explorar-19"]],
-["Dash Aéreo","O Corte Deslizante da foice também funciona no ar.",["m:classes-11"]],
-["Infusor Caro","O Infusor cobra o encantamento em níveis, aos poucos ou de uma vez.",["m:encantar-0","m:encantar-2"]],
-["Spawner Fraco","Bicho de spawner rende metade dos itens e do XP.",["m:perigo-9"]],
-["Backup do Mundo","Toda vez que o mundo do server abre, uma cópia é guardada antes.",["m:explorar-11"]],
-["Árvore em Português","Aba na árvore de habilidades com tudo traduzido.",["m:arvore-8"]],
-["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"]]
+["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
+["Cassino","Salão fora do mundo com blackjack, Creeper Crash e truco, valendo esmeralda. Comando /cassino.",["m:explorar-23","m:explorar-24","m:explorar-25"],"minecraft:emerald"],
+["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-17","m:explorar-18"],"minecraft:diamond_sword"],
+["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
+["Cadeira de Praia","Cadeira listrada em 16 cores pra deitar, beber e relaxar.",["m:cozinha-10"],"cadeira:cadeira_de_praia_red"],
+["Emotes","Roda com 8 animações: acenar, dançar, rir, sentar e mais. Tecla X.",["m:explorar-26"],"minecraft:note_block"],
+["Status","Botão no inventário com todos os seus números somados e de onde vem cada parte.",["m:mochila-11"],"minecraft:writable_book"],
+["Eco","Fantasma que repete os últimos 10 segundos de quem morreu ali.",["m:explorar-20"],"minecraft:soul_lantern"],
+["Volta Sozinho","Caiu do server? O jogo entra de novo e retoma a pesca ou a cama.",["m:explorar-27"],"minecraft:recovery_compass"],
+["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido e @nome pra marcar alguém.",["m:explorar-21","m:explorar-22"],"minecraft:oak_sign"],
+["Mapa Junto","Pontos do mapa públicos ou privados, e a cabeça de cada amigo no mapa.",["m:explorar-15","m:explorar-19"],"minecraft:filled_map"],
+["Baú Arrumado","Baú, barril e caixa de shulker se arrumam por categoria quando você fecha.",["m:mochila-6"],"minecraft:chest"],
+["Segunda Mão","Remendo funciona com arma de duas mãos, e dá pra pescar com arma de magia na outra mão.",["m:mochila-9"],"minecraft:fishing_rod"],
+["Reforja na Bolsa","Melhora a qualidade do item dentro da mochila, com a melhoria de bigorna.",["m:combate-4"],"travelersbackpack:anvil_upgrade"],
+["Poção em Pack","Poções iguais juntam até 8 no mesmo espaço.",["m:mochila-10"],"minecraft:potion"],
+["Receitas Liberadas","Toda receita do pack já vem liberada no livro da bancada.",["m:mochila-4"],"minecraft:crafting_table"],
+["Dash Aéreo","O Corte Deslizante da foice também funciona no ar.",["m:classes-11"],"rogues:iron_sickle"],
+["Infusor Caro","O Infusor cobra o encantamento em níveis, aos poucos ou de uma vez.",["m:encantar-0","m:encantar-2"],"enchantinginfuser:enchanting_infuser"],
+["Spawner Fraco","Bicho de spawner rende metade dos itens e do XP.",["m:perigo-9"],"minecraft:spawner"],
+["Backup do Mundo","Toda vez que o mundo do server abre, uma cópia é guardada antes.",["m:explorar-11"],"minecraft:bookshelf"],
+["Árvore em Português","Aba na árvore de habilidades com tudo traduzido.",["m:arvore-8"],"skill_tree_rpgs:orb_of_oblivion"]
 ];
+
+/* Nome de grupo de ingrediente (tag) com muita coisa dentro. Grupo de até 3 itens vira "A, B ou C" sozinho */
+const GRUPO={"minecraft:planks":"Tábuas de qualquer madeira","minecraft:wooden_tool_materials":"Tábuas de qualquer madeira","minecraft:wool":"Lã de qualquer cor","c:tools/knife":"Qualquer faca","minecraft:axes":"Qualquer machado","minecraft:pickaxes":"Qualquer picareta","minecraft:shovels":"Qualquer pá","minecraft:hoes":"Qualquer enxada",
+"minecraft:wooden_slabs":"Laje de qualquer madeira","minecraft:logs":"Tronco de qualquer madeira","minecraft:logs_that_burn":"Tronco de qualquer madeira que queima","farmersdelight:canvas_signs":"Placa de lona de qualquer cor","farmersdelight:hanging_canvas_signs":"Placa suspensa de lona de qualquer cor","cadeira:cadeiras_de_praia":"Cadeira de praia de qualquer cor",
+"minecraft:shulker_boxes":"Caixa de shulker de qualquer cor","c:glass_blocks":"Vidro de qualquer cor","minecraft:dyes":"Corante de qualquer cor","c:foods/vegetable":"Qualquer legume","c:eggs":"Qualquer ovo","minecraft:saplings":"Qualquer muda","minecraft:decorated_pot_ingredients":"Tijolo ou fragmento de cerâmica","c:foods/safe_raw_fish":"Qualquer peixe cru comum","c:chests":"Qualquer baú",
+"c:foods/raw_meat":"Qualquer carne crua","c:foods/cooked_meat":"Qualquer carne assada","travelersbackpack:sleeping_bags":"Saco de dormir de qualquer cor","alexsmobs:animal_dictionary_ingredient":"Qualquer parte de bicho","fishofthieves:coconut_logs":"Qualquer tronco de coqueiro","advancednetherite:netherite_ingots":"Qualquer lingote de netherita melhorada","minecraft:leaves":"Qualquer folha de árvore","runes:fancy_stone_materials":"Pedra lisa ou polida"};
+
+/* O que se faz segurando o item, sem bancada: não existe como receita no jogo, é ação do mod. tool = não gasta, só desgasta */
+const NA_MAO=[
+{t:"mao",i:["baseado:flor_de_cannabis"],tool:"baseado:dichavador",o:["baseado:erva_dichavada",1],dica:"Segure o botão direito com o dichavador na mão e a flor no inventário."},
+{t:"mao",i:["baseado:erva_dichavada","minecraft:paper"],o:["baseado:baseado",1],dica:"Segure o botão direito com a erva na mão e o papel no inventário."},
+{t:"mao",i:["baseado:baseado"],tool:"baseado:isqueiro",o:["baseado:baseado_aceso",1],dica:"Segure o botão direito com o baseado na mão e o isqueiro no inventário."}
+];
+/* Efeito de item que não vem no número nem na dica do jogo */
+const FAZ={
+"baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
+};
+/* Queda que o jogo faz por código, fora da tabela de saque: [criatura, [item, mínimo, máximo, chance]] */
+const CAI=[["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]]];
+/* Nome que o jogo repete em itens diferentes */
+const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistro (ponta)","graveyard:middle_bone_staff":"Fragmento de cajado de osso sinistro (meio)","graveyard:lower_bone_staff":"Fragmento de cajado de osso sinistro (cabo)"};
+
+/* Ícone de cada mecânica. Sem linha aqui, vale o primeiro item citado no texto dela; sem item citado, o do capítulo. */
+const ICM={
+"mundo-0":"minecraft:spyglass","mundo-1":"minecraft:cherry_sapling","mundo-4":"minecraft:netherrack","mundo-5":"minecraft:sunflower","mundo-6":"minecraft:redstone","mundo-7":"minecraft:diamond_ore","mundo-9":"minecraft:torch",
+"explorar-0":"minecraft:bell","explorar-1":"minecraft:stone_bricks","explorar-3":"minecraft:mossy_stone_bricks","explorar-4":"graveyard:gravestone","explorar-6":"minecraft:end_stone_bricks","explorar-10":"minecraft:player_head","explorar-11":"minecraft:bookshelf",
+"explorar-13":"minecraft:skeleton_skull","explorar-17":"minecraft:diamond_sword","explorar-18":"minecraft:shield","explorar-19":"minecraft:compass","explorar-20":"minecraft:soul_lantern","explorar-21":"minecraft:oak_sign","explorar-22":"minecraft:name_tag",
+"explorar-24":"minecraft:creeper_head","explorar-25":"minecraft:gold_nugget","explorar-26":"minecraft:note_block","explorar-27":"minecraft:recovery_compass",
+"perigo-0":"minecraft:compass","perigo-1":"minecraft:zombie_head","perigo-2":"c:alexsmobs:crocodile","perigo-3":"c:alexsmobs:skreecher","perigo-4":"c:takesapillage:legioner","perigo-5":"c:mutantmonsters:mutant_zombie","perigo-6":"c:graveyard:ghoul","perigo-8":"minecraft:end_stone","perigo-9":"minecraft:spawner",
+"chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
+"chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle",
+"combate-0":"minecraft:iron_sword","combate-1":"rogues:iron_dagger","combate-2":"minecraft:feather","combate-3":"minecraft:netherite_sword","classes-5":"wizards:staff_fire","classes-6":"paladins:crusader_armor_chest","classes-9":"minecraft:bell",
+"runas-5":"runes:fire_stone","arvore-0":"minecraft:experience_bottle","arvore-1":"minecraft:writable_book","arvore-2":"minecraft:ladder","arvore-3":"minecraft:gold_ingot","arvore-5":"minecraft:diamond_sword","arvore-7":"minecraft:paper","arvore-8":"minecraft:book",
+"encantar-3":"minecraft:enchanted_book","encantar-5":"minecraft:anvil","coletar-2":"minecraft:wheat","coletar-3":"minecraft:cobblestone","pesca-3":"fishofthieves:splashtail","pesca-4":"c:fishofthieves:ancientscale","bichos-0":"c:naturalist:capybara","bichos-2":"c:alexsmobs:capuchin_monkey","bichos-4":"c:alexsmobs:bald_eagle","bichos-5":"c:alexsmobs:crow","bichos-6":"c:alexsmobs:cosmaw","bichos-8":"c:friendsandfoes:penguin",
+"cozinha-10":"cadeira:cadeira_de_praia_red","casa-1":"minecraft:oak_door","casa-6":"minecraft:blue_stained_glass","mochila-4":"minecraft:crafting_table","mochila-5":"minecraft:leather_boots","mochila-7":"minecraft:hopper","mochila-8":"minecraft:item_frame",
+"tela-1":"minecraft:glistering_melon_slice","tela-2":"minecraft:ender_eye","tela-3":"minecraft:armor_stand","tela-4":"minecraft:glass","som-0":"minecraft:bell","som-2":"minecraft:note_block","som-5":"minecraft:music_disc_cat"
+};
+
+/* Item (ou c:criatura) que representa o mod nas listas. Sem linha aqui, vale o primeiro item do mod. */
+const ICMOD={"adventurez":"c:adventurez:blackstone_golem","alexsmobs":"alexsmobs:animal_dictionary","graveyard":"c:graveyard:lich","naturalist":"c:naturalist:bear","friendsandfoes":"c:friendsandfoes:wildfire","mutantmonsters":"c:mutantmonsters:mutant_zombie",
+"takesapillage":"c:takesapillage:legioner","variantsandventures":"c:variantsandventures:gelid","fishofthieves":"c:fishofthieves:splashtail","zz_montanha":"c:zz_montanha:roc","baseado":"baseado:baseado","cadeira":"cadeira:cadeira_de_praia_red","farmersdelight":"farmersdelight:cooking_pot",
+"travelersbackpack":"travelersbackpack:standard","waystones":"waystones:andesite_waystone","advancednetherite":"advancednetherite:netherite_diamond_chestplate","armory_rpgs":"armory_rpgs:destroyer_armor_chest","arsenal":"arsenal:unique_claymore_1","wizards":"wizards:staff_arcane","paladins":"paladins:paladin_armor_chest","rogues":"rogues:iron_dagger","archers":"archers:archer_armor_head"};
+
+/* Comparador de armaduras: [nome do conjunto, classe, efeitos]. Efeito: [quando vale, o que faz]. Número, proteção e durabilidade
+   saem do jogo (wiki/itens.json). Conjunto da Armory já vem com nome, classe e bônus do jogo. Efeitos conferidos no código de cada mod. */
+const ARMADURAS={
+"minecraft:leather":["Couro","",[["Qualquer peça","não congela na neve fofa."],["Botas","andam em cima da neve fofa."]]],
+"minecraft:copper":["Cobre","",[]],"minecraft:golden":["Ouro","",[["Qualquer peça","piglins não atacam você."]]],"minecraft:chainmail":["Malha de ferro","",[]],
+"minecraft:iron":["Ferro","",[]],"minecraft:diamond":["Diamante","",[]],"minecraft:netherite":["Netherita","",[]],
+"minecraft:turtle_helmet":["Casco de tartaruga","",[["Vestindo","10 segundos a mais de fôlego debaixo d'água."]]],
+"minecraft:elytra":["Élitros","",[["Vestindo","planam: pule do alto e aperte pular de novo."]]],
+"advancednetherite:netherite_iron":["Netherita-Ferro","",[["Qualquer peça","phantoms não atacam você."]]],
+"advancednetherite:netherite_gold":["Netherita-Ouro","",[["Qualquer peça","piglins não atacam você."]]],
+"advancednetherite:netherite_emerald":["Netherita-Esmeralda","",[["Qualquer peça","enderman não ataca você, nem se você olhar pra ele."]]],
+"advancednetherite:netherite_diamond":["Netherita-Diamante","",[["Qualquer peça","enderman, piglin e phantom não atacam você."]]],
+"adventurez:gilded_netherite":["Netherita Dourada","",[["Com 4 peças","20% de chance de ignorar um golpe por completo."],["Com 4 peças","dano de fogo dá Resistência ao Fogo por 1 minuto e apaga o fogo. Depois recarrega por mais 1 minuto."]]],
+"mutantmonsters:mutant_skeleton":["Esqueleto Mutante","",[["Crânio","o arco atira 3 flechas de uma vez."],["Peitoral","puxa o arco bem mais rápido."],["Calças","+40% de velocidade e sobe blocos andando."],["Botas","pulo mais alto e queda 2 blocos mais leve."]]],
+"friendsandfoes:wildfire_crown":["Coroa do Incêndio","",[["Vestindo","pegou fogo, tem 8 segundos de Resistência ao Fogo. Fora do fogo, recarrega na hora."]]],
+"archers:archer_armor":["Arqueiro","Arqueiro",[]],"archers:ranger_armor":["Ranger","Arqueiro",[]],"archers:netherite_ranger_armor":["Ranger de netherita","Arqueiro",[]],
+"paladins:paladin_armor":["Paladino","Paladino",[]],"paladins:crusader_armor":["Cruzado","Paladino",[]],"paladins:netherite_crusader_armor":["Cruzado de netherita","Paladino",[]],
+"paladins:priest_robe":["Sacerdote","Sacerdote",[]],"paladins:prior_robe":["Prior","Sacerdote",[]],"paladins:netherite_prior_robe":["Prior de netherita","Sacerdote",[]],
+"rogues:rogue_armor":["Ladrão","Ladino",[]],"rogues:assassin_armor":["Assassino","Ladino",[]],"rogues:netherite_assassin_armor":["Assassino de netherita","Ladino",[]],
+"rogues:warrior_armor":["Guerreiro","Guerreiro",[]],"rogues:berserker_armor":["Berserker","Guerreiro",[]],"rogues:netherite_berserker_armor":["Berserker de netherita","Guerreiro",[]],
+"wizards:wizard_robe":["Mago","Mago",[]],"wizards:arcane_robe":["Arcano","Mago",[]],"wizards:fire_robe":["Fogo","Mago",[]],"wizards:frost_robe":["Gelo","Mago",[]],
+"wizards:netherite_arcane_robe":["Arcano de netherita","Mago",[]],"wizards:netherite_fire_robe":["Fogo de netherita","Mago",[]],"wizards:netherite_frost_robe":["Gelo de netherita","Mago",[]]
+};
 
 /* Estrutura do Minecraft que não tem nome em português no jogo */
 const NOMES_E={
