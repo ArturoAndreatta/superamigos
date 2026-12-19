@@ -1,17 +1,27 @@
 {
- "versao": "1.38.0",
+ "versao": "1.38.2",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.38.0.mrpack",
- "tamanho": 5759723,
- "mods": 224,
+ "arquivo": "Distant-Horizons-Arturo-1.38.2.mrpack",
+ "tamanho": 5771434,
+ "mods": 225,
  "mb": 658,
  "mudancas": [
-  "Caiu do server? O jogo espera ele voltar e entra sozinho, sem clicar em nada",
-  "Estava pescando ou na cama, continua de onde parou",
-  "Saiu versão nova no meio da espera: o launcher atualiza e traz você de volta",
-  "O jogo fechou com erro: o launcher abre de novo sozinho"
+  "Vassourinha de arrumar não fica mais em cima de outros botões: na mochila ela tampava o botão \"...\" e os de ordenar. Agora procura um espaço livre, em qualquer tela",
+  "Águia da Tormenta não apanha mais de gente: nem o dono nem os amigos tiram vida dela, com golpe, flecha, magia ou bicho domado",
+  "Waystones não aparecem mais sem nome: a que ninguém achou fica fora da lista, e toda waystone ativada já ganha um nome",
+  "Pesca: arco e vara encantados vêm 4x menos, com peixe no lugar. Livro, etiqueta, sela e concha continuam com a mesma chance",
+  "Arqueiro: Flecha Mágica Aprimorada agora dá +5% de poder e todo acerto da Flecha Mágica é crítico. Flecha Conjurada zera a recarga quando a Flecha Mágica mata o alvo"
  ],
  "anteriores": [
+  {
+   "versao": "1.38.0",
+   "mudancas": [
+    "Caiu do server? O jogo espera ele voltar e entra sozinho, sem clicar em nada",
+    "Estava pescando ou na cama, continua de onde parou",
+    "Saiu versão nova no meio da espera: o launcher atualiza e traz você de volta",
+    "O jogo fechou com erro: o launcher abre de novo sozinho"
+   ]
+  },
   {
    "versao": "1.37.2",
    "mudancas": [
@@ -35,14 +45,6 @@
    "versao": "1.36.0",
    "mudancas": [
     "Árvore K: dá pra subir mais de uma classe no mesmo personagem (arqueiro e ladino, por exemplo). Cada classe fecha em 13 pontos e cada classe nova custa mais XP: a 2ª 50% a mais que a 1ª, a 3ª o dobro"
-   ]
-  },
-  {
-   "versao": "1.35.1",
-   "mudancas": [
-    "Sumiu o aviso do upscaler no chat que aparecia toda vez que o mundo abria",
-    "Montanha: nada quebra no começo da trilha e no Posto da base, e a trilha só se sobe do começo e em ordem (pular pra dentro dela mais à frente leva de volta)",
-    "Bússola de bioma e de estrutura: segurando ela, aparece a distância em blocos até o que ela achou (e as coordenadas)"
    ]
   }
  ]
