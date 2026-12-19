@@ -36,6 +36,8 @@ const ic=(id,z=32)=>{if(id&&id.startsWith("c:"))return icC(id.slice(2),z);if(id&
  const k=IX.get(id);return k===undefined?`<i class="ic none" style="--z:${z}px" aria-hidden="true"></i>`:`<i class="ic extra" style="--z:${z}px;--x:${k%32};--y:${Math.floor(k/32)}" aria-hidden="true"></i>`};
 const icC=(id,z=32)=>{const b=BX.get(id);if(b!==undefined)return`<i class="ic bicho" style="--z:${z}px;--x:${b%20};--y:${Math.floor(b/20)}" aria-hidden="true"></i>`;
  const k=X.ovos.indexOf(id);if(k<0){const n=nomeC(id);return`<i class="ic letra" style="--z:${z}px;--h:${[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%360}" aria-hidden="true">${esc(n.charAt(0))}</i>`}return`<i class="ic ovo" style="--z:${z}px;--x:${k%24};--y:${Math.floor(k/24)}" aria-hidden="true"></i>`};
+/* retrato grande (512 px), pra onde o bicho aparece com mais de 100 px. Sem arquivo, cai no desenho pequeno */
+const foto=(id,z)=>{const u=OFF?(WIKI_OFF.r||{})[id]:BX.has(id)&&BASE+"bichos/"+id.replace(":","__")+".webp"+V;return u?`<img class="foto" src="${u}" style="--z:${z}px" width="${z}" height="${z}" alt="" decoding="async">`:icC(id,z)};
 const listaTag=t=>D.tags[t.slice(1)]||(X.tags[t.slice(1)]||{}).l||[];
 const nomeC=id=>NOMES[id]||(X.criaturas[id]&&X.criaturas[id].n)||bonito(id);
 const nomeE=id=>NOMES_E[id]||(X.estruturas[id]&&X.estruturas[id].n)||bonito(id);
@@ -303,7 +305,7 @@ function pCriatura(id){
  if(c.s&&c.s.length)corpo+=secao("Em estruturas",`<p class="nota-r">Aparece dentro dessas estruturas, já na hora em que elas são geradas ou num spawner.</p>${grade(c.s.map(s=>`<a class="linha" href="${url.estrutura(s)}">${sv("casa")}<span>${esc(nomeE(s))}</span></a>`),18)}`);
  if(!bs.length&&!(c.s||[]).length&&!chefe)corpo+=secao("Onde nasce",`<p>Não nasce sozinho em nenhum bioma.${CRI[id]?" Como ele aparece está explicado lá em cima.":""}</p>`);
  if(ns==="minecraft")corpo+=`<p class="externo"><a href="https://minecraft.wiki/w/${encodeURIComponent(c.e.replace(/ /g,"_"))}" target="_blank" rel="noopener">Ver ${esc(c.e)} na Minecraft Wiki ${sv("fora")}</a></p>`;
- return cabeca(n,c.e,[[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[null,n]].filter(Boolean),icC(id,72))+`<div class="artigo">${infobox(n,`<span class="retrato">${icC(id,160)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[url.mod(ns),modDe(ns)]])}
+ return cabeca(n,c.e,[[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[null,n]].filter(Boolean),icC(id,72))+`<div class="artigo">${infobox(n,`<span class="retrato">${foto(id,200)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[url.mod(ns),modDe(ns)]])}
 
 function pEstrutura(id){
  const e=X.estruturas[id];if(!e)return pNada();const ns=id.split(":")[0],n=nomeE(id);
@@ -386,7 +388,7 @@ function pInicio(){
  const nC=CRIS().length,n=[[fmt(Object.keys(D.items).length),"itens",url.cat("itens")],[nC,"criaturas",url.cat("criaturas")],[fmt(Object.keys(X.estruturas).length),"estruturas",url.cat("estruturas")],[Object.keys(X.biomas).length,"biomas",url.cat("biomas")],[Object.keys(X.encantos).length,"encantamentos",url.cat("encantos")],[Object.keys(MEC).length,"mecânicas",url.cat("mecanicas")]];
  const hoje=new Date(),dia=Math.floor(hoje/864e5),dest=CHEFES[dia%CHEFES.length][0],destC=X.criaturas[dest];
  const lk=x=>{const[t,i]=ref(x);return chip(t,i)};
- return`<section class="capa"><div class="capa-b" aria-hidden="true">${["mutantmonsters:mutant_zombie","zz_montanha:roc","alexsmobs:elephant","friendsandfoes:wildfire","minecraft:creeper"].filter(c=>BX.has(c)).map(c=>icC(c,170)).join("")}</div><div class="capa-in"><p class="sobre">Wiki do modpack</p><h1>Tudo que tem no Super Amigos</h1><p class="sub">Como fazer cada item, onde fica cada estrutura, o que cada chefe deixa e o que mudou do Minecraft normal.</p>
+ return`<section class="capa"><div class="capa-b" aria-hidden="true">${CAPA.map(c=>foto(c,170)).join("")}</div><div class="capa-in"><p class="sobre">Wiki do modpack</p><h1>Tudo que tem no Super Amigos</h1><p class="sub">Como fazer cada item, onde fica cada estrutura, o que cada chefe deixa e o que mudou do Minecraft normal.</p>
  <form class="busca grandona" id="busca-capa" role="search"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV.lupa}</svg><input type="search" name="q" placeholder="Ex.: mochila, golem de pedra-negra, wildfire, panela" aria-label="Buscar na wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug-capa"><div class="sug" id="sug-capa" role="listbox"></div></form>
  <ul class="numeros">${n.map(x=>`<li><a href="${x[2]}"><b>${x[0]}</b> ${x[1]}</a></li>`).join("")}</ul></div></section>
  <section class="passos"><div class="cabecalho"><h2>Primeiros passos pra quem só jogou o Minecraft normal</h2><p>As dez coisas que mais mudam. Leia antes de sair explorando.</p></div><ol>${PASSOS.map((p,k)=>`<li><span class="n">${k+1}</span><div><h3>${esc(p[0])}</h3><p>${texto(p[1])}</p><div class="chips">${p[2].map(lk).join("")}</div></div></li>`).join("")}</ol></section>
@@ -445,17 +447,19 @@ function cartaoArm(a){const on=AC.c.includes(a.k);
  <div class="arma-n"><div title="Armadura total"><span>Armadura</span>${barra(a.arm,26)}</div><div title="Dureza total"><span>Dureza</span>${barra(a.dur,16)}</div><div title="Durabilidade da peça mais fraca"><span>Durabilidade</span>${barra(a.usos,752,fmt(a.usos))}</div></div>
  <div class="arma-e">${a.extras.length?`<ul class="atrs">${a.extras.map(([x,v])=>`<li><b>${v}</b> ${esc(x.toLowerCase())}</li>`).join("")}</ul>`:""}${a.emp?`<ul class="atrs"><li><b>+${n1(a.emp*100)}%</b> resistência a empurrão</li></ul>`:""}${efeitos(a)}</div>
  <button type="button" class="marca" data-marca="${a.k}" aria-pressed="${on}">${sv(on?"certo":"mais")}<span>${on?"Na comparação":"Comparar"}</span></button></article>`}
+/* nome da linha com o (i) que explica: mouse em cima, toque ou Tab */
+const ajuda=t=>{const x=AJUDA[t.replace(/ \((?:fixo|%)\)$/,"")];return`<span class="rot">${t}${x?`<button type="button" class="info-i" data-ajuda="${esc(x)}" data-nome="${esc(t)}" aria-label="O que é ${esc(t)}: ${esc(x)}">i</button>`:""}</span>`};
 /* tabela lado a lado: o melhor de cada linha fica destacado */
 function ladoALado(){
  const as=AC.c.map(armadura);if(!as.length)return"";
- const linha=(t,f,melhor,mostra)=>{const v=as.map(f);if(v.every(x=>!x))return"";const alvo=melhor&&as.length>1&&new Set(v).size>1?(melhor==="menor"?Math.min(...v):Math.max(...v)):null;return`<tr><th scope="row">${t}</th>${v.map((x,k)=>`<td${alvo!==null&&x===alvo?' class="melhor"':""}>${x||melhor==="menor"?mostra?mostra(x,as[k]):n1(x):'<span class="zero">-</span>'}</td>`).join("")}</tr>`};
+ const linha=(t,f,melhor,mostra)=>{const v=as.map(f);if(v.every(x=>!x))return"";const alvo=melhor&&as.length>1&&new Set(v).size>1?(melhor==="menor"?Math.min(...v):Math.max(...v)):null;return`<tr><th scope="row">${ajuda(t)}</th>${v.map((x,k)=>`<td${alvo!==null&&x===alvo?' class="melhor"':""}>${x||melhor==="menor"?mostra?mostra(x,as[k]):n1(x):'<span class="zero">-</span>'}</td>`).join("")}</tr>`};
  const chaves=[...new Set(as.flatMap(a=>a.extras.map(x=>x[3])))].sort();
  return`<div class="lado"><div class="rola"><table style="--n:${as.length}"><thead><tr><td></td>${as.map(a=>`<th scope="col"><button type="button" class="tira" data-marca="${a.k}" aria-label="Tirar ${esc(a.n)} da comparação">${sv("xis")}</button><span class="fila">${a.h.map(i=>slot(i)).join("")}</span><b>${esc(a.n)}</b><small>${esc(a.classe||modDe(a.mod))}</small></th>`).join("")}</tr></thead><tbody>
  ${linha("Armadura",a=>a.arm,"maior")}${linha("Dureza",a=>a.dur,"maior")}${linha("Golpe de 20 vira",a=>Math.round(passa(a)*10)/10,"menor")}${linha("Resistência a empurrão",a=>a.emp,"maior",x=>`+${n1(x*100)}%`)}${linha("Durabilidade",a=>a.usos,"maior",x=>fmt(x))}${linha("Encantabilidade",a=>a.enc,"maior")}
  ${chaves.map(c=>linha(ATR[c.split("|")[0]]+(c.startsWith("spell_power:healing")&&chaves.filter(x=>x.startsWith("spell_power:healing")).length>1?c.endsWith("+")?" (fixo)":" (%)":""),a=>(a.extras.find(x=>x[3]===c)||[])[2]||0,"maior",(x,a)=>a.extras.find(y=>y[3]===c)[1])).join("")}
- <tr><th scope="row">Na lava</th>${as.map(a=>`<td>${a.fogo?"Não queima":"Queima"}</td>`).join("")}</tr>
- <tr class="ef-l"><th scope="row">Efeito</th>${as.map(a=>`<td>${efeitos(a)||'<span class="zero">Nenhum</span>'}</td>`).join("")}</tr>
- <tr class="ef-l"><th scope="row">Como conseguir</th>${as.map(a=>`<td><ul class="pecas">${a.h.map(i=>{const j=jeitos(i);return`<li><a href="${url.item(i)}">${esc(nomeItem(i))}</a><small>${receitasDe(i)[0]?esc(gasta(receitasDe(i)[0])):j.length?esc(j[0][1]+": "+j[0][2].charAt(0).toLowerCase()+j[0][2].slice(1)):esc(D.how[i]||"Veja na página")}</small></li>`}).join("")}</ul></td>`).join("")}</tr></tbody></table></div></div>`}
+ <tr><th scope="row">${ajuda("Na lava")}</th>${as.map(a=>`<td>${a.fogo?"Não queima":"Queima"}</td>`).join("")}</tr>
+ <tr class="ef-l"><th scope="row">${ajuda("Efeito")}</th>${as.map(a=>`<td>${efeitos(a)||'<span class="zero">Nenhum</span>'}</td>`).join("")}</tr>
+ <tr class="ef-l"><th scope="row">${ajuda("Como conseguir")}</th>${as.map(a=>`<td><ul class="pecas">${a.h.map(i=>{const j=jeitos(i);return`<li><a href="${url.item(i)}">${esc(nomeItem(i))}</a><small>${receitasDe(i)[0]?esc(gasta(receitasDe(i)[0])):j.length?esc(j[0][1]+": "+j[0][2].charAt(0).toLowerCase()+j[0][2].slice(1)):esc(D.how[i]||"Veja na página")}</small></li>`}).join("")}</ul></td>`).join("")}</tr></tbody></table></div></div>`}
 function ligaArmaduras(){
  const l=$("#af-l");if(!l)return;const bj=$("#bandeja"),lado=$("#lado");
  const grava=()=>{const u=new URLSearchParams();if(AC.c.length)u.set("c",AC.c.join(","));if(AC.cl)u.set("classe",AC.cl);if(AC.tp)u.set("tipo",AC.tp);if(AC.ef)u.set("efeito",AC.ef);if(AC.q)u.set("q",AC.q);if(AC.o!=="arm")u.set("ordem",AC.o);const s=u.toString().replace(/%3A/g,":").replace(/%2C/g,",");history.replaceState(null,"",url.cat("comparador")+(s?"?"+s:""))};
@@ -524,8 +528,15 @@ function ligaPagina(){
 
 /* dica com o nome ao passar o mouse nos ícones */
 const dica=$("#dica");const some=()=>{dica.classList.remove("on")};
-document.addEventListener("pointerover",e=>{const s=e.target.closest("[data-dica]:not(.chip)");if(!s||e.pointerType==="touch"){some();return}const id=s.dataset.dica,r=s.getBoundingClientRect();dica.innerHTML=`<b>${esc(nomeItem(id))}</b>${numeros(id).slice(0,4).map(x=>`<em>${x[0]} ${x[1]}</em>`).join("")}${D.desc[id]?`<span>${esc(D.desc[id].length>140?D.desc[id].slice(0,137)+"...":D.desc[id])}</span>`:""}`;dica.style.left=Math.min(innerWidth-dica.offsetWidth-8,Math.max(8,r.left+r.width/2-dica.offsetWidth/2))+"px";dica.style.top=(r.top>120?r.top-dica.offsetHeight-8:r.bottom+8)+"px";dica.classList.add("on")});
-document.addEventListener("pointerout",e=>{if(e.target.closest("[data-dica]:not(.chip)"))some()});
+const mostraDica=(s,html)=>{const r=s.getBoundingClientRect();dica.innerHTML=html;dica.style.left=Math.min(innerWidth-dica.offsetWidth-8,Math.max(8,r.left+r.width/2-dica.offsetWidth/2))+"px";dica.style.top=(r.top>120?r.top-dica.offsetHeight-8:r.bottom+8)+"px";dica.classList.add("on")};
+const dicaAjuda=b=>mostraDica(b,`<b>${esc(b.dataset.nome)}</b><span>${esc(b.dataset.ajuda)}</span>`);
+document.addEventListener("pointerover",e=>{const b=e.target.closest("[data-ajuda]"),s=e.target.closest("[data-dica]:not(.chip)");if(e.pointerType==="touch"||!b&&!s){some();return}if(b){dicaAjuda(b);return}const id=s.dataset.dica;mostraDica(s,`<b>${esc(nomeItem(id))}</b>${numeros(id).slice(0,4).map(x=>`<em>${x[0]} ${x[1]}</em>`).join("")}${D.desc[id]?`<span>${esc(D.desc[id].length>140?D.desc[id].slice(0,137)+"...":D.desc[id])}</span>`:""}`)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ajuda]");if(b)dicaAjuda(b)});
+document.addEventListener("focusin",e=>{if(e.target.matches("[data-ajuda]:focus-visible"))dicaAjuda(e.target)});
+document.addEventListener("focusout",e=>{if(e.target.matches("[data-ajuda]"))some()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")some()});
+addEventListener("scroll",()=>{const b=document.activeElement;if(b&&b.matches("[data-ajuda]:focus-visible")&&dica.classList.contains("on"))dicaAjuda(b);else some()},{passive:true,capture:true});
+document.addEventListener("pointerout",e=>{if(e.target.closest("[data-dica]:not(.chip),[data-ajuda]"))some()});
 addEventListener("scroll",some,{passive:true});
 
 /* tema claro e escuro, o mesmo do Manual */

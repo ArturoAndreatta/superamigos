@@ -171,6 +171,40 @@ const GRUPO={"minecraft:planks":"Tábuas de qualquer madeira","minecraft:wooden_
 /* Bichos da capa: centro, voando, esquerda, direita e na frente */
 const CAPA=["mutantmonsters:mutant_zombie","zz_montanha:roc","alexsmobs:elephant","friendsandfoes:wildfire","minecraft:creeper"];
 
+/* O (i) do comparador: o que é cada linha, pra quem nunca viu. Chave = nome que aparece na linha */
+const AJUDA={
+"Armadura":"Diminui o dano que você leva. Quanto maior, melhor.",
+"Dureza":"Faz a armadura continuar funcionando contra golpe muito forte, tipo de chefe. Contra zumbi quase não muda nada.",
+"Golpe de 20 vira":"Exemplo: um bicho bate 20 de dano (10 corações) em você. Este é o dano que passa pela armadura. Quanto menor, melhor.",
+"Resistência a empurrão":"Quanto menos você é jogado pra trás quando apanha.",
+"Durabilidade":"Quantos golpes aguenta antes de quebrar. Vale a peça do conjunto que quebra primeiro.",
+"Encantabilidade":"Sorte na mesa de encantamento. Quanto maior, melhores os encantamentos que aparecem.",
+"Na lava":"O que acontece com o item se ele cair no fogo ou na lava. Não protege você.",
+"Efeito":"O que a armadura faz além dos números, e quantas peças precisa vestir pra valer.",
+"Como conseguir":"O que gasta pra fazer cada peça, ou onde achar. Clique no nome pra ver a página dela.",
+"Dano":"Aumenta o dano dos seus golpes de perto.",
+"Velocidade de ataque":"Você bate mais vezes por segundo.",
+"Empurrão":"Seu golpe joga o inimigo mais longe.",
+"Vida máxima":"Corações a mais. Cada 2 de vida é 1 coração.",
+"Velocidade":"Você anda e corre mais rápido.",
+"Força do pulo":"Você pula mais alto.",
+"Queda sem dano":"Quantos blocos a mais dá pra cair sem se machucar.",
+"Altura do passo":"Sobe bloco só andando, sem pular.",
+"Dano da flecha":"Aumenta o dano de arco e besta.",
+"Velocidade de disparo":"Puxa o arco e carrega a besta mais rápido.",
+"Tempo de puxar":"Quanto demora pra puxar o arco. Menos é melhor.",
+"Chance de crítico":"Chance de o golpe sair crítico e dar dano extra.",
+"Dano crítico":"Quanto o golpe crítico machuca a mais.",
+"Chance de esquiva":"Chance de um golpe errar você e não dar dano nenhum.",
+"Poder arcano":"Deixa os feitiços arcanos mais fortes (os roxos do mago).",
+"Poder de fogo":"Deixa os feitiços de fogo mais fortes.",
+"Poder de gelo":"Deixa os feitiços de gelo mais fortes.",
+"Poder de cura":"Deixa mais fortes as curas e a magia sagrada do paladino e do sacerdote.",
+"Feitiço mais rápido":"Você conjura os feitiços em menos tempo.",
+"Crítico de feitiço":"Chance de o feitiço sair crítico, com dano ou cura extra.",
+"Dano crítico de feitiço":"Quanto o feitiço crítico faz a mais."
+};
+
 /* O que se faz segurando o item, sem bancada: não existe como receita no jogo, é ação do mod. tool = não gasta, só desgasta */
 const NA_MAO=[
 {t:"mao",i:["baseado:flor_de_cannabis"],tool:"baseado:dichavador",o:["baseado:erva_dichavada",1],dica:"Segure o botão direito com o dichavador na mão e a flor no inventário."},
