@@ -1,14 +1,22 @@
 {
- "versao": "1.40.3",
+ "versao": "1.41.0",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.40.3.mrpack",
- "tamanho": 5830195,
+ "arquivo": "Distant-Horizons-Arturo-1.41.0.mrpack",
+ "tamanho": 5835707,
  "mods": 227,
  "mb": 658,
  "mudancas": [
-  "Corações de cima não ficam mais apagados ao entrar no server com mais de 10 corações"
+  "Truco: dá pra jogar carta coberta da 2ª rodada em diante",
+  "Truco: sinais pro parceiro, com sentido sorteado pra cada dupla a cada partida (cola à esquerda, só você vê)",
+  "Truco: cartas da mesa maiores, com o nome em cima"
  ],
  "anteriores": [
+  {
+   "versao": "1.40.3",
+   "mudancas": [
+    "Corações de cima não ficam mais apagados ao entrar no server com mais de 10 corações"
+   ]
+  },
   {
    "versao": "1.40.2",
    "mudancas": [
@@ -34,12 +42,6 @@
    "versao": "1.39.1",
    "mudancas": [
     "Ossos do Esqueleto Mutante agora têm chance de cair: crânio 10%, pélvis e ombreira 30%, costela e membro 25%. Armadura completa pede uns 10 mutantes"
-   ]
-  },
-  {
-   "versao": "1.39.0",
-   "mudancas": [
-    "Frases de morte novas e sorteadas, sempre com a arma de quem matou (afogar, cair e queimar também)"
    ]
   }
  ]
