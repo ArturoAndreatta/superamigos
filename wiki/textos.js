@@ -132,7 +132,7 @@ const PASSOS=[
 ["O combate mudou","Os golpes acertam tudo no caminho da arma, dá pra lutar com uma arma em cada mão, e R rola pra esquivar. Todo item vem com uma qualidade, de comum a lendária, que muda dano, defesa e durabilidade.",["m:combate-0","m:combate-2","m:combate-3"]],
 ["Escolha uma classe","Mago, paladino, sacerdote, ladino, guerreiro ou arqueiro. A classe vem do livro de feitiços, e matar mob dá pontos pra árvore de habilidades (tecla K).",["m:classes-0","m:classes-1","m:arvore-0"]],
 ["Encantar não é mais loteria","O [[enchantinginfuser:enchanting_infuser|Infusor]] deixa escolher o encantamento e paga em níveis. Na bigorna, consertar não fica impossível e renomear é de graça.",["m:encantar-0","m:encantar-5"]],
-["Para viajar, obelisco","Ache ou faça um [[waystones:andesite_waystone|obelisco]] e clique pra ativar: achado por um, vale pra todo mundo do server, e viajar custa XP. A [[explorerscompass:explorerscompass]] aponta a estrutura que você escolher.",["m:explorar-8","m:explorar-7"]],
+["Para viajar, waystone","Ache ou faça uma [[waystones:andesite_waystone|waystone]] e clique pra ativar: achado por um, vale pra todo mundo do server, e viajar custa XP. A [[explorerscompass:explorerscompass]] aponta a estrutura que você escolher.",["m:explorar-8","m:explorar-7"]],
 ["Comida boa dá efeito","Com [[farmersdelight:cooking_pot|panela]], frigideira e tábua de corte saem pratos novos. Sopa e ensopado dão Nutrição: a fome para de cair por até 5 minutos.",["m:cozinha-0","m:cozinha-2"]],
 ["Chefe novo não vem sozinho","Os chefes mais fortes só aparecem se você montar o altar ou o ritual. Faça longe da base: alguns destroem tudo em volta.",["cat:chefes"]]
 ];
@@ -167,6 +167,9 @@ const GRUPO={"minecraft:planks":"Tábuas de qualquer madeira","minecraft:wooden_
 "minecraft:wooden_slabs":"Laje de qualquer madeira","minecraft:logs":"Tronco de qualquer madeira","minecraft:logs_that_burn":"Tronco de qualquer madeira que queima","farmersdelight:canvas_signs":"Placa de lona de qualquer cor","farmersdelight:hanging_canvas_signs":"Placa suspensa de lona de qualquer cor","cadeira:cadeiras_de_praia":"Cadeira de praia de qualquer cor",
 "minecraft:shulker_boxes":"Caixa de shulker de qualquer cor","c:glass_blocks":"Vidro de qualquer cor","minecraft:dyes":"Corante de qualquer cor","c:foods/vegetable":"Qualquer legume","c:eggs":"Qualquer ovo","minecraft:saplings":"Qualquer muda","minecraft:decorated_pot_ingredients":"Tijolo ou fragmento de cerâmica","c:foods/safe_raw_fish":"Qualquer peixe cru comum","c:chests":"Qualquer baú",
 "c:foods/raw_meat":"Qualquer carne crua","c:foods/cooked_meat":"Qualquer carne assada","travelersbackpack:sleeping_bags":"Saco de dormir de qualquer cor","alexsmobs:animal_dictionary_ingredient":"Qualquer parte de bicho","fishofthieves:coconut_logs":"Qualquer tronco de coqueiro","advancednetherite:netherite_ingots":"Qualquer lingote de netherita melhorada","minecraft:leaves":"Qualquer folha de árvore","runes:fancy_stone_materials":"Pedra lisa ou polida"};
+
+/* Bichos da capa: centro, voando, esquerda, direita e na frente */
+const CAPA=["mutantmonsters:mutant_zombie","zz_montanha:roc","alexsmobs:elephant","friendsandfoes:wildfire","minecraft:creeper"];
 
 /* O que se faz segurando o item, sem bancada: não existe como receita no jogo, é ação do mod. tool = não gasta, só desgasta */
 const NA_MAO=[

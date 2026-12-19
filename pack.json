@@ -1,14 +1,20 @@
 {
- "versao": "1.38.3",
+ "versao": "1.38.4",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.38.3.mrpack",
- "tamanho": 5771433,
+ "arquivo": "Distant-Horizons-Arturo-1.38.4.mrpack",
+ "tamanho": 5773356,
  "mods": 225,
  "mb": 658,
  "mudancas": [
-  "Pesca: livro encantado comum vem pela metade, com peixe no lugar. Remendo e Fotossíntese continuam com a mesma chance"
+  "Chat fala como gamer: shaders, waystone, respawn, debug e modo cheat em inglês"
  ],
  "anteriores": [
+  {
+   "versao": "1.38.3",
+   "mudancas": [
+    "Pesca: livro encantado comum vem pela metade, com peixe no lugar. Remendo e Fotossíntese continuam com a mesma chance"
+   ]
+  },
   {
    "versao": "1.38.2",
    "mudancas": [
@@ -38,13 +44,6 @@
    "versao": "1.37.1",
    "mudancas": [
     "Lista de itens e de marcados do JEI, dos lados do inventário, começam escondidas: com o inventário aberto, O mostra ou esconde (o jogo lembra a escolha)"
-   ]
-  },
-  {
-   "versao": "1.37.0",
-   "mudancas": [
-    "Montanha: o raio da tormenta não mata mais invocação no primeiro golpe, menos bicho na trilha, e acampamento é lugar seguro (bicho hostil não entra) com bigorna e 4 camas de palha",
-    "Status: botão no inventário, à direita do livro de receitas, com todos os seus status somados (vida, defesa, ataque, crítico, magia, rolagem...) e de onde veio cada parte"
    ]
   }
  ]
