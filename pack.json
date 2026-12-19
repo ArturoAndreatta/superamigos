@@ -1,14 +1,23 @@
 {
- "versao": "1.37.2",
+ "versao": "1.38.0",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.37.2.mrpack",
- "tamanho": 5736626,
- "mods": 223,
+ "arquivo": "Distant-Horizons-Arturo-1.38.0.mrpack",
+ "tamanho": 5759723,
+ "mods": 224,
  "mb": 658,
  "mudancas": [
-  "Marcações do mapa podem ficar fora da vista: em Y, configurações de waypoint, \"WPs no jogo só com zoom\" faz elas aparecerem no mundo só enquanto você segura Z (a da última morte continua sempre)"
+  "Caiu do server? O jogo espera ele voltar e entra sozinho, sem clicar em nada",
+  "Estava pescando ou na cama, continua de onde parou",
+  "Saiu versão nova no meio da espera: o launcher atualiza e traz você de volta",
+  "O jogo fechou com erro: o launcher abre de novo sozinho"
  ],
  "anteriores": [
+  {
+   "versao": "1.37.2",
+   "mudancas": [
+    "Marcações do mapa podem ficar fora da vista: em Y, configurações de waypoint, \"WPs no jogo só com zoom\" faz elas aparecerem no mundo só enquanto você segura Z (a da última morte continua sempre)"
+   ]
+  },
   {
    "versao": "1.37.1",
    "mudancas": [
@@ -34,12 +43,6 @@
     "Sumiu o aviso do upscaler no chat que aparecia toda vez que o mundo abria",
     "Montanha: nada quebra no começo da trilha e no Posto da base, e a trilha só se sobe do começo e em ordem (pular pra dentro dela mais à frente leva de volta)",
     "Bússola de bioma e de estrutura: segurando ela, aparece a distância em blocos até o que ela achou (e as coordenadas)"
-   ]
-  },
-  {
-   "versao": "1.34.0",
-   "mudancas": [
-    "Avisos do chat, da barra de ação e do meio da tela agora saem em português (horda, waystone, morte e outros), com o resto do jogo em inglês"
    ]
   }
  ]
