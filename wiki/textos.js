@@ -97,7 +97,7 @@ const CRI={
 "takesapillage:archer":["Saqueador arqueiro das bastilhas e dos acampamentos. Mais em [[m:perigo-4]]."],
 "takesapillage:legioner":["Saqueador de escudo das bastilhas e dos acampamentos. Mais em [[m:perigo-4]]."],
 "mutantmonsters:mutant_zombie":["Zumbi gigante. Deixa o [[mutantmonsters:hulk_hammer]]."],
-"mutantmonsters:mutant_skeleton":["Esqueleto gigante. Os ossos fazem a [[mutantmonsters:mutant_skeleton_chestplate|armadura de esqueleto mutante]]."],
+"mutantmonsters:mutant_skeleton":["Esqueleto gigante. Morre e se desmonta em 18 ossos: clique em cada um com o botão direito. Cada osso tem chance de virar item (crânio 10%, pélvis e ombreira 30%, costela e membro 25%); os outros se desfazem. Os ossos fazem a [[mutantmonsters:mutant_skeleton_chestplate|armadura de esqueleto mutante]], e um conjunto completo pede uns 10 mutantes."],
 "mutantmonsters:mutant_creeper":["Creeper gigante."],
 "mutantmonsters:mutant_enderman":["Enderman gigante. Deixa a [[mutantmonsters:endersoul_hand]]."],
 "minecraft:wither":["A luta foi refeita. Monte como sempre, com 4 [[minecraft:soul_sand|areias das almas]] e 3 crânios de Esqueleto-Wither, mas são 600 de vida, mais 25% por amigo a menos de 64 blocos. Solta caveira que persegue e chama esqueletos com nome e poder próprio.","Detalhe da luta na mecânica [[m:chefes-13]]."],

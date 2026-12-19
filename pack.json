@@ -1,14 +1,20 @@
 {
- "versao": "1.39.0",
+ "versao": "1.39.1",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.39.0.mrpack",
- "tamanho": 5780525,
+ "arquivo": "Distant-Horizons-Arturo-1.39.1.mrpack",
+ "tamanho": 5781851,
  "mods": 225,
  "mb": 658,
  "mudancas": [
-  "Frases de morte novas e sorteadas, sempre com a arma de quem matou (afogar, cair e queimar também)"
+  "Ossos do Esqueleto Mutante agora têm chance de cair: crânio 10%, pélvis e ombreira 30%, costela e membro 25%. Armadura completa pede uns 10 mutantes"
  ],
  "anteriores": [
+  {
+   "versao": "1.39.0",
+   "mudancas": [
+    "Frases de morte novas e sorteadas, sempre com a arma de quem matou (afogar, cair e queimar também)"
+   ]
+  },
   {
    "versao": "1.38.4",
    "mudancas": [
@@ -38,12 +44,6 @@
     "Estava pescando ou na cama, continua de onde parou",
     "Saiu versão nova no meio da espera: o launcher atualiza e traz você de volta",
     "O jogo fechou com erro: o launcher abre de novo sozinho"
-   ]
-  },
-  {
-   "versao": "1.37.2",
-   "mudancas": [
-    "Marcações do mapa podem ficar fora da vista: em Y, configurações de waypoint, \"WPs no jogo só com zoom\" faz elas aparecerem no mundo só enquanto você segura Z (a da última morte continua sempre)"
    ]
   }
  ]
