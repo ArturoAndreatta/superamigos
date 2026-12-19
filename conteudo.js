@@ -9,7 +9,7 @@ const CH=[
 ["Quase 100 biomas novos","Cânions, ilhas, florestas gigantes e desertos de pedra. Os biomas antigos também foram refeitos.",""],
 null,
 null,
-["Nether com o dobro de altura","Vai até 256 blocos, com paredões e cavernas enormes.","","Só em Nether que ainda não foi gerado."],
+["Nether com o dobro de altura","Vai até 256 blocos, com paredões e cavernas enormes. O horizonte do Nether para na névoa: assim ele roda leve e o jogo não fica pesado depois que você volta.","","A altura nova só vale em Nether que ainda não foi gerado."],
 ["Shaders com o horizonte","Luz, sombra e reflexo, que pegam até no terreno distante. São quatro estilos pra escolher.","<kbd>I</kbd> abre a lista, <kbd>F10</kbd> liga e desliga."],
 ["Mais FPS com shader","O jogo desenha menor e reconstrói a imagem no tamanho da tela. Fica quase igual e roda mais leve.","<kbd>Shift</kbd> + <kbd>F8</kbd> liga e desliga.","Se sair no chat um aviso pedindo shader com ele já ligado, ignore."],
 ["Minério que brilha","Com o shader ligado, os minérios brilham de leve na caverna escura. Só o carvão não.",""],
