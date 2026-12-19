@@ -1,14 +1,20 @@
 {
- "versao": "1.37.1",
+ "versao": "1.37.2",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.37.1.mrpack",
- "tamanho": 5731530,
+ "arquivo": "Distant-Horizons-Arturo-1.37.2.mrpack",
+ "tamanho": 5736626,
  "mods": 223,
  "mb": 658,
  "mudancas": [
-  "Lista de itens e de marcados do JEI, dos lados do inventário, começam escondidas: com o inventário aberto, O mostra ou esconde (o jogo lembra a escolha)"
+  "Marcações do mapa podem ficar fora da vista: em Y, configurações de waypoint, \"WPs no jogo só com zoom\" faz elas aparecerem no mundo só enquanto você segura Z (a da última morte continua sempre)"
  ],
  "anteriores": [
+  {
+   "versao": "1.37.1",
+   "mudancas": [
+    "Lista de itens e de marcados do JEI, dos lados do inventário, começam escondidas: com o inventário aberto, O mostra ou esconde (o jogo lembra a escolha)"
+   ]
+  },
   {
    "versao": "1.37.0",
    "mudancas": [
@@ -34,12 +40,6 @@
    "versao": "1.34.0",
    "mudancas": [
     "Avisos do chat, da barra de ação e do meio da tela agora saem em português (horda, waystone, morte e outros), com o resto do jogo em inglês"
-   ]
-  },
-  {
-   "versao": "1.33.3",
-   "mudancas": [
-    "Tremor de tela e efeito colorido do rugido do dragão bem mais curtos"
    ]
   }
  ]
