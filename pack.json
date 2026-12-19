@@ -1,17 +1,23 @@
 {
- "versao": "1.40.1",
+ "versao": "1.40.2",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.40.1.mrpack",
- "tamanho": 5812612,
+ "arquivo": "Distant-Horizons-Arturo-1.40.2.mrpack",
+ "tamanho": 5812671,
  "mods": 226,
  "mb": 658,
  "mudancas": [
-  "/afk: os bichos ignoram você e nada causa dano até você voltar. Volta pulando, com /afk de novo ou com a tecla, botão do mouse ou mexida de mouse que você gravar em /afk opcoes",
-  "Não serve pra fugir: só entra fora de briga, no chão e sem bicho atrás. Andar, bater ou atirar tira do AFK",
-  "Cadeira de praia: levantar não derruba mais da plataforma (fica em cima da cadeira ou num bloco com chão)",
-  "Cadeira de praia: sem o som de coral ao deitar e levantar"
+  "AFK: Enter e Esc da tela /afk opcoes funcionando, e a tela mais larga pra caber o texto"
  ],
  "anteriores": [
+  {
+   "versao": "1.40.1",
+   "mudancas": [
+    "/afk: os bichos ignoram você e nada causa dano até você voltar. Volta pulando, com /afk de novo ou com a tecla, botão do mouse ou mexida de mouse que você gravar em /afk opcoes",
+    "Não serve pra fugir: só entra fora de briga, no chão e sem bicho atrás. Andar, bater ou atirar tira do AFK",
+    "Cadeira de praia: levantar não derruba mais da plataforma (fica em cima da cadeira ou num bloco com chão)",
+    "Cadeira de praia: sem o som de coral ao deitar e levantar"
+   ]
+  },
   {
    "versao": "1.39.2",
    "mudancas": [
@@ -34,12 +40,6 @@
    "versao": "1.38.4",
    "mudancas": [
     "Chat fala como gamer: shaders, waystone, respawn, debug e modo cheat em inglês"
-   ]
-  },
-  {
-   "versao": "1.38.3",
-   "mudancas": [
-    "Pesca: livro encantado comum vem pela metade, com peixe no lugar. Remendo e Fotossíntese continuam com a mesma chance"
    ]
   }
  ]
