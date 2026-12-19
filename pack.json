@@ -1,18 +1,24 @@
 {
- "versao": "1.38.2",
+ "versao": "1.38.3",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.38.2.mrpack",
- "tamanho": 5771434,
+ "arquivo": "Distant-Horizons-Arturo-1.38.3.mrpack",
+ "tamanho": 5771433,
  "mods": 225,
  "mb": 658,
  "mudancas": [
-  "Vassourinha de arrumar não fica mais em cima de outros botões: na mochila ela tampava o botão \"...\" e os de ordenar. Agora procura um espaço livre, em qualquer tela",
-  "Águia da Tormenta não apanha mais de gente: nem o dono nem os amigos tiram vida dela, com golpe, flecha, magia ou bicho domado",
-  "Waystones não aparecem mais sem nome: a que ninguém achou fica fora da lista, e toda waystone ativada já ganha um nome",
-  "Pesca: arco e vara encantados vêm 4x menos, com peixe no lugar. Livro, etiqueta, sela e concha continuam com a mesma chance",
-  "Arqueiro: Flecha Mágica Aprimorada agora dá +5% de poder e todo acerto da Flecha Mágica é crítico. Flecha Conjurada zera a recarga quando a Flecha Mágica mata o alvo"
+  "Pesca: livro encantado comum vem pela metade, com peixe no lugar. Remendo e Fotossíntese continuam com a mesma chance"
  ],
  "anteriores": [
+  {
+   "versao": "1.38.2",
+   "mudancas": [
+    "Vassourinha de arrumar não fica mais em cima de outros botões: na mochila ela tampava o botão \"...\" e os de ordenar. Agora procura um espaço livre, em qualquer tela",
+    "Águia da Tormenta não apanha mais de gente: nem o dono nem os amigos tiram vida dela, com golpe, flecha, magia ou bicho domado",
+    "Waystones não aparecem mais sem nome: a que ninguém achou fica fora da lista, e toda waystone ativada já ganha um nome",
+    "Pesca: arco e vara encantados vêm 4x menos, com peixe no lugar. Livro, etiqueta, sela e concha continuam com a mesma chance",
+    "Arqueiro: Flecha Mágica Aprimorada agora dá +5% de poder e todo acerto da Flecha Mágica é crítico. Flecha Conjurada zera a recarga quando a Flecha Mágica mata o alvo"
+   ]
+  },
   {
    "versao": "1.38.0",
    "mudancas": [
@@ -39,12 +45,6 @@
    "mudancas": [
     "Montanha: o raio da tormenta não mata mais invocação no primeiro golpe, menos bicho na trilha, e acampamento é lugar seguro (bicho hostil não entra) com bigorna e 4 camas de palha",
     "Status: botão no inventário, à direita do livro de receitas, com todos os seus status somados (vida, defesa, ataque, crítico, magia, rolagem...) e de onde veio cada parte"
-   ]
-  },
-  {
-   "versao": "1.36.0",
-   "mudancas": [
-    "Árvore K: dá pra subir mais de uma classe no mesmo personagem (arqueiro e ladino, por exemplo). Cada classe fecha em 13 pontos e cada classe nova custa mais XP: a 2ª 50% a mais que a 1ª, a 3ª o dobro"
    ]
   }
  ]
