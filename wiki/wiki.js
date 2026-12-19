@@ -195,7 +195,7 @@ function materiais(r){const m=new Map();for(const x of[...(r.g||[]).flat(),...(r
 const gasta=r=>{const m=new Map();for(const x of[...(r.g||[]).flat(),...(r.i||[])].filter(x=>x!=null)){const v=variantes(x),k=v.length>1&&typeof x==="string"?nomeTag(x):nomeItem(v[0]);m.set(k,(m.get(k)||0)+1)}return[...m].map(([k,n])=>n+" "+k).join(" + ")};
 const RID={};const receitasDe=id=>RID[id]||(RID[id]=D.recipes.filter(r=>r.o[0]===id));
 function receitas(id){const rs=receitasDe(id);if(!rs.length)return"";
- const nomes=rs.map(r=>(ST[r.t]||["Receita"])[0]),rot=nomes.map((n,k)=>nomes.filter(x=>x===n).length>1?n+" "+(nomes.slice(0,k+1).filter(x=>x===n).length):n);
+ const nomes=rs.map(r=>(ST[r.t]||["Receita"])[0]),rot=nomes.map((n,k)=>nomes.filter(x=>x===n).length<2?n:rs[k].t==="brewing"&&rs.every(r=>r.t!=="brewing"||r.i[1]!==rs[k].i[1]||r===rs[k])?nomeItem(variantes(rs[k].i[1])[0]):n+" "+(nomes.slice(0,k+1).filter(x=>x===n).length));
  return`<div class="receitas" data-receitas>${rs.length>1?`<div class="abas" role="tablist">${rot.map((n,k)=>`<button type="button" role="tab" aria-selected="${!k}" data-aba="${k}">${esc(n)}</button>`).join("")}</div>`:""}${rs.map((r,k)=>`<div class="receita" role="tabpanel"${k?" hidden":""}>${receita(r)}</div>`).join("")}</div>`}
 
 /* ---------------------------------------------------------------- pedaços de página */
