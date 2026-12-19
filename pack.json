@@ -1,14 +1,21 @@
 {
- "versao": "1.43.0",
+ "versao": "1.44.0",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.43.0.mrpack",
- "tamanho": 5836285,
+ "arquivo": "Distant-Horizons-Arturo-1.44.0.mrpack",
+ "tamanho": 5914066,
  "mods": 227,
  "mb": 658,
  "mudancas": [
-  "Bibliotecário novato não vende mais livro de Mending: ficar trocando o atril até aparecer acabou. Ele ainda pode aparecer quando o bibliotecário sobe de nível, só que raro."
+  "Truco: segure X sentado na mesa pra abrir a roda de sinais, aponte o gesto e solte",
+  "Truco: placar em cima da mesa mais limpo, só Nós × Eles e a manilha"
  ],
  "anteriores": [
+  {
+   "versao": "1.43.0",
+   "mudancas": [
+    "Bibliotecário novato não vende mais livro de Mending: ficar trocando o atril até aparecer acabou. Ele ainda pode aparecer quando o bibliotecário sobe de nível, só que raro."
+   ]
+  },
   {
    "versao": "1.41.0",
    "mudancas": [
@@ -36,12 +43,6 @@
     "Não serve pra fugir: só entra fora de briga, no chão e sem bicho atrás. Andar, bater ou atirar tira do AFK",
     "Cadeira de praia: levantar não derruba mais da plataforma (fica em cima da cadeira ou num bloco com chão)",
     "Cadeira de praia: sem o som de coral ao deitar e levantar"
-   ]
-  },
-  {
-   "versao": "1.39.2",
-   "mudancas": [
-    "Ossos do Esqueleto Mutante mais fáceis: crânio 35% e o resto 50%, armadura completa em uns 3 mutantes"
    ]
   }
  ]
