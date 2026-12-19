@@ -1,16 +1,22 @@
 {
- "versao": "1.41.0",
+ "versao": "1.43.0",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.41.0.mrpack",
- "tamanho": 5835707,
+ "arquivo": "Distant-Horizons-Arturo-1.43.0.mrpack",
+ "tamanho": 5836285,
  "mods": 227,
  "mb": 658,
  "mudancas": [
-  "Truco: dá pra jogar carta coberta da 2ª rodada em diante",
-  "Truco: sinais pro parceiro, com sentido sorteado pra cada dupla a cada partida (cola à esquerda, só você vê)",
-  "Truco: cartas da mesa maiores, com o nome em cima"
+  "Bibliotecário novato não vende mais livro de Mending: ficar trocando o atril até aparecer acabou. Ele ainda pode aparecer quando o bibliotecário sobe de nível, só que raro."
  ],
  "anteriores": [
+  {
+   "versao": "1.41.0",
+   "mudancas": [
+    "Truco: dá pra jogar carta coberta da 2ª rodada em diante",
+    "Truco: sinais pro parceiro, com sentido sorteado pra cada dupla a cada partida (cola à esquerda, só você vê)",
+    "Truco: cartas da mesa maiores, com o nome em cima"
+   ]
+  },
   {
    "versao": "1.40.3",
    "mudancas": [
@@ -36,12 +42,6 @@
    "versao": "1.39.2",
    "mudancas": [
     "Ossos do Esqueleto Mutante mais fáceis: crânio 35% e o resto 50%, armadura completa em uns 3 mutantes"
-   ]
-  },
-  {
-   "versao": "1.39.1",
-   "mudancas": [
-    "Ossos do Esqueleto Mutante agora têm chance de cair: crânio 10%, pélvis e ombreira 30%, costela e membro 25%. Armadura completa pede uns 10 mutantes"
    ]
   }
  ]
