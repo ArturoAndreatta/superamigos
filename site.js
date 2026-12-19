@@ -361,7 +361,7 @@ fetch("pack.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{pack=p;m
 
 /* ---------- começo ---------- */
 fetch("data.json").then(r=>r.json()).then(d=>{
- D=d;$$("[data-i]").forEach(e=>e.outerHTML=icon(e.dataset.i,+e.dataset.z||24));fazPinos();poeDia(true);rota();mostraServer();
+ D=termosNoPack(d);$$("[data-i]").forEach(e=>e.outerHTML=icon(e.dataset.i,+e.dataset.z||24));fazPinos();poeDia(true);rota();mostraServer();
  return Mundo.iniciar({aoQuadro:poePinos}).then(()=>{raiz.dataset.mundo="on";aoRolar();Mundo.adianta(proximo)}).catch(e=>{raiz.dataset.mundo="off";console.info("Sem a foto do vale:",e.message)});
 }).catch(e=>{console.error(e);pag.innerHTML='<div class="folha" style="margin-top:40vh"><div class="col" style="padding-block:60px"><h1>O manual não carregou</h1><p style="margin:12px 0">Confira a internet e recarregue a página.</p><p><a href="classico.html">Abrir o manual clássico</a></p></div></div>'});
 }

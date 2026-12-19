@@ -30,10 +30,10 @@ kbd{display:inline-block;font:600 .84em/1 var(--texto);border:1px solid var(--sl
 .pula{position:fixed;left:12px;top:-60px;z-index:60;background:var(--madeira);color:var(--letreiro);padding:10px 16px;border-radius:8px}.pula:focus{top:12px}
 
 /* ícones: o atlas do Manual (48 colunas) e os ovos de spawn (24 colunas) */
-.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=eecd98e990) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
-.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=eecd98e990);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
-.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=eecd98e990);background-size:calc(var(--z)*32) auto}
-.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=eecd98e990);background-size:calc(var(--z)*20) auto}
+.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=cf39bdafb4) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
+.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=cf39bdafb4);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
+.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=cf39bdafb4);background-size:calc(var(--z)*32) auto}
+.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=cf39bdafb4);background-size:calc(var(--z)*20) auto}
 .ic.none{background:repeating-conic-gradient(var(--slot-b) 0 25%,var(--slot) 0 50%) 0 0/50% 50%;border-radius:3px;opacity:.6}
 .ic.letra{background:hsl(var(--h) 38% 42%);color:#fff;border-radius:22%;display:inline-grid;place-items:center;font:800 calc(var(--z)*.55)/1 var(--titulo)}
 .ic.sim{background:var(--campo);color:var(--verde);border-radius:22%;display:inline-grid;place-items:center}.ic.sim .sv{width:62%;height:62%}
@@ -51,6 +51,15 @@ kbd{display:inline-block;font:600 .84em/1 var(--texto);border:1px solid var(--sl
 .links a[aria-current],.links a:hover{color:var(--ink);background:var(--campo)}
 .ico{width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mute);display:grid;place-items:center;flex:none;transition:background-color .15s,transform .15s var(--sai)}
 .ico:hover{background:var(--campo);color:var(--ink)}.ico:active{transform:scale(.94)}
+/* PT/EN: pílula com a marca que desliza pro lado escolhido */
+.nomes{position:relative;display:grid;grid-template-columns:1fr 1fr;height:34px;padding:3px;border:1px solid var(--linha);border-radius:10px;background:var(--campo);flex:none;cursor:pointer;font:700 12px/1 var(--texto);letter-spacing:.04em;transition:transform .15s var(--sai),border-color .15s}
+.nomes::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:7px;background:var(--papel);box-shadow:0 1px 2px rgba(10,24,14,.18);transition:transform .2s var(--sai)}
+.nomes[data-l=en]::before{transform:translateX(100%)}
+.nomes span{position:relative;display:grid;place-items:center;min-width:30px;color:var(--mute);transition:color .2s}
+.nomes:not([data-l=en]) span:first-child,.nomes[data-l=en] span:last-child{color:var(--ink)}
+.nomes:hover{border-color:var(--slot-b)}.nomes:active{transform:scale(.96)}
+html.trocando main{opacity:.35;transition:opacity .16s ease}
+@media (prefers-reduced-motion:reduce){.nomes::before,.nomes span{transition:none}}
 
 /* ---------- busca ---------- */
 .busca{position:relative;flex:1;max-width:520px;display:flex;align-items:center}

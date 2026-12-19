@@ -1,14 +1,20 @@
 {
- "versao": "1.40.2",
+ "versao": "1.40.3",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.40.2.mrpack",
- "tamanho": 5812671,
- "mods": 226,
+ "arquivo": "Distant-Horizons-Arturo-1.40.3.mrpack",
+ "tamanho": 5830195,
+ "mods": 227,
  "mb": 658,
  "mudancas": [
-  "AFK: Enter e Esc da tela /afk opcoes funcionando, e a tela mais larga pra caber o texto"
+  "Corações de cima não ficam mais apagados ao entrar no server com mais de 10 corações"
  ],
  "anteriores": [
+  {
+   "versao": "1.40.2",
+   "mudancas": [
+    "AFK: Enter e Esc da tela /afk opcoes funcionando, e a tela mais larga pra caber o texto"
+   ]
+  },
   {
    "versao": "1.40.1",
    "mudancas": [
@@ -34,12 +40,6 @@
    "versao": "1.39.0",
    "mudancas": [
     "Frases de morte novas e sorteadas, sempre com a arma de quem matou (afogar, cair e queimar também)"
-   ]
-  },
-  {
-   "versao": "1.38.4",
-   "mudancas": [
-    "Chat fala como gamer: shaders, waystone, respawn, debug e modo cheat em inglês"
    ]
   }
  ]

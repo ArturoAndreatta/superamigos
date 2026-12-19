@@ -66,6 +66,7 @@ const puro=t=>String(t).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(x,id,l)=>{i
 const SV={balanca:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/>',mais:'<path d="M12 5v14M5 12h14"/>',certo:'<path d="M5 12.5l4.5 4.5L19 7"/>',xis:'<path d="M7 7l10 10M17 7L7 17"/>',lupa:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',lua:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',casa:'<path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/>',folha:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',como:'<path d="M6 3.5l12 8.2-5.4 1.1 3 5.7-2.6 1.4-3-5.8-4 3.8z"/>',cuida:'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.4M12 17v.1"/>',dado:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/>',baixo:'<path d="M6 9l6 6 6-6"/>',fora:'<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>'};
 const sv=n=>`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV[n]}</svg>`;
 const guarda={le:(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch{return p}},poe:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const NOMES_EN=guarda.le("nomes","pt")==="en",PT_DE={};  /* botão PT/EN: ver nomesDoPack */
 
 /* ---------------------------------------------------------------- índices montados uma vez */
 let MEC={},CATS={},IDX=[],REV=null;
@@ -112,7 +113,7 @@ const entradas=r=>[...(r.g||[]).flat(),...(r.i||[]),r.c,r.tool].filter(x=>x!=nul
 
 /* ---------------------------------------------------------------- busca */
 function montaIndice(){
- const add=(t,id,n,e,extra,peso)=>IDX.push({t,id,n,e:e||"",a:norm(n),b:norm(e||""),x:norm(extra||""),p:peso});
+ const add=(t,id,n,e,extra,peso)=>IDX.push({t,id,n,e:e||"",a:norm(n),b:norm(e||""),x:norm((extra||"")+" "+(PT_DE[n]||"")),p:peso});
  const vistos=new Set();
  for(const[id,v]of Object.entries(D.items)){add("item",id,v[0],D.en[id],id.split(":")[1].replace(/_/g," ")+" "+modDe(id.split(":")[0]),3);vistos.add(id)}
  for(const id of new Set([...Object.keys(D.names),...Object.keys(X.itensExtra)]))if(!vistos.has(id))add("item",id,nomeItem(id),enItem(id),id.split(":")[1].replace(/_/g," "),1);
@@ -206,7 +207,7 @@ function infobox(titulo,img,linhas,extra=""){return`<aside class="info"><h2>${es
 function grade(lista,lim=36,cl="grade"){if(!lista.length)return"";const id="g"+Math.random().toString(36).slice(2,8),mais=lista.length-lim;
  return`<div class="${cl}">${lista.slice(0,lim).join("")}</div>${mais>0?`<div class="resto" id="${id}" hidden><div class="${cl}">${lista.slice(lim).join("")}</div></div><button type="button" class="mais" data-abre="${id}">Mostrar mais ${mais} ${sv("baixo")}</button>`:""}`}
 const migalha=l=>`<nav class="migalha" aria-label="Você está em"><a href="${BASE}">Wiki</a>${l.map(([h,t])=>` <span aria-hidden="true">/</span> ${h?`<a href="${h}">${esc(t)}</a>`:`<span>${esc(t)}</span>`}`).join("")}</nav>`;
-const cabeca=(t,en,mig,ico="")=>`${migalha(mig)}<header class="titulo${ico?" com-ic":""}">${ico?`<span class="ic-topo" aria-hidden="true">${ico}</span>`:""}<h1>${esc(t)}</h1>${en&&norm(en)!==norm(t)?`<p class="en" lang="en">${esc(en)}</p>`:""}</header>`;
+const cabeca=(t,en,mig,ico="")=>{const pt=PT_DE[t],sub=pt||en;return`${migalha(mig)}<header class="titulo${ico?" com-ic":""}">${ico?`<span class="ic-topo" aria-hidden="true">${ico}</span>`:""}<h1${pt?' lang="en"':""}>${esc(t)}</h1>${sub&&norm(sub)!==norm(t)?`<p class="en"${pt?"":' lang="en"'}>${esc(sub)}</p>`:""}</header>`};
 const rodapeCats=l=>`<footer class="cats"><span>Categorias:</span> ${l.filter(Boolean).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</footer>`;
 function tabelaSaque(lista,tipo){if(!lista||!lista.length)return"";
  return`<table class="saque"><thead><tr><th>Item</th><th>Quantidade</th><th>Chance</th></tr></thead><tbody>${lista.map(d=>`<tr><td>${chip("item",d[0])}</td><td>${qtd(d[1],d[2])}</td><td>${pct(d[3])}${d[4]?` <span class="obs" title="Só se for você ou seu bicho que matar">se você matar</span>`:""}${d[5]?` <span class="obs" title="Depende de alguma coisa: variante, fogo, montaria...">em certos casos</span>`:""}</td></tr>`).join("")}</tbody></table>${tipo==="bau"?'<p class="nota-r">Chance de vir em cada baú. A quantidade é por vez que o item sai.</p>':'<p class="nota-r">Pilhagem aumenta a quantidade e a chance da maioria dos itens.</p>'}`}
@@ -541,6 +542,10 @@ addEventListener("scroll",some,{passive:true});
 /* tema claro e escuro, o mesmo do Manual */
 const bt=$("#tema");const poeTema=()=>{const n=raiz.dataset.theme==="dark";bt.innerHTML=sv(n?"sol":"lua");bt.setAttribute("aria-label",n?"Usar tema claro":"Usar tema escuro");bt.title=bt.getAttribute("aria-label");$("meta[name=theme-color]").content=n?"#111a1b":"#fbfcf8"};
 bt.onclick=()=>{raiz.classList.add("mudando");raiz.dataset.theme=raiz.dataset.theme==="dark"?"light":"dark";guarda.poe("tema",raiz.dataset.theme);poeTema();setTimeout(()=>raiz.classList.remove("mudando"),300)};poeTema();
+/* nomes em português de gamer ou em inglês: a escolha fica guardada e a página abre de novo com os nomes trocados */
+{const bn=$("#nomes");if(bn){bn.dataset.l=NOMES_EN?"en":"pt";bn.setAttribute("aria-pressed",String(NOMES_EN));
+ bn.onclick=()=>{const vai=NOMES_EN?"pt":"en";bn.dataset.l=vai;bn.setAttribute("aria-pressed",String(vai==="en"));guarda.poe("nomes",vai);
+  setTimeout(()=>{raiz.classList.add("trocando");setTimeout(()=>location.reload(),calmo?0:160)},calmo?0:200)}}}
 /* "/" foca a busca */
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();$("#q-topo").focus()}});
 
@@ -552,7 +557,20 @@ function junta(k){
  for(const t in W.tags)D.tags[t]=W.tags[t];D.recipes=D.recipes.concat(W.rec,NA_MAO);
  for(const[c,d]of CAI)if(X.criaturas[c])(X.criaturas[c].dr||=[]).push(d);
  X.mods.zz_montanha="Montanha da Tormenta";
- for(const[i,n]of[...Object.entries(APELIDO),...Object.entries(W.nomes).map(([i,v])=>[i,v[0]])])if(D.names[i]||i in APELIDO)D.names[i]=n}
+ for(const[i,n]of[...Object.entries(APELIDO),...Object.entries(W.nomes).map(([i,v])=>[i,v[0]])])if(D.names[i]||i in APELIDO)D.names[i]=n;
+ nomesDoPack()}
+
+/* Nomes: em português do jeito que gamer fala (TERMOS, no conteudo.js; encantamento sempre em inglês) ou, com o botão
+   PT/EN da barra, todos com o nome original em inglês. O inglês (.e, D.en) nunca muda: é ele que vai no link da Minecraft
+   Wiki e na lista da bússola. PT_DE guarda o português de cada nome trocado, pro subtítulo e pra busca */
+function nomesDoPack(){
+ const tr=(pt,en,t)=>{if(!pt)return pt;const g=nomeGamer(pt,en,t);if(!NOMES_EN||!en)return g;PT_DE[en]=g;return en};
+ for(const id of new Set([...Object.keys(D.items),...Object.keys(D.names)])){const en=enItem(id);if(D.items[id])D.items[id][0]=tr(D.items[id][0],en);if(D.names[id])D.names[id]=tr(D.names[id],en)}
+ for(const v of Object.values(X.itensExtra))v[0]=tr(v[0],v[1]);
+ for(const[id,c]of Object.entries(X.criaturas)){c.n=tr(c.n,c.e,"criatura");if(NOMES[id])NOMES[id]=tr(NOMES[id],c.e,"criatura")}
+ for(const[id,e]of Object.entries(X.estruturas)){e.n=tr(e.n,e.e,"estrutura");if(NOMES_E[id])NOMES_E[id]=tr(NOMES_E[id],e.e,"estrutura")}
+ for(const b of Object.values(X.biomas))if(NOMES_EN&&b.e){PT_DE[b.e]=b.n;b.n=b.e}
+ for(const e of Object.values(X.encantos)){if(e.e){e.pt=e.n;PT_DE[e.e]=e.n;e.n=e.e}}}
 
 /* ---------------------------------------------------------------- começo */
 (async()=>{

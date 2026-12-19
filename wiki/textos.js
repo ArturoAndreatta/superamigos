@@ -94,8 +94,8 @@ const CRI={
 "variantsandventures:thicket":["Zumbi da selva. O golpe envenena."],
 "variantsandventures:verdant":["Esqueleto da selva que atira flecha de veneno."],
 "variantsandventures:murk":["Esqueleto afundado dos oceanos quentes, que vive debaixo d'água. Dá pra tosquiar e tirar coral."],
-"takesapillage:archer":["Saqueador arqueiro das bastilhas e dos acampamentos. Mais em [[m:perigo-4]]."],
-"takesapillage:legioner":["Saqueador de escudo das bastilhas e dos acampamentos. Mais em [[m:perigo-4]]."],
+"takesapillage:archer":["Pillager arqueiro das bastilhas e dos acampamentos. Mais em [[m:perigo-4]]."],
+"takesapillage:legioner":["Pillager de escudo das bastilhas e dos acampamentos. Mais em [[m:perigo-4]]."],
 "mutantmonsters:mutant_zombie":["Zumbi gigante. Deixa o [[mutantmonsters:hulk_hammer]]."],
 "mutantmonsters:mutant_skeleton":["Esqueleto gigante. Morre e se desmonta em 18 ossos: clique em cada um com o botão direito. Cada osso tem chance de virar item (crânio 35%, os outros 50%); o resto se desfaz. Os ossos fazem a [[mutantmonsters:mutant_skeleton_chestplate|armadura de esqueleto mutante]], e um conjunto completo pede uns 3 mutantes."],
 "mutantmonsters:mutant_creeper":["Creeper gigante."],
@@ -151,7 +151,7 @@ const PROPRIOS=[
 ["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido e @nome pra marcar alguém.",["m:explorar-21","m:explorar-22"],"minecraft:oak_sign"],
 ["Mapa Junto","Pontos do mapa públicos ou privados, e a cabeça de cada amigo no mapa.",["m:explorar-15","m:explorar-19"],"minecraft:filled_map"],
 ["Baú Arrumado","Baú, barril e caixa de shulker se arrumam por categoria quando você fecha.",["m:mochila-6"],"minecraft:chest"],
-["Segunda Mão","Remendo funciona com arma de duas mãos, e dá pra pescar com arma de magia na outra mão.",["m:mochila-9"],"minecraft:fishing_rod"],
+["Segunda Mão","Mending funciona com arma de duas mãos, e dá pra pescar com arma de magia na outra mão.",["m:mochila-9"],"minecraft:fishing_rod"],
 ["Reforja na Bolsa","Melhora a qualidade do item dentro da mochila, com a melhoria de bigorna.",["m:combate-4"],"travelersbackpack:anvil_upgrade"],
 ["Poção em Pack","Poções iguais juntam até 8 no mesmo espaço.",["m:mochila-10"],"minecraft:potion"],
 ["Receitas Liberadas","Toda receita do pack já vem liberada no livro da bancada.",["m:mochila-4"],"minecraft:crafting_table"],
@@ -166,7 +166,7 @@ const PROPRIOS=[
 const GRUPO={"minecraft:planks":"Tábuas de qualquer madeira","minecraft:wooden_tool_materials":"Tábuas de qualquer madeira","minecraft:wool":"Lã de qualquer cor","c:tools/knife":"Qualquer faca","minecraft:axes":"Qualquer machado","minecraft:pickaxes":"Qualquer picareta","minecraft:shovels":"Qualquer pá","minecraft:hoes":"Qualquer enxada",
 "minecraft:wooden_slabs":"Laje de qualquer madeira","minecraft:logs":"Tronco de qualquer madeira","minecraft:logs_that_burn":"Tronco de qualquer madeira que queima","farmersdelight:canvas_signs":"Placa de lona de qualquer cor","farmersdelight:hanging_canvas_signs":"Placa suspensa de lona de qualquer cor","cadeira:cadeiras_de_praia":"Cadeira de praia de qualquer cor",
 "minecraft:shulker_boxes":"Caixa de shulker de qualquer cor","c:glass_blocks":"Vidro de qualquer cor","minecraft:dyes":"Corante de qualquer cor","c:foods/vegetable":"Qualquer legume","c:eggs":"Qualquer ovo","minecraft:saplings":"Qualquer muda","minecraft:decorated_pot_ingredients":"Tijolo ou fragmento de cerâmica","c:foods/safe_raw_fish":"Qualquer peixe cru comum","c:chests":"Qualquer baú",
-"c:foods/raw_meat":"Qualquer carne crua","c:foods/cooked_meat":"Qualquer carne assada","travelersbackpack:sleeping_bags":"Saco de dormir de qualquer cor","alexsmobs:animal_dictionary_ingredient":"Qualquer parte de bicho","fishofthieves:coconut_logs":"Qualquer tronco de coqueiro","advancednetherite:netherite_ingots":"Qualquer lingote de netherita melhorada","minecraft:leaves":"Qualquer folha de árvore","runes:fancy_stone_materials":"Pedra lisa ou polida"};
+"c:foods/raw_meat":"Qualquer carne crua","c:foods/cooked_meat":"Qualquer carne assada","travelersbackpack:sleeping_bags":"Saco de dormir de qualquer cor","alexsmobs:animal_dictionary_ingredient":"Qualquer parte de bicho","fishofthieves:coconut_logs":"Qualquer tronco de coqueiro","advancednetherite:netherite_ingots":"Qualquer lingote de netherite melhorada","minecraft:leaves":"Qualquer folha de árvore","runes:fancy_stone_materials":"Pedra lisa ou polida"};
 
 /* Bichos da capa: centro, voando, esquerda, direita e na frente */
 const CAPA=["mutantmonsters:mutant_zombie","zz_montanha:roc","alexsmobs:elephant","friendsandfoes:wildfire","minecraft:creeper"];
@@ -246,23 +246,23 @@ const ICMOD={"adventurez":"c:adventurez:blackstone_golem","alexsmobs":"alexsmobs
 const ARMADURAS={
 "minecraft:leather":["Couro","",[["Qualquer peça","não congela na neve fofa."],["Botas","andam em cima da neve fofa."]]],
 "minecraft:copper":["Cobre","",[]],"minecraft:golden":["Ouro","",[["Qualquer peça","piglins não atacam você."]]],"minecraft:chainmail":["Malha de ferro","",[]],
-"minecraft:iron":["Ferro","",[]],"minecraft:diamond":["Diamante","",[]],"minecraft:netherite":["Netherita","",[]],
+"minecraft:iron":["Ferro","",[]],"minecraft:diamond":["Diamante","",[]],"minecraft:netherite":["Netherite","",[]],
 "minecraft:turtle_helmet":["Casco de tartaruga","",[["Vestindo","10 segundos a mais de fôlego debaixo d'água."]]],
-"minecraft:elytra":["Élitros","",[["Vestindo","planam: pule do alto e aperte pular de novo."]]],
-"advancednetherite:netherite_iron":["Netherita-Ferro","",[["Qualquer peça","phantoms não atacam você."]]],
-"advancednetherite:netherite_gold":["Netherita-Ouro","",[["Qualquer peça","piglins não atacam você."]]],
-"advancednetherite:netherite_emerald":["Netherita-Esmeralda","",[["Qualquer peça","enderman não ataca você, nem se você olhar pra ele."]]],
-"advancednetherite:netherite_diamond":["Netherita-Diamante","",[["Qualquer peça","enderman, piglin e phantom não atacam você."]]],
-"adventurez:gilded_netherite":["Netherita Dourada","",[["Com 4 peças","20% de chance de ignorar um golpe por completo."],["Com 4 peças","dano de fogo dá Resistência ao Fogo por 1 minuto e apaga o fogo. Depois recarrega por mais 1 minuto."]]],
+"minecraft:elytra":["Elytra","",[["Vestindo","planam: pule do alto e aperte pular de novo."]]],
+"advancednetherite:netherite_iron":["Netherite-Ferro","",[["Qualquer peça","phantoms não atacam você."]]],
+"advancednetherite:netherite_gold":["Netherite-Ouro","",[["Qualquer peça","piglins não atacam você."]]],
+"advancednetherite:netherite_emerald":["Netherite-Esmeralda","",[["Qualquer peça","enderman não ataca você, nem se você olhar pra ele."]]],
+"advancednetherite:netherite_diamond":["Netherite-Diamante","",[["Qualquer peça","enderman, piglin e phantom não atacam você."]]],
+"adventurez:gilded_netherite":["Netherite Dourada","",[["Com 4 peças","20% de chance de ignorar um golpe por completo."],["Com 4 peças","dano de fogo dá Resistência ao Fogo por 1 minuto e apaga o fogo. Depois recarrega por mais 1 minuto."]]],
 "mutantmonsters:mutant_skeleton":["Esqueleto Mutante","",[["Crânio","o arco atira 3 flechas de uma vez."],["Peitoral","puxa o arco bem mais rápido."],["Calças","+40% de velocidade e sobe blocos andando."],["Botas","pulo mais alto e queda 2 blocos mais leve."]]],
 "friendsandfoes:wildfire_crown":["Coroa do Incêndio","",[["Vestindo","pegou fogo, tem 8 segundos de Resistência ao Fogo. Fora do fogo, recarrega na hora."]]],
-"archers:archer_armor":["Arqueiro","Arqueiro",[]],"archers:ranger_armor":["Ranger","Arqueiro",[]],"archers:netherite_ranger_armor":["Ranger de netherita","Arqueiro",[]],
-"paladins:paladin_armor":["Paladino","Paladino",[]],"paladins:crusader_armor":["Cruzado","Paladino",[]],"paladins:netherite_crusader_armor":["Cruzado de netherita","Paladino",[]],
-"paladins:priest_robe":["Sacerdote","Sacerdote",[]],"paladins:prior_robe":["Prior","Sacerdote",[]],"paladins:netherite_prior_robe":["Prior de netherita","Sacerdote",[]],
-"rogues:rogue_armor":["Ladrão","Ladino",[]],"rogues:assassin_armor":["Assassino","Ladino",[]],"rogues:netherite_assassin_armor":["Assassino de netherita","Ladino",[]],
-"rogues:warrior_armor":["Guerreiro","Guerreiro",[]],"rogues:berserker_armor":["Berserker","Guerreiro",[]],"rogues:netherite_berserker_armor":["Berserker de netherita","Guerreiro",[]],
+"archers:archer_armor":["Arqueiro","Arqueiro",[]],"archers:ranger_armor":["Ranger","Arqueiro",[]],"archers:netherite_ranger_armor":["Ranger de netherite","Arqueiro",[]],
+"paladins:paladin_armor":["Paladino","Paladino",[]],"paladins:crusader_armor":["Cruzado","Paladino",[]],"paladins:netherite_crusader_armor":["Cruzado de netherite","Paladino",[]],
+"paladins:priest_robe":["Sacerdote","Sacerdote",[]],"paladins:prior_robe":["Prior","Sacerdote",[]],"paladins:netherite_prior_robe":["Prior de netherite","Sacerdote",[]],
+"rogues:rogue_armor":["Ladrão","Ladino",[]],"rogues:assassin_armor":["Assassino","Ladino",[]],"rogues:netherite_assassin_armor":["Assassino de netherite","Ladino",[]],
+"rogues:warrior_armor":["Guerreiro","Guerreiro",[]],"rogues:berserker_armor":["Berserker","Guerreiro",[]],"rogues:netherite_berserker_armor":["Berserker de netherite","Guerreiro",[]],
 "wizards:wizard_robe":["Mago","Mago",[]],"wizards:arcane_robe":["Arcano","Mago",[]],"wizards:fire_robe":["Fogo","Mago",[]],"wizards:frost_robe":["Gelo","Mago",[]],
-"wizards:netherite_arcane_robe":["Arcano de netherita","Mago",[]],"wizards:netherite_fire_robe":["Fogo de netherita","Mago",[]],"wizards:netherite_frost_robe":["Gelo de netherita","Mago",[]]
+"wizards:netherite_arcane_robe":["Arcano de netherite","Mago",[]],"wizards:netherite_fire_robe":["Fogo de netherite","Mago",[]],"wizards:netherite_frost_robe":["Gelo de netherite","Mago",[]]
 };
 
 /* Estrutura do Minecraft que não tem nome em português no jogo */
