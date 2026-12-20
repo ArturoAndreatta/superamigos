@@ -1,14 +1,20 @@
 {
- "versao": "1.50.2",
+ "versao": "1.50.3",
  "data": "2026-12-20",
- "arquivo": "Distant-Horizons-Arturo-1.50.2.mrpack",
- "tamanho": 7720015,
+ "arquivo": "Distant-Horizons-Arturo-1.50.3.mrpack",
+ "tamanho": 7723767,
  "mods": 231,
  "mb": 658,
  "mudancas": [
-  "Mutante: animação de virar e de voltar refeita, com veias acendendo, corpo inchando e estouro (Classes 1.1.1)"
+  "Árvore de habilidades (K): Tritão, Guardião, Engenheiro e Mutante agora mostram a descrição de cada ponto ao passar o mouse (Classes 1.1.2)"
  ],
  "anteriores": [
+  {
+   "versao": "1.50.2",
+   "mudancas": [
+    "Mutante: animação de virar e de voltar refeita, com veias acendendo, corpo inchando e estouro (Classes 1.1.1)"
+   ]
+  },
   {
    "versao": "1.50.1",
    "mudancas": [
@@ -46,15 +52,6 @@
     "Três santuários com guardas pra vencer, e na arena o Rei Musgo, um gorila de 12 blocos tão encrenqueiro quanto a Águia-rainha",
     "Quem derruba o Rei leva o Punho do Rei e pode domar um filhote de gorila, com banana, que cresce até virar montaria de 9 blocos e pula longe",
     "Na selva ninguém quebra nem põe bloco, igual à montanha: só planta, tocha e fogueira"
-   ]
-  },
-  {
-   "versao": "1.46.3",
-   "mudancas": [
-    "Nome de aldeão e de mob com nome não aparece mais duas vezes",
-    "Águia deixa montar com item na mão",
-    "Chamar montaria no painel sempre diz na tela por que ela não veio",
-    "Explorer's Compass procura estrutura longe sem travar o jogo de todo mundo"
    ]
   }
  ]
