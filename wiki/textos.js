@@ -33,7 +33,8 @@ const CHEFES=[
 ["minecraft:wither","chefes-13",600],["minecraft:warden","perigo-3"],["minecraft:elder_guardian",null],
 ["adventurez:blaze_guardian","chefes-12"],["adventurez:necromancer","chefes-12"],["adventurez:soul_reaper","chefes-12"],["adventurez:amethyst_golem","chefes-12"],
 ["adventurez:desert_rhino","chefes-12"],["adventurez:terracotta_golem","chefes-12"],["adventurez:shaman","chefes-12"],
-["zz_montanha:roc","chefes-18",400],
+["zz_montanha:roc","chefes-18",900],
+["zz_selva:rei","chefes-24",1200],
 ["mutantmonsters:mutant_zombie","perigo-5"],["mutantmonsters:mutant_skeleton","perigo-5"],["mutantmonsters:mutant_creeper","perigo-5"],["mutantmonsters:mutant_enderman","perigo-5"]
 ];
 
@@ -41,6 +42,10 @@ const CHEFES=[
    página do The Graveyard pra 26.3, página do Variants&Ventures e o Manual. */
 const CRI={
 "zz_montanha:roc":["Dona do cume da [[m:chefes-14]]. Só desce quando todo mundo que está na montanha se junta no platô lá em cima. Passa quase a luta toda voando: mergulha, sopra vento, chama raio e gira com a asa aberta.","Quebre um cristal de tormenta e ela despenca por uns 8 segundos: é a hora de bater de perto. Vida e golpe crescem com quantos estão lutando. Derrotada, deixa a [[zz_montanha:pena_tormenta]] e um [[zz_montanha:ovo_aguia]] no ninho, e volta depois de 7 dias de jogo."],
+"zz_selva:rei":["Dono da arena no meio da [[m:chefes-21]]. Despenca da copa quando todo mundo que está na selva fica junto na arena, com os três santuários acesos. Soca o chão, varre, arremessa pedregulho e pula por cima das árvores.","Pule as ondas e espere ele cansar: caído, o golpe nas costas vale mais que o dobro. Derrotado, deixa o [[zz_selva:punho_rei]] e um filhote de gorila solto, e volta depois de 7 dias de jogo."],
+"zz_selva:guarda":["Gorila de pedra e musgo que dorme nos [[m:chefes-22|santuários]] da [[m:chefes-21]]. Acorda quando alguém toca na joia apagada e pula em quem foge."],
+"zz_selva:macaco":["Anda em bando na copa da [[m:chefes-21]] e despenca em cima de quem passa. De noite vem mais. O [[c:zz_selva:rei|Rei Musgo]] também chama.","Deixa [[alexsmobs:banana]] de vez em quando."],
+"zz_selva:gorila":["O filhote aparece na arena quando o [[c:zz_selva:rei|Rei Musgo]] cai. Dome com [[alexsmobs:banana]] (1 chance em 4) e ele cresce até virar uma montaria de 9 blocos, com um pulo enorme.","Não morre: desaba por 10 minutos, e banana ajuda ele a levantar."],
 "zz_montanha:lobo_gelo":["Anda em matilha no pinheiral e na encosta da [[m:chefes-14]], maior de noite. Um uiva e os outros vêm, e a mordida deixa lento.","O [[zz_montanha:pelo_gelo|pelo]] dele forra a armadura contra o [[m:chefes-16]]."],
 "zz_montanha:espreitador":["Fica enterrado na neve do glaciar e do paredão da [[m:chefes-14]], do lado da trilha, só com a crista de fora. Passou perto, ele pula e arrasta você morro abaixo.","Dê 6 de dano nele e ele solta você."],
 "adventurez:blackstone_golem":["O bicho mais perigoso do pack. Só aparece se você chamar, no altar de [[minecraft:blackstone|pedra-negra]] montado no Nether, com um [[adventurez:gilded_blackstone_shard]] em cada um dos 4 [[adventurez:chiseled_polished_blackstone_holder|suportes]]. A plataforma do altar pode ser de qualquer tipo de pedra-negra.","Destrói tudo em volta enquanto luta, então lute longe da base. Quando morre, se parte em dois [[c:adventurez:mini_blackstone_golem|mini golens]].","O [[adventurez:blackstone_golem_heart|coração]] que às vezes cai dele faz o [[adventurez:blackstone_golem_arm|braço de pedra-negra]], dá um bônus se você usar em você mesmo e fortalece um golem de ferro."],
@@ -141,6 +146,7 @@ const PASSOS=[
 const PROPRIOS=[
 ["Classes novas","Três classes a mais na árvore de habilidades: Tritão (tridente), Guardião (escudo) e Engenheiro (crossbow), cada uma com livro, habilidades e passivas.",["m:classes-12","m:classes-13","m:classes-14","m:arvore-0"],"superamigos:spell_book/tritao"],
 ["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
+["Selva do Rei","Jungle com ruínas, três santuários com guardas e o Rei Musgo, um gorila de 12 blocos. Quem vence pode domar o próprio gorila.",["m:chefes-21","m:chefes-22","m:chefes-24","m:chefes-26"],"c:zz_selva:rei"],
 ["Cassino","Salão fora do mundo com blackjack, Creeper Crash e truco, valendo esmeralda. Comando /cassino.",["m:explorar-23","m:explorar-24","m:explorar-25"],"minecraft:emerald"],
 ["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-17","m:explorar-18"],"minecraft:diamond_sword"],
 ["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
@@ -217,7 +223,7 @@ const FAZ={
 "baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
 };
 /* Queda que o jogo faz por código, fora da tabela de saque: [criatura, [item, mínimo, máximo, chance]] */
-const CAI=[["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]]];
+const CAI=[["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]]];
 /* Nome que o jogo repete em itens diferentes */
 const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistro (ponta)","graveyard:middle_bone_staff":"Fragmento de cajado de osso sinistro (meio)","graveyard:lower_bone_staff":"Fragmento de cajado de osso sinistro (cabo)"};
 
@@ -229,7 +235,7 @@ const ICM={
 "explorar-24":"minecraft:creeper_head","explorar-25":"minecraft:gold_nugget","explorar-26":"minecraft:note_block","explorar-27":"minecraft:recovery_compass",
 "perigo-0":"minecraft:compass","perigo-1":"minecraft:zombie_head","perigo-2":"c:alexsmobs:crocodile","perigo-3":"c:alexsmobs:skreecher","perigo-4":"c:takesapillage:legioner","perigo-5":"c:mutantmonsters:mutant_zombie","perigo-6":"c:graveyard:ghoul","perigo-8":"minecraft:end_stone","perigo-9":"minecraft:spawner",
 "chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
-"chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle",
+"chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle","chefes-21":"minecraft:mossy_cobblestone","chefes-22":"c:zz_selva:guarda","chefes-23":"c:zz_selva:macaco","chefes-24":"c:zz_selva:rei","chefes-25":"zz_selva:punho_rei","chefes-26":"c:zz_selva:gorila",
 "combate-0":"minecraft:iron_sword","combate-1":"rogues:iron_dagger","combate-2":"minecraft:feather","combate-3":"minecraft:netherite_sword","classes-5":"wizards:staff_fire","classes-6":"paladins:crusader_armor_chest","classes-9":"minecraft:bell",
 "runas-5":"runes:fire_stone","arvore-0":"minecraft:experience_bottle","arvore-1":"minecraft:writable_book","arvore-2":"minecraft:ladder","arvore-3":"minecraft:gold_ingot","arvore-5":"minecraft:diamond_sword","arvore-7":"minecraft:paper","arvore-8":"minecraft:book",
 "encantar-3":"minecraft:enchanted_book","encantar-5":"minecraft:anvil","coletar-2":"minecraft:wheat","coletar-3":"minecraft:cobblestone","pesca-3":"fishofthieves:splashtail","pesca-4":"c:fishofthieves:ancientscale","bichos-0":"c:naturalist:capybara","bichos-2":"c:alexsmobs:capuchin_monkey","bichos-4":"c:alexsmobs:bald_eagle","bichos-5":"c:alexsmobs:crow","bichos-6":"c:alexsmobs:cosmaw","bichos-8":"c:friendsandfoes:penguin",

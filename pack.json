@@ -1,17 +1,26 @@
 {
- "versao": "1.46.3",
+ "versao": "1.47.0",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.46.3.mrpack",
- "tamanho": 6069361,
- "mods": 229,
+ "arquivo": "Distant-Horizons-Arturo-1.47.0.mrpack",
+ "tamanho": 7596732,
+ "mods": 230,
  "mb": 658,
  "mudancas": [
-  "Nome de aldeão e de mob com nome não aparece mais duas vezes",
-  "Águia deixa montar com item na mão",
-  "Chamar montaria no painel sempre diz na tela por que ela não veio",
-  "Explorer's Compass procura estrutura longe sem travar o jogo de todo mundo"
+  "Selva do Rei: uma jungle nova e única, com ruínas, cachoeira e um rosto de gorila esculpido no paredão, perto de X -2080, Z -2850",
+  "Três santuários com guardas pra vencer, e na arena o Rei Musgo, um gorila de 12 blocos tão encrenqueiro quanto a Águia-rainha",
+  "Quem derruba o Rei leva o Punho do Rei e pode domar um filhote de gorila, com banana, que cresce até virar montaria de 9 blocos e pula longe",
+  "Na selva ninguém quebra nem põe bloco, igual à montanha: só planta, tocha e fogueira"
  ],
  "anteriores": [
+  {
+   "versao": "1.46.3",
+   "mudancas": [
+    "Nome de aldeão e de mob com nome não aparece mais duas vezes",
+    "Águia deixa montar com item na mão",
+    "Chamar montaria no painel sempre diz na tela por que ela não veio",
+    "Explorer's Compass procura estrutura longe sem travar o jogo de todo mundo"
+   ]
+  },
   {
    "versao": "1.46.0",
    "mudancas": [
@@ -39,14 +48,6 @@
    "versao": "1.43.0",
    "mudancas": [
     "Bibliotecário novato não vende mais livro de Mending: ficar trocando o atril até aparecer acabou. Ele ainda pode aparecer quando o bibliotecário sobe de nível, só que raro."
-   ]
-  },
-  {
-   "versao": "1.41.0",
-   "mudancas": [
-    "Truco: dá pra jogar carta coberta da 2ª rodada em diante",
-    "Truco: sinais pro parceiro, com sentido sorteado pra cada dupla a cada partida (cola à esquerda, só você vê)",
-    "Truco: cartas da mesa maiores, com o nome em cima"
    ]
   }
  ]
