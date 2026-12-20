@@ -1,25 +1,31 @@
 {
- "versao": "1.50.0",
+ "versao": "1.50.1",
  "data": "2026-12-20",
- "arquivo": "Distant-Horizons-Arturo-1.50.0.mrpack",
- "tamanho": 7715688,
+ "arquivo": "Distant-Horizons-Arturo-1.50.1.mrpack",
+ "tamanho": 7715958,
  "mods": 231,
  "mb": 658,
  "mudancas": [
-  "Muito bicho na tela pesa menos: cada pedaço de bicho desenhado refazia duas contas à toa, e agora não refaz (5% a menos de processador olhando um curral lotado)",
-  "Server um pouco mais leve com bicho carregado: a procura por dragão e Wither que os mods fazem a cada tique olha só os bichos daquele tipo, não o mundo inteiro",
-  "Classe nova, o Mutante: luta de mão vazia e vira a Abominação, um monstro do dobro do seu tamanho, com animação de virar e de voltar. As habilidades (arremesso, salto, rugido, terremoto, devorar e frenesi) só saem na forma, e o soco fica mais forte quanto melhor a armadura",
-  "Montanha: a bigorna dos acampamentos abre de novo, e todo acampamento tem mesa de trabalho e fornalha",
-  "Montanha: as fogueiras que vocês põem na subida somem quando a Águia-rainha cai",
-  "Montanha: pisar no cume marca o acampamento 4, então morrer na luta não manda mais lá pro pé",
-  "Montanha: depois de vencer, a corrente da tormenta no portal do cume leva quem fica agachado nela 2 segundos de volta pro Posto da base",
-  "Painel de montarias: Guardar (Despawn) funciona até com a montaria solta longe",
-  "Painel de montarias: botão com name tag pra renomear a montaria ali mesmo",
-  "Montanha: morrer na montanha volta de verdade no último acampamento marcado (antes jogava no spawn do mundo)",
-  "Selva: morrer na selva volta de verdade no último santuário aceso",
-  "Rolada na queda: caindo, aperte R logo antes de tocar o chão. Rolada perfeita tira de 80% (queda baixa) a 25% (40 blocos ou mais) do dano, a boa tira metade disso, e você pousa rolando com poeira da cor do chão (dourada quando sai perfeita). Gasta uma carga da rolada e não vale com elytra, na água, no feno nem na cama"
+  "Rolada na queda: agora você sai rolando pra frente mesmo quando a queda tira vida (antes parava no lugar)"
  ],
  "anteriores": [
+  {
+   "versao": "1.50.0",
+   "mudancas": [
+    "Muito bicho na tela pesa menos: cada pedaço de bicho desenhado refazia duas contas à toa, e agora não refaz (5% a menos de processador olhando um curral lotado)",
+    "Server um pouco mais leve com bicho carregado: a procura por dragão e Wither que os mods fazem a cada tique olha só os bichos daquele tipo, não o mundo inteiro",
+    "Classe nova, o Mutante: luta de mão vazia e vira a Abominação, um monstro do dobro do seu tamanho, com animação de virar e de voltar. As habilidades (arremesso, salto, rugido, terremoto, devorar e frenesi) só saem na forma, e o soco fica mais forte quanto melhor a armadura",
+    "Montanha: a bigorna dos acampamentos abre de novo, e todo acampamento tem mesa de trabalho e fornalha",
+    "Montanha: as fogueiras que vocês põem na subida somem quando a Águia-rainha cai",
+    "Montanha: pisar no cume marca o acampamento 4, então morrer na luta não manda mais lá pro pé",
+    "Montanha: depois de vencer, a corrente da tormenta no portal do cume leva quem fica agachado nela 2 segundos de volta pro Posto da base",
+    "Painel de montarias: Guardar (Despawn) funciona até com a montaria solta longe",
+    "Painel de montarias: botão com name tag pra renomear a montaria ali mesmo",
+    "Montanha: morrer na montanha volta de verdade no último acampamento marcado (antes jogava no spawn do mundo)",
+    "Selva: morrer na selva volta de verdade no último santuário aceso",
+    "Rolada na queda: caindo, aperte R logo antes de tocar o chão. Rolada perfeita tira de 80% (queda baixa) a 25% (40 blocos ou mais) do dano, a boa tira metade disso, e você pousa rolando com poeira da cor do chão (dourada quando sai perfeita). Gasta uma carga da rolada e não vale com elytra, na água, no feno nem na cama"
+   ]
+  },
   {
    "versao": "1.47.1",
    "mudancas": [
@@ -51,14 +57,6 @@
     "Três classes novas na árvore do K: Tritão (tridente), Guardião (escudo) e Engenheiro (crossbow), cada uma com livro, 6 habilidades e passivas próprias",
     "Os livros saem na Mesa de vinculação, igual aos outros, e seus pontos já gastos continuam no lugar",
     "Impaling agora aumenta o dano do tridente em qualquer alvo, não só em bicho da água"
-   ]
-  },
-  {
-   "versao": "1.45.0",
-   "mudancas": [
-    "Truco: chat bem mais limpo, só aparece truco, aceite, ponto e fim da partida (o resto já está na mesa e na roda)",
-    "Nether bem mais leve: o horizonte de lá agora para na névoa, onde ninguém via nada mesmo (no teste, de 27 pra 107 FPS)",
-    "O jogo não fica mais pesado depois de voltar do Nether"
    ]
   }
  ]
