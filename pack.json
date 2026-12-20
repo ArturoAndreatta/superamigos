@@ -1,14 +1,20 @@
 {
- "versao": "1.50.1",
+ "versao": "1.50.2",
  "data": "2026-12-20",
- "arquivo": "Distant-Horizons-Arturo-1.50.1.mrpack",
- "tamanho": 7715958,
+ "arquivo": "Distant-Horizons-Arturo-1.50.2.mrpack",
+ "tamanho": 7720015,
  "mods": 231,
  "mb": 658,
  "mudancas": [
-  "Rolada na queda: agora você sai rolando pra frente mesmo quando a queda tira vida (antes parava no lugar)"
+  "Mutante: animação de virar e de voltar refeita, com veias acendendo, corpo inchando e estouro (Classes 1.1.1)"
  ],
  "anteriores": [
+  {
+   "versao": "1.50.1",
+   "mudancas": [
+    "Rolada na queda: agora você sai rolando pra frente mesmo quando a queda tira vida (antes parava no lugar)"
+   ]
+  },
   {
    "versao": "1.50.0",
    "mudancas": [
@@ -49,14 +55,6 @@
     "Águia deixa montar com item na mão",
     "Chamar montaria no painel sempre diz na tela por que ela não veio",
     "Explorer's Compass procura estrutura longe sem travar o jogo de todo mundo"
-   ]
-  },
-  {
-   "versao": "1.46.0",
-   "mudancas": [
-    "Três classes novas na árvore do K: Tritão (tridente), Guardião (escudo) e Engenheiro (crossbow), cada uma com livro, 6 habilidades e passivas próprias",
-    "Os livros saem na Mesa de vinculação, igual aos outros, e seus pontos já gastos continuam no lugar",
-    "Impaling agora aumenta o dano do tridente em qualquer alvo, não só em bicho da água"
    ]
   }
  ]
