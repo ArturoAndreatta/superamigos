@@ -1,14 +1,21 @@
 {
- "versao": "1.50.3",
+ "versao": "1.51.0",
  "data": "2026-12-20",
- "arquivo": "Distant-Horizons-Arturo-1.50.3.mrpack",
- "tamanho": 7723767,
+ "arquivo": "Distant-Horizons-Arturo-1.51.0.mrpack",
+ "tamanho": 7739843,
  "mods": 231,
  "mb": 658,
  "mudancas": [
-  "fix: Árvore de habilidades (K): Tritão, Guardião, Engenheiro e Mutante agora mostram a descrição de cada ponto ao passar o mouse (Classes 1.1.2)"
+  "perf: O jogo abre e entra no mundo mais rápido: os shaders ficam prontos de uma vez pra outra. A primeira abertura depois de atualizar ainda demora um pouco mais",
+  "perf: O launcher adianta a leitura dos arquivos do jogo enquanto espera você clicar em Jogar"
  ],
  "anteriores": [
+  {
+   "versao": "1.50.3",
+   "mudancas": [
+    "fix: Árvore de habilidades (K): Tritão, Guardião, Engenheiro e Mutante agora mostram a descrição de cada ponto ao passar o mouse (Classes 1.1.2)"
+   ]
+  },
   {
    "versao": "1.50.2",
    "mudancas": [
@@ -43,15 +50,6 @@
    "mudancas": [
     "perf: Vaga-lumes mais leves: o mesmo tanto na tela, sem o jogo checar à toa cada bloco em volta de você",
     "perf: Mapa do Xaero mais leve: as mesmas cores, gastando menos da metade do processador pra se montar"
-   ]
-  },
-  {
-   "versao": "1.47.0",
-   "mudancas": [
-    "feat: Selva do Rei: uma jungle nova e única, com ruínas, cachoeira e um rosto de gorila esculpido no paredão, perto de X -2080, Z -2850",
-    "feat: Três santuários com guardas pra vencer, e na arena o Rei Musgo, um gorila de 12 blocos tão encrenqueiro quanto a Águia-rainha",
-    "feat: Quem derruba o Rei leva o Punho do Rei e pode domar um filhote de gorila, com banana, que cresce até virar montaria de 9 blocos e pula longe",
-    "feat: Na selva ninguém quebra nem põe bloco, igual à montanha: só planta, tocha e fogueira"
    ]
   }
  ]
