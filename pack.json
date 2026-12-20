@@ -1,15 +1,22 @@
 {
- "versao": "1.51.0",
+ "versao": "1.51.2",
  "data": "2026-12-20",
- "arquivo": "Distant-Horizons-Arturo-1.51.0.mrpack",
- "tamanho": 7739843,
+ "arquivo": "Distant-Horizons-Arturo-1.51.2.mrpack",
+ "tamanho": 7743105,
  "mods": 231,
  "mb": 658,
  "mudancas": [
-  "perf: O jogo abre e entra no mundo mais rápido: os shaders ficam prontos de uma vez pra outra. A primeira abertura depois de atualizar ainda demora um pouco mais",
-  "perf: O launcher adianta a leitura dos arquivos do jogo enquanto espera você clicar em Jogar"
+  "style: Dicas automáticas do chat com o [!] no lugar do ponto, sem repetir no texto",
+  "fix: painel de montarias responde ao clique (lê o mouse direto) e ganha teclado: setas, Enter chama, G guarda, R renomeia"
  ],
  "anteriores": [
+  {
+   "versao": "1.51.0",
+   "mudancas": [
+    "perf: O jogo abre e entra no mundo mais rápido: os shaders ficam prontos de uma vez pra outra. A primeira abertura depois de atualizar ainda demora um pouco mais",
+    "perf: O launcher adianta a leitura dos arquivos do jogo enquanto espera você clicar em Jogar"
+   ]
+  },
   {
    "versao": "1.50.3",
    "mudancas": [
@@ -43,13 +50,6 @@
     "fix: Montanha: morrer na montanha volta de verdade no último acampamento marcado (antes jogava no spawn do mundo)",
     "fix: Selva: morrer na selva volta de verdade no último santuário aceso",
     "feat: Rolada na queda: caindo, aperte R logo antes de tocar o chão. Rolada perfeita tira de 80% (queda baixa) a 25% (40 blocos ou mais) do dano, a boa tira metade disso, e você pousa rolando com poeira da cor do chão (dourada quando sai perfeita). Gasta uma carga da rolada e não vale com elytra, na água, no feno nem na cama"
-   ]
-  },
-  {
-   "versao": "1.47.1",
-   "mudancas": [
-    "perf: Vaga-lumes mais leves: o mesmo tanto na tela, sem o jogo checar à toa cada bloco em volta de você",
-    "perf: Mapa do Xaero mais leve: as mesmas cores, gastando menos da metade do processador pra se montar"
    ]
   }
  ]
