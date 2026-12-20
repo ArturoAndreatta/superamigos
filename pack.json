@@ -1,16 +1,25 @@
 {
- "versao": "1.46.0",
+ "versao": "1.46.3",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.46.0.mrpack",
- "tamanho": 6054772,
+ "arquivo": "Distant-Horizons-Arturo-1.46.3.mrpack",
+ "tamanho": 6069361,
  "mods": 229,
  "mb": 658,
  "mudancas": [
-  "Três classes novas na árvore do K: Tritão (tridente), Guardião (escudo) e Engenheiro (crossbow), cada uma com livro, 6 habilidades e passivas próprias",
-  "Os livros saem na Mesa de vinculação, igual aos outros, e seus pontos já gastos continuam no lugar",
-  "Impaling agora aumenta o dano do tridente em qualquer alvo, não só em bicho da água"
+  "Nome de aldeão e de mob com nome não aparece mais duas vezes",
+  "Águia deixa montar com item na mão",
+  "Chamar montaria no painel sempre diz na tela por que ela não veio",
+  "Explorer's Compass procura estrutura longe sem travar o jogo de todo mundo"
  ],
  "anteriores": [
+  {
+   "versao": "1.46.0",
+   "mudancas": [
+    "Três classes novas na árvore do K: Tritão (tridente), Guardião (escudo) e Engenheiro (crossbow), cada uma com livro, 6 habilidades e passivas próprias",
+    "Os livros saem na Mesa de vinculação, igual aos outros, e seus pontos já gastos continuam no lugar",
+    "Impaling agora aumenta o dano do tridente em qualquer alvo, não só em bicho da água"
+   ]
+  },
   {
    "versao": "1.45.0",
    "mudancas": [
@@ -38,12 +47,6 @@
     "Truco: dá pra jogar carta coberta da 2ª rodada em diante",
     "Truco: sinais pro parceiro, com sentido sorteado pra cada dupla a cada partida (cola à esquerda, só você vê)",
     "Truco: cartas da mesa maiores, com o nome em cima"
-   ]
-  },
-  {
-   "versao": "1.40.3",
-   "mudancas": [
-    "Corações de cima não ficam mais apagados ao entrar no server com mais de 10 corações"
    ]
   }
  ]
