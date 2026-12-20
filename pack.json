@@ -1,17 +1,24 @@
 {
- "versao": "1.47.0",
+ "versao": "1.47.1",
  "data": "2026-12-19",
- "arquivo": "Distant-Horizons-Arturo-1.47.0.mrpack",
- "tamanho": 7596732,
+ "arquivo": "Distant-Horizons-Arturo-1.47.1.mrpack",
+ "tamanho": 7608852,
  "mods": 230,
  "mb": 658,
  "mudancas": [
-  "Selva do Rei: uma jungle nova e única, com ruínas, cachoeira e um rosto de gorila esculpido no paredão, perto de X -2080, Z -2850",
-  "Três santuários com guardas pra vencer, e na arena o Rei Musgo, um gorila de 12 blocos tão encrenqueiro quanto a Águia-rainha",
-  "Quem derruba o Rei leva o Punho do Rei e pode domar um filhote de gorila, com banana, que cresce até virar montaria de 9 blocos e pula longe",
-  "Na selva ninguém quebra nem põe bloco, igual à montanha: só planta, tocha e fogueira"
+  "Vaga-lumes mais leves: o mesmo tanto na tela, sem o jogo checar à toa cada bloco em volta de você",
+  "Mapa do Xaero mais leve: as mesmas cores, gastando menos da metade do processador pra se montar"
  ],
  "anteriores": [
+  {
+   "versao": "1.47.0",
+   "mudancas": [
+    "Selva do Rei: uma jungle nova e única, com ruínas, cachoeira e um rosto de gorila esculpido no paredão, perto de X -2080, Z -2850",
+    "Três santuários com guardas pra vencer, e na arena o Rei Musgo, um gorila de 12 blocos tão encrenqueiro quanto a Águia-rainha",
+    "Quem derruba o Rei leva o Punho do Rei e pode domar um filhote de gorila, com banana, que cresce até virar montaria de 9 blocos e pula longe",
+    "Na selva ninguém quebra nem põe bloco, igual à montanha: só planta, tocha e fogueira"
+   ]
+  },
   {
    "versao": "1.46.3",
    "mudancas": [
@@ -42,12 +49,6 @@
    "mudancas": [
     "Truco: segure X sentado na mesa pra abrir a roda de sinais, aponte o gesto e solte",
     "Truco: placar em cima da mesa mais limpo, só Nós × Eles e a manilha"
-   ]
-  },
-  {
-   "versao": "1.43.0",
-   "mudancas": [
-    "Bibliotecário novato não vende mais livro de Mending: ficar trocando o atril até aparecer acabou. Ele ainda pode aparecer quando o bibliotecário sobe de nível, só que raro."
    ]
   }
  ]
