@@ -6,52 +6,52 @@
  "mods": 231,
  "mb": 658,
  "mudancas": [
-  "Árvore de habilidades (K): Tritão, Guardião, Engenheiro e Mutante agora mostram a descrição de cada ponto ao passar o mouse (Classes 1.1.2)"
+  "fix: Árvore de habilidades (K): Tritão, Guardião, Engenheiro e Mutante agora mostram a descrição de cada ponto ao passar o mouse (Classes 1.1.2)"
  ],
  "anteriores": [
   {
    "versao": "1.50.2",
    "mudancas": [
-    "Mutante: animação de virar e de voltar refeita, com veias acendendo, corpo inchando e estouro (Classes 1.1.1)"
+    "feat: Mutante: animação de virar e de voltar refeita, com veias acendendo, corpo inchando e estouro (Classes 1.1.1)"
    ]
   },
   {
    "versao": "1.50.1",
    "mudancas": [
-    "Rolada na queda: agora você sai rolando pra frente mesmo quando a queda tira vida (antes parava no lugar)"
+    "fix: Rolada na queda: agora você sai rolando pra frente mesmo quando a queda tira vida (antes parava no lugar)"
    ]
   },
   {
    "versao": "1.50.0",
    "mudancas": [
-    "Muito bicho na tela pesa menos: cada pedaço de bicho desenhado refazia duas contas à toa, e agora não refaz (5% a menos de processador olhando um curral lotado)",
-    "Server um pouco mais leve com bicho carregado: a procura por dragão e Wither que os mods fazem a cada tique olha só os bichos daquele tipo, não o mundo inteiro",
-    "Classe nova, o Mutante: luta de mão vazia e vira a Abominação, um monstro do dobro do seu tamanho, com animação de virar e de voltar. As habilidades (arremesso, salto, rugido, terremoto, devorar e frenesi) só saem na forma, e o soco fica mais forte quanto melhor a armadura",
-    "Montanha: a bigorna dos acampamentos abre de novo, e todo acampamento tem mesa de trabalho e fornalha",
-    "Montanha: as fogueiras que vocês põem na subida somem quando a Águia-rainha cai",
-    "Montanha: pisar no cume marca o acampamento 4, então morrer na luta não manda mais lá pro pé",
-    "Montanha: depois de vencer, a corrente da tormenta no portal do cume leva quem fica agachado nela 2 segundos de volta pro Posto da base",
-    "Painel de montarias: Guardar (Despawn) funciona até com a montaria solta longe",
-    "Painel de montarias: botão com name tag pra renomear a montaria ali mesmo",
-    "Montanha: morrer na montanha volta de verdade no último acampamento marcado (antes jogava no spawn do mundo)",
-    "Selva: morrer na selva volta de verdade no último santuário aceso",
-    "Rolada na queda: caindo, aperte R logo antes de tocar o chão. Rolada perfeita tira de 80% (queda baixa) a 25% (40 blocos ou mais) do dano, a boa tira metade disso, e você pousa rolando com poeira da cor do chão (dourada quando sai perfeita). Gasta uma carga da rolada e não vale com elytra, na água, no feno nem na cama"
+    "perf: Muito bicho na tela pesa menos: cada pedaço de bicho desenhado refazia duas contas à toa, e agora não refaz (5% a menos de processador olhando um curral lotado)",
+    "perf: Server um pouco mais leve com bicho carregado: a procura por dragão e Wither que os mods fazem a cada tique olha só os bichos daquele tipo, não o mundo inteiro",
+    "feat: Classe nova, o Mutante: luta de mão vazia e vira a Abominação, um monstro do dobro do seu tamanho, com animação de virar e de voltar. As habilidades (arremesso, salto, rugido, terremoto, devorar e frenesi) só saem na forma, e o soco fica mais forte quanto melhor a armadura",
+    "fix: Montanha: a bigorna dos acampamentos abre de novo, e todo acampamento tem mesa de trabalho e fornalha",
+    "fix: Montanha: as fogueiras que vocês põem na subida somem quando a Águia-rainha cai",
+    "fix: Montanha: pisar no cume marca o acampamento 4, então morrer na luta não manda mais lá pro pé",
+    "feat: Montanha: depois de vencer, a corrente da tormenta no portal do cume leva quem fica agachado nela 2 segundos de volta pro Posto da base",
+    "fix: Painel de montarias: Guardar (Despawn) funciona até com a montaria solta longe",
+    "feat: Painel de montarias: botão com name tag pra renomear a montaria ali mesmo",
+    "fix: Montanha: morrer na montanha volta de verdade no último acampamento marcado (antes jogava no spawn do mundo)",
+    "fix: Selva: morrer na selva volta de verdade no último santuário aceso",
+    "feat: Rolada na queda: caindo, aperte R logo antes de tocar o chão. Rolada perfeita tira de 80% (queda baixa) a 25% (40 blocos ou mais) do dano, a boa tira metade disso, e você pousa rolando com poeira da cor do chão (dourada quando sai perfeita). Gasta uma carga da rolada e não vale com elytra, na água, no feno nem na cama"
    ]
   },
   {
    "versao": "1.47.1",
    "mudancas": [
-    "Vaga-lumes mais leves: o mesmo tanto na tela, sem o jogo checar à toa cada bloco em volta de você",
-    "Mapa do Xaero mais leve: as mesmas cores, gastando menos da metade do processador pra se montar"
+    "perf: Vaga-lumes mais leves: o mesmo tanto na tela, sem o jogo checar à toa cada bloco em volta de você",
+    "perf: Mapa do Xaero mais leve: as mesmas cores, gastando menos da metade do processador pra se montar"
    ]
   },
   {
    "versao": "1.47.0",
    "mudancas": [
-    "Selva do Rei: uma jungle nova e única, com ruínas, cachoeira e um rosto de gorila esculpido no paredão, perto de X -2080, Z -2850",
-    "Três santuários com guardas pra vencer, e na arena o Rei Musgo, um gorila de 12 blocos tão encrenqueiro quanto a Águia-rainha",
-    "Quem derruba o Rei leva o Punho do Rei e pode domar um filhote de gorila, com banana, que cresce até virar montaria de 9 blocos e pula longe",
-    "Na selva ninguém quebra nem põe bloco, igual à montanha: só planta, tocha e fogueira"
+    "feat: Selva do Rei: uma jungle nova e única, com ruínas, cachoeira e um rosto de gorila esculpido no paredão, perto de X -2080, Z -2850",
+    "feat: Três santuários com guardas pra vencer, e na arena o Rei Musgo, um gorila de 12 blocos tão encrenqueiro quanto a Águia-rainha",
+    "feat: Quem derruba o Rei leva o Punho do Rei e pode domar um filhote de gorila, com banana, que cresce até virar montaria de 9 blocos e pula longe",
+    "feat: Na selva ninguém quebra nem põe bloco, igual à montanha: só planta, tocha e fogueira"
    ]
   }
  ]
