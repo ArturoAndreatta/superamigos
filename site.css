@@ -284,6 +284,11 @@ summary{cursor:pointer;list-style:none;display:flex;justify-content:space-betwee
 summary::-webkit-details-marker{display:none}summary .sv{transition:rotate .25s var(--sai)}details[open]>summary .sv{rotate:180deg}
 details::details-content{height:0;overflow:clip;opacity:0;transition:height .3s var(--sai),opacity .2s,content-visibility .3s allow-discrete}details[open]::details-content{height:auto;opacity:1}
 details :is(ol,ul){margin:0;padding:0 0 18px 22px;font-size:17px;line-height:1.55}details li{margin:7px 0}details li.ant{list-style:none;margin:18px 0 0 -22px;font-weight:700}.ant ul{font-weight:400;padding-bottom:0}
+/* etiqueta do tipo nas novidades do pack (feat:, fix:...) */
+.tipo{--t:#6b7a72;display:block;padding:1px 7px 2px;border-radius:6px;text-align:center;vertical-align:1px;font:700 13px/1.35 ui-monospace,Consolas,monospace;letter-spacing:.02em;color:color-mix(in oklab,var(--t) 72%,var(--ink));background:color-mix(in oklab,var(--t) 15%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--t) 40%,transparent)}
+.t-feat{--t:#2f9e44}.t-fix{--t:#d6332a}.t-perf{--t:#2f74d0}.t-style{--t:#8c4fd1}.t-refactor{--t:#e07a1f}.t-revert{--t:#c9a00c}
+li.nota{list-style:none;margin-left:-22px;display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline}
+
 .roteiro{padding-block:clamp(52px,7vw,92px);background:var(--campo)}
 .roteiro h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.015em}
 .roteiro .lede{margin-top:10px;max-width:56ch}
