@@ -1,22 +1,30 @@
 {
- "versao": "1.67.0",
+ "versao": "1.68.0",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.67.0.mrpack",
- "tamanho": 8556164,
- "mods": 236,
+ "arquivo": "Distant-Horizons-Arturo-1.68.0.mrpack",
+ "tamanho": 8584832,
+ "mods": 237,
  "mb": 658,
  "mudancas": [
-  "feat: escalada: pulo comprido que ficou curto agarra a borda caindo, até 2 s depois do pulo, com a borda no alcance da mão (abaixo de onde pulou, só andando pra frente)",
-  "fix: escalada chegando de viés numa parede de 2 agarra e sobe reto pra parede (antes não subia com morro do lado)",
-  "fix: escalada só em parede de 2: degrau de 1 (mesmo com outro mais alto atrás) e bloco com laje ficam pro pulo normal",
-  "fix: upscaler (GGTU) ligado de novo pra todo mundo: estava desligado sem querer desde a 1.8.0 e o shader pesava bem mais. Shift+F8 desliga, Alt+F8 compara",
-  "fix: bônus do Tiered no item aparecem como +10% em vez de %s %s %s (a tradução em português do mod vinha quebrada)",
-  "feat: perfil gráfico nas Opções (luneta ao lado de Vídeo): Recomendado acha sozinho o melhor pro seu PC medindo o FPS enquanto você joga, Performance deixa mais leve e Qualidade mais bonito. Cada um muda junto o shader, a resolução e o horizonte",
-  "feat: partículas refeitas: 18 efeitos que reagem ao pulo, à queda, ao golpe, ao agachar e à corrida, e mexem nos blocos em volta (tinta que gruda e escorre, vinha que sobe parede, chuva que bate no chão, raio pro ferro e cobre). Novos: Nuvenzinha, Desenho animado, Raízes, Partitura, Origami e Elétrico; Ampulheta virou Rebobinar e Tinta virou Pincel",
-  "feat: gorila e águia fazem graça à toa do seu lado (coça, boceja, senta, espirra, alisa a pena, espreguiça, pirueta no ar), piscam e mudam de cara, e largam tudo na hora quando aparece briga",
-  "feat: montarias dançam com jukebox tocando e quando você dança no emote (X)"
+  "fix: tela não treme mais: upscaler no modo Classic, sem o balanço que fazia os nomes do mapa tremerem",
+  "fix: nome do item não cresce mais na bigorna (Incomum Incomum Arco), e item já quebrado volta ao normal ao passar por ela",
+  "feat: árvore de habilidades (K) com lista de classes, a árvore só da escolhida e as habilidades do livro dela em dupla, como na Mesa de vinculação"
  ],
  "anteriores": [
+  {
+   "versao": "1.67.0",
+   "mudancas": [
+    "feat: escalada: pulo comprido que ficou curto agarra a borda caindo, até 2 s depois do pulo, com a borda no alcance da mão (abaixo de onde pulou, só andando pra frente)",
+    "fix: escalada chegando de viés numa parede de 2 agarra e sobe reto pra parede (antes não subia com morro do lado)",
+    "fix: escalada só em parede de 2: degrau de 1 (mesmo com outro mais alto atrás) e bloco com laje ficam pro pulo normal",
+    "fix: upscaler (GGTU) ligado de novo pra todo mundo: estava desligado sem querer desde a 1.8.0 e o shader pesava bem mais. Shift+F8 desliga, Alt+F8 compara",
+    "fix: bônus do Tiered no item aparecem como +10% em vez de %s %s %s (a tradução em português do mod vinha quebrada)",
+    "feat: perfil gráfico nas Opções (luneta ao lado de Vídeo): Recomendado acha sozinho o melhor pro seu PC medindo o FPS enquanto você joga, Performance deixa mais leve e Qualidade mais bonito. Cada um muda junto o shader, a resolução e o horizonte",
+    "feat: partículas refeitas: 18 efeitos que reagem ao pulo, à queda, ao golpe, ao agachar e à corrida, e mexem nos blocos em volta (tinta que gruda e escorre, vinha que sobe parede, chuva que bate no chão, raio pro ferro e cobre). Novos: Nuvenzinha, Desenho animado, Raízes, Partitura, Origami e Elétrico; Ampulheta virou Rebobinar e Tinta virou Pincel",
+    "feat: gorila e águia fazem graça à toa do seu lado (coça, boceja, senta, espirra, alisa a pena, espreguiça, pirueta no ar), piscam e mudam de cara, e largam tudo na hora quando aparece briga",
+    "feat: montarias dançam com jukebox tocando e quando você dança no emote (X)"
+   ]
+  },
   {
    "versao": "1.64.3",
    "mudancas": [
@@ -39,12 +47,6 @@
    "versao": "1.64.0",
    "mudancas": [
     "feat: Gorila de montaria esmaga o chão na queda do pulo: murro com os dois punhos, onda de choque que machuca e joga longe, dano pela altura da queda e câmera tremendo pra quem monta"
-   ]
-  },
-  {
-   "versao": "1.63.0",
-   "mudancas": [
-    "feat: escalada: pule de frente pra uma parede de 2 blocos e o personagem agarra a borda e sobe, com animação em primeira pessoa e pra quem está vendo"
    ]
   }
  ]
