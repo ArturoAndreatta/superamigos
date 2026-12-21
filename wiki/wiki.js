@@ -412,8 +412,10 @@ function armadura(k){
  const soma=t=>tot[t+"|+"]||0,ds=h.map(i=>W.it[i].d||0);
  return ARM[k]={k,ps,h,n:W.cjn[k]||a&&a[0]||nomeItem(h[0]),classe,ef,tot,arm:soma("armor"),dur:soma("armor_toughness"),emp:soma("knockback_resistance"),usos:Math.min(...ds),ds,enc:Math.max(...h.map(i=>W.it[i].v||0)),fogo:h.every(i=>(W.it[i]||{}).f),mod:h[0].split(":")[0],
   conj:ef.some(e=>/^Com \d/.test(e[0])),extras:Object.entries(tot).filter(([c])=>!/^(armor|armor_toughness|knockback_resistance)\|/.test(c)).map(([c,v])=>{const[t,op]=c.split("|");return[ATR[t],valor(t,v,op),v,c]})}}
-/* quanto passa de um golpe de 20 (10 corações), pela conta do jogo: a dureza segura a armadura contra golpe forte */
-const passa=(a,g=20)=>g*(1-Math.min(20,Math.max(a.arm/5,a.arm-4*g/(a.dur+8)))/25);
+/* quanto passa de um golpe de 20 (10 corações), pela conta do pack (mod armadura, docs/45): igual à do jogo até 20 pontos efetivos,
+   depois cada ponto ajuda cada vez menos, até 90%. A dureza segura a armadura contra golpe forte */
+const efetiva=x=>x<=20?x:20+2.5*(1-Math.exp(-(x-20)/20));
+const passa=(a,g=20)=>g*(1-efetiva(Math.max(a.arm/5,a.arm-4*g/(a.dur+8)))/25);
 const efeitos=a=>a.ef.length?`<dl class="ef">${a.ef.map(([q,x])=>`<dt${/^Com \d/.test(q)?' class="cj"':""}>${esc(q)}</dt><dd>${esc(frase(x))}</dd>`).join("")}</dl>`:"";
 const barra=(v,max,rot)=>`<span class="barrinha" style="--v:${Math.min(1,v/max)}"><i></i></span><b>${rot??n1(v)}</b>`;
 /* bloco do conjunto dentro da página de uma peça */

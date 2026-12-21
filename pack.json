@@ -1,15 +1,25 @@
 {
- "versao": "1.51.2",
+ "versao": "1.54.0",
  "data": "2026-12-20",
- "arquivo": "Distant-Horizons-Arturo-1.51.2.mrpack",
- "tamanho": 7743105,
- "mods": 231,
+ "arquivo": "Distant-Horizons-Arturo-1.54.0.mrpack",
+ "tamanho": 7814988,
+ "mods": 233,
  "mb": 658,
  "mudancas": [
-  "style: Dicas automáticas do chat com o [!] no lugar do ponto, sem repetir no texto",
-  "fix: painel de montarias responde ao clique (lê o mouse direto) e ganha teclado: setas, Enter chama, G guarda, R renomeia"
+  "fix: renomear montaria pelo painel aceita digitar o nome, e as teclas do painel (setas, Enter, G, R) funcionam",
+  "feat: armadura passa de 30 (até 100) e a redução do dano não trava mais em 80%: acima de 20 cada ponto ainda ajuda, cada vez menos, até perto de 90%. O dano das habilidades do Guardião continua contando a armadura só até 30",
+  "feat: /particulas abre um menu pra escolher um efeito que sai de você: cardume, vaga-lumes, pétalas, tinta, planetas, ampulheta, glitch, constelação, pegadas, runas, bolhas e cometa (de elytra vira rastro no céu), 4 cores cada",
+  "feat: a Abominação do Mutante cresceu de 3,6 pra 4,5 blocos de altura, com mais alcance no soco, no Arremesso e no Devorar",
+  "feat: chat com três estilos (Minimalista, Normal e Detalhado), trocados pelo botão no canto do campo de escrever"
  ],
  "anteriores": [
+  {
+   "versao": "1.51.2",
+   "mudancas": [
+    "style: Dicas automáticas do chat com o [!] no lugar do ponto, sem repetir no texto",
+    "fix: painel de montarias responde ao clique (lê o mouse direto) e ganha teclado: setas, Enter chama, G guarda, R renomeia"
+   ]
+  },
   {
    "versao": "1.51.0",
    "mudancas": [
@@ -33,23 +43,6 @@
    "versao": "1.50.1",
    "mudancas": [
     "fix: Rolada na queda: agora você sai rolando pra frente mesmo quando a queda tira vida (antes parava no lugar)"
-   ]
-  },
-  {
-   "versao": "1.50.0",
-   "mudancas": [
-    "perf: Muito bicho na tela pesa menos: cada pedaço de bicho desenhado refazia duas contas à toa, e agora não refaz (5% a menos de processador olhando um curral lotado)",
-    "perf: Server um pouco mais leve com bicho carregado: a procura por dragão e Wither que os mods fazem a cada tique olha só os bichos daquele tipo, não o mundo inteiro",
-    "feat: Classe nova, o Mutante: luta de mão vazia e vira a Abominação, um monstro do dobro do seu tamanho, com animação de virar e de voltar. As habilidades (arremesso, salto, rugido, terremoto, devorar e frenesi) só saem na forma, e o soco fica mais forte quanto melhor a armadura",
-    "fix: Montanha: a bigorna dos acampamentos abre de novo, e todo acampamento tem mesa de trabalho e fornalha",
-    "fix: Montanha: as fogueiras que vocês põem na subida somem quando a Águia-rainha cai",
-    "fix: Montanha: pisar no cume marca o acampamento 4, então morrer na luta não manda mais lá pro pé",
-    "feat: Montanha: depois de vencer, a corrente da tormenta no portal do cume leva quem fica agachado nela 2 segundos de volta pro Posto da base",
-    "fix: Painel de montarias: Guardar (Despawn) funciona até com a montaria solta longe",
-    "feat: Painel de montarias: botão com name tag pra renomear a montaria ali mesmo",
-    "fix: Montanha: morrer na montanha volta de verdade no último acampamento marcado (antes jogava no spawn do mundo)",
-    "fix: Selva: morrer na selva volta de verdade no último santuário aceso",
-    "feat: Rolada na queda: caindo, aperte R logo antes de tocar o chão. Rolada perfeita tira de 80% (queda baixa) a 25% (40 blocos ou mais) do dano, a boa tira metade disso, e você pousa rolando com poeira da cor do chão (dourada quando sai perfeita). Gasta uma carga da rolada e não vale com elytra, na água, no feno nem na cama"
    ]
   }
  ]
