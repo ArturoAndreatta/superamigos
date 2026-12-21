@@ -1,18 +1,40 @@
 {
- "versao": "1.54.0",
- "data": "2026-12-20",
- "arquivo": "Distant-Horizons-Arturo-1.54.0.mrpack",
- "tamanho": 7814988,
- "mods": 233,
+ "versao": "1.61.0",
+ "data": "2026-12-21",
+ "arquivo": "Distant-Horizons-Arturo-1.61.0.mrpack",
+ "tamanho": 8407837,
+ "mods": 234,
  "mb": 658,
  "mudancas": [
-  "fix: renomear montaria pelo painel aceita digitar o nome, e as teclas do painel (setas, Enter, G, R) funcionam",
-  "feat: armadura passa de 30 (até 100) e a redução do dano não trava mais em 80%: acima de 20 cada ponto ainda ajuda, cada vez menos, até perto de 90%. O dano das habilidades do Guardião continua contando a armadura só até 30",
-  "feat: /particulas abre um menu pra escolher um efeito que sai de você: cardume, vaga-lumes, pétalas, tinta, planetas, ampulheta, glitch, constelação, pegadas, runas, bolhas e cometa (de elytra vira rastro no céu), 4 cores cada",
-  "feat: a Abominação do Mutante cresceu de 3,6 pra 4,5 blocos de altura, com mais alcance no soco, no Arremesso e no Devorar",
-  "feat: chat com três estilos (Minimalista, Normal e Detalhado), trocados pelo botão no canto do campo de escrever"
+  "feat: cores no chat com os códigos & antigos (&d rosa, &l negrito, &r normal), que todo mundo vê",
+  "fix: Ceifador de Almas solta crânio de Wither em 10% das mortes, não mais 33%",
+  "fix: a Abominação do Mutante volta pra 3,6 blocos de altura, com o alcance de antes no soco, no Arremesso e no Devorar",
+  "fix: clicar nos efeitos do /particulas agora escolhe (antes o cartão acendia, mas o clique não pegava)",
+  "feat: /achar <item> acende os baús perto que têm o item, em português ou inglês",
+  "fix: o Infusor tira da barra exatamente os níveis que mostra, e completar um item aos poucos soma o mesmo que de uma vez",
+  "feat: o truco tem 12 bots sorteados, cada um com skin e jeito de jogar, em vez dos mesmos 3 de sempre",
+  "feat: roleta no cassino, mesa pra 5 no fundo do salão com /roleta, número paga 35, dúzia e coluna 2, cor, par e metade 1",
+  "feat: Selva do Rei com rumo: três entradas com portal, trilha calçada com lanterna e feixe de luz em cada santuário que falta e na cara do Rei",
+  "fix: os buracos gigantes sem saída da selva foram aterrados",
+  "feat: a selva volta a ser como era toda vez que o Rei Musgo cai: some o que foi posto e a planta colhida volta",
+  "fix: macacos de musgo não nascem mais amontoados, não fazem barulhão e não empurram mais como campo de força",
+  "fix: o gorila filhote não pisca mais, segue de perto e defende o dono",
+  "feat: Rei Musgo mais esperto: raízes que o grupo tem que cortar, virada em quem fica nas costas e cansaço que vem de errar o golpe",
+  "fix: a águia solta voa alta e afastada, com curva de ave, pousa numa árvore ou pedra perto quando você para e não teleporta mais a cada 12 blocos",
+  "fix: quem cai pescando com o jogo minimizado ou em segundo plano volta pescando, sem desistir enquanto o mundo carrega",
+  "feat: quem está AFK não precisa dormir: o resto do server deita e a noite passa sem ele"
  ],
  "anteriores": [
+  {
+   "versao": "1.54.0",
+   "mudancas": [
+    "fix: renomear montaria pelo painel aceita digitar o nome, e as teclas do painel (setas, Enter, G, R) funcionam",
+    "feat: armadura passa de 30 (até 100) e a redução do dano não trava mais em 80%: acima de 20 cada ponto ainda ajuda, cada vez menos, até perto de 90%. O dano das habilidades do Guardião continua contando a armadura só até 30",
+    "feat: /particulas abre um menu pra escolher um efeito que sai de você: cardume, vaga-lumes, pétalas, tinta, planetas, ampulheta, glitch, constelação, pegadas, runas, bolhas e cometa (de elytra vira rastro no céu), 4 cores cada",
+    "feat: a Abominação do Mutante cresceu de 3,6 pra 4,5 blocos de altura, com mais alcance no soco, no Arremesso e no Devorar",
+    "feat: chat com três estilos (Minimalista, Normal e Detalhado), trocados pelo botão no canto do campo de escrever"
+   ]
+  },
   {
    "versao": "1.51.2",
    "mudancas": [
@@ -37,12 +59,6 @@
    "versao": "1.50.2",
    "mudancas": [
     "feat: Mutante: animação de virar e de voltar refeita, com veias acendendo, corpo inchando e estouro (Classes 1.1.1)"
-   ]
-  },
-  {
-   "versao": "1.50.1",
-   "mudancas": [
-    "fix: Rolada na queda: agora você sai rolando pra frente mesmo quando a queda tira vida (antes parava no lugar)"
    ]
   }
  ]
