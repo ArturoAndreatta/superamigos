@@ -1,16 +1,23 @@
 {
- "versao": "1.68.0",
+ "versao": "1.68.1",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.68.0.mrpack",
- "tamanho": 8584832,
+ "arquivo": "Distant-Horizons-Arturo-1.68.1.mrpack",
+ "tamanho": 8588229,
  "mods": 237,
  "mb": 658,
  "mudancas": [
-  "fix: tela não treme mais: upscaler no modo Classic, sem o balanço que fazia os nomes do mapa tremerem",
-  "fix: nome do item não cresce mais na bigorna (Incomum Incomum Arco), e item já quebrado volta ao normal ao passar por ela",
-  "feat: árvore de habilidades (K) com lista de classes, a árvore só da escolhida e as habilidades do livro dela em dupla, como na Mesa de vinculação"
+  "fix: clicar na lista de classes ou na bandeira da árvore (K) não joga mais a tela pra um canto vazio",
+  "fix: com a bandeira do Brasil ligada, as habilidades do livro das classes antigas também saem em português"
  ],
  "anteriores": [
+  {
+   "versao": "1.68.0",
+   "mudancas": [
+    "fix: tela não treme mais: upscaler no modo Classic, sem o balanço que fazia os nomes do mapa tremerem",
+    "fix: nome do item não cresce mais na bigorna (Incomum Incomum Arco), e item já quebrado volta ao normal ao passar por ela",
+    "feat: árvore de habilidades (K) com lista de classes, a árvore só da escolhida e as habilidades do livro dela em dupla, como na Mesa de vinculação"
+   ]
+  },
   {
    "versao": "1.67.0",
    "mudancas": [
@@ -41,12 +48,6 @@
    "versao": "1.64.1",
    "mudancas": [
     "feat: o server põe em AFK sozinho quem fica 5 minutos sem andar nem mexer a câmera, e quem pesca parado com a pesca automática não segura mais a noite"
-   ]
-  },
-  {
-   "versao": "1.64.0",
-   "mudancas": [
-    "feat: Gorila de montaria esmaga o chão na queda do pulo: murro com os dois punhos, onda de choque que machuca e joga longe, dano pela altura da queda e câmera tremendo pra quem monta"
    ]
   }
  ]
