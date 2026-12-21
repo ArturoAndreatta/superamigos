@@ -1,14 +1,20 @@
 {
- "versao": "1.63.0",
+ "versao": "1.64.0",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.63.0.mrpack",
- "tamanho": 8457129,
+ "arquivo": "Distant-Horizons-Arturo-1.64.0.mrpack",
+ "tamanho": 8462968,
  "mods": 235,
  "mb": 658,
  "mudancas": [
-  "feat: escalada: pule de frente pra uma parede de 2 blocos e o personagem agarra a borda e sobe, com animação em primeira pessoa e pra quem está vendo"
+  "feat: Gorila de montaria esmaga o chão na queda do pulo: murro com os dois punhos, onda de choque que machuca e joga longe, dano pela altura da queda e câmera tremendo pra quem monta"
  ],
  "anteriores": [
+  {
+   "versao": "1.63.0",
+   "mudancas": [
+    "feat: escalada: pule de frente pra uma parede de 2 blocos e o personagem agarra a borda e sobe, com animação em primeira pessoa e pra quem está vendo"
+   ]
+  },
   {
    "versao": "1.62.0",
    "mudancas": [
@@ -57,13 +63,6 @@
    "mudancas": [
     "style: Dicas automáticas do chat com o [!] no lugar do ponto, sem repetir no texto",
     "fix: painel de montarias responde ao clique (lê o mouse direto) e ganha teclado: setas, Enter chama, G guarda, R renomeia"
-   ]
-  },
-  {
-   "versao": "1.51.0",
-   "mudancas": [
-    "perf: O jogo abre e entra no mundo mais rápido: os shaders ficam prontos de uma vez pra outra. A primeira abertura depois de atualizar ainda demora um pouco mais",
-    "perf: O launcher adianta a leitura dos arquivos do jogo enquanto espera você clicar em Jogar"
    ]
   }
  ]
