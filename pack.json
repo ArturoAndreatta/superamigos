@@ -1,14 +1,28 @@
 {
- "versao": "1.64.3",
+ "versao": "1.67.0",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.64.3.mrpack",
- "tamanho": 8463028,
- "mods": 235,
+ "arquivo": "Distant-Horizons-Arturo-1.67.0.mrpack",
+ "tamanho": 8556164,
+ "mods": 236,
  "mb": 658,
  "mudancas": [
-  "fix: escalada: as mãos apoiam de verdade no alto da borda e empurram o corpo pra cima, em primeira pessoa e pra quem vê (antes ficavam erguidas no ar no meio da subida), e a câmera olha pras mãos"
+  "feat: escalada: pulo comprido que ficou curto agarra a borda caindo, até 2 s depois do pulo, com a borda no alcance da mão (abaixo de onde pulou, só andando pra frente)",
+  "fix: escalada chegando de viés numa parede de 2 agarra e sobe reto pra parede (antes não subia com morro do lado)",
+  "fix: escalada só em parede de 2: degrau de 1 (mesmo com outro mais alto atrás) e bloco com laje ficam pro pulo normal",
+  "fix: upscaler (GGTU) ligado de novo pra todo mundo: estava desligado sem querer desde a 1.8.0 e o shader pesava bem mais. Shift+F8 desliga, Alt+F8 compara",
+  "fix: bônus do Tiered no item aparecem como +10% em vez de %s %s %s (a tradução em português do mod vinha quebrada)",
+  "feat: perfil gráfico nas Opções (luneta ao lado de Vídeo): Recomendado acha sozinho o melhor pro seu PC medindo o FPS enquanto você joga, Performance deixa mais leve e Qualidade mais bonito. Cada um muda junto o shader, a resolução e o horizonte",
+  "feat: partículas refeitas: 18 efeitos que reagem ao pulo, à queda, ao golpe, ao agachar e à corrida, e mexem nos blocos em volta (tinta que gruda e escorre, vinha que sobe parede, chuva que bate no chão, raio pro ferro e cobre). Novos: Nuvenzinha, Desenho animado, Raízes, Partitura, Origami e Elétrico; Ampulheta virou Rebobinar e Tinta virou Pincel",
+  "feat: gorila e águia fazem graça à toa do seu lado (coça, boceja, senta, espirra, alisa a pena, espreguiça, pirueta no ar), piscam e mudam de cara, e largam tudo na hora quando aparece briga",
+  "feat: montarias dançam com jukebox tocando e quando você dança no emote (X)"
  ],
  "anteriores": [
+  {
+   "versao": "1.64.3",
+   "mudancas": [
+    "fix: escalada: as mãos apoiam de verdade no alto da borda e empurram o corpo pra cima, em primeira pessoa e pra quem vê (antes ficavam erguidas no ar no meio da subida), e a câmera olha pras mãos"
+   ]
+  },
   {
    "versao": "1.64.2",
    "mudancas": [
@@ -31,17 +45,6 @@
    "versao": "1.63.0",
    "mudancas": [
     "feat: escalada: pule de frente pra uma parede de 2 blocos e o personagem agarra a borda e sobe, com animação em primeira pessoa e pra quem está vendo"
-   ]
-  },
-  {
-   "versao": "1.62.0",
-   "mudancas": [
-    "feat: a selva tem uma entrada só, no sudeste, com portal grande e estrada calçada até a cara do Rei, e placa na trilha de cada santuário",
-    "feat: a arena do Rei Musgo ficou cercada por um paredão: só se entra pela boca",
-    "feat: quando o Rei Musgo volta pro trono, a selva acorda de novo: os santuários se apagam e é tudo outra vez",
-    "fix: dá pra subir até o santuário da árvore-mãe (o piso do terraço virava teto no fim da rampa)",
-    "fix: o gorila anda do seu lado no seu passo, vira aos poucos e não aparece do nada perto de você",
-    "fix: chamar uma montaria pelo painel logo depois de descer dela acha o chão embaixo de você"
    ]
   }
  ]
