@@ -1,14 +1,20 @@
 {
- "versao": "1.64.0",
+ "versao": "1.64.1",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.64.0.mrpack",
+ "arquivo": "Distant-Horizons-Arturo-1.64.1.mrpack",
  "tamanho": 8462968,
  "mods": 235,
  "mb": 658,
  "mudancas": [
-  "feat: Gorila de montaria esmaga o chão na queda do pulo: murro com os dois punhos, onda de choque que machuca e joga longe, dano pela altura da queda e câmera tremendo pra quem monta"
+  "feat: o server põe em AFK sozinho quem fica 5 minutos sem andar nem mexer a câmera, e quem pesca parado com a pesca automática não segura mais a noite"
  ],
  "anteriores": [
+  {
+   "versao": "1.64.0",
+   "mudancas": [
+    "feat: Gorila de montaria esmaga o chão na queda do pulo: murro com os dois punhos, onda de choque que machuca e joga longe, dano pela altura da queda e câmera tremendo pra quem monta"
+   ]
+  },
   {
    "versao": "1.63.0",
    "mudancas": [
@@ -56,13 +62,6 @@
     "feat: /particulas abre um menu pra escolher um efeito que sai de você: cardume, vaga-lumes, pétalas, tinta, planetas, ampulheta, glitch, constelação, pegadas, runas, bolhas e cometa (de elytra vira rastro no céu), 4 cores cada",
     "feat: a Abominação do Mutante cresceu de 3,6 pra 4,5 blocos de altura, com mais alcance no soco, no Arremesso e no Devorar",
     "feat: chat com três estilos (Minimalista, Normal e Detalhado), trocados pelo botão no canto do campo de escrever"
-   ]
-  },
-  {
-   "versao": "1.51.2",
-   "mudancas": [
-    "style: Dicas automáticas do chat com o [!] no lugar do ponto, sem repetir no texto",
-    "fix: painel de montarias responde ao clique (lê o mouse direto) e ganha teclado: setas, Enter chama, G guarda, R renomeia"
    ]
   }
  ]
