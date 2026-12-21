@@ -45,7 +45,7 @@ const nomeB=id=>(X.biomas[id]&&X.biomas[id].n)||bonito(id);
 const nomeN=id=>(X.encantos[id]&&X.encantos[id].n)||bonito(id);
 const caminho=id=>id.replace(":","/");
 const url={item:id=>BASE+"item/"+caminho(id),criatura:id=>BASE+"criatura/"+caminho(id),estrutura:id=>BASE+"estrutura/"+caminho(id),bioma:id=>BASE+"bioma/"+caminho(id),
- encanto:id=>BASE+"encantamento/"+caminho(id),mecanica:id=>BASE+"mecanica/"+id,mod:ns=>BASE+"mod/"+ns,cat:c=>c==="comparador"?BASE+"armaduras":BASE+"categoria/"+c};
+ encanto:id=>BASE+"encantamento/"+caminho(id),mecanica:id=>BASE+"mecanica/"+id,mod:ns=>BASE+"mod/"+ns,cat:c=>c==="comparador"?BASE+"armaduras":c==="qualidades"?BASE+"qualidades":BASE+"categoria/"+c};
 const temItem=id=>!!(D.items[id]||D.names[id]||X.itensExtra[id]);
 
 /* chip: link com ícone, pra qualquer tipo de página */
@@ -80,6 +80,7 @@ function montaCategorias(){
   itens:{t:"Todos os itens do pack",ic:"minecraft:chest",d:"Itens e blocos que os mods trazem. Item do Minecraft normal tem página quando aparece em alguma receita ou saque.",l:()=>Object.keys(D.items).map(i=>["item",i])},
   tool:{t:"Ferramentas e armas",ic:"minecraft:diamond_sword",l:()=>it("tool").map(i=>["item",i])},
   comparador:{t:"Comparador de armaduras",ic:"armory_rpgs:destroyer_armor_chest",l:()=>[]},
+  qualidades:{t:"Qualidades dos itens",ic:"minecraft:anvil",l:()=>[]},
   arm:{t:"Armaduras",ic:"minecraft:iron_chestplate",d:"Cada peça que os mods trazem. Pra ver conjuntos lado a lado, abra o comparador.",l:()=>it("arm").map(i=>["item",i])},
   food:{t:"Comida",ic:"farmersdelight:beef_stew",l:()=>it("food").map(i=>["item",i])},
   item:{t:"Itens",ic:"explorerscompass:explorerscompass",l:()=>it("item").map(i=>["item",i])},
@@ -122,7 +123,7 @@ function montaIndice(){
  for(const[id,v]of Object.entries(X.biomas))add("bioma",id,v.n,v.e,"bioma "+DIMN[v.d],2);
  for(const[id,v]of Object.entries(X.encantos))add("encanto",id,v.n,v.e,"encantamento "+v.x,3);
  for(const m of Object.values(MEC))add("mecanica",m.id,m.t,"",m.capN+" "+puro(m.x+" "+m.como+" "+m.aviso),4);
- for(const[k,c]of Object.entries(CATS))add("cat",k,c.t,"",k==="comparador"?"comparar armadura conjunto set":"categoria lista",k==="comparador"?4:3);
+ for(const[k,c]of Object.entries(CATS))add("cat",k,c.t,"",k==="comparador"?"comparar armadura conjunto set":k==="qualidades"?"qualidade raridade tier tiered reforja reforge comum incomum raro epico legendario unico common uncommon rare epic legendary unique":"categoria lista",k==="comparador"||k==="qualidades"?4:3);
  for(const ns of listaMods())add("mod",ns,modDe(ns),ns,"mod",2)}
 /* distância de edição com teto: só precisa saber se é <= max */
 function perto(a,b,max){if(Math.abs(a.length-b.length)>max)return false;let ant2=null,ant=Array.from({length:b.length+1},(_,i)=>i);
@@ -147,7 +148,7 @@ const TIPO={item:"Item",criatura:"Criatura",estrutura:"Estrutura",bioma:"Bioma",
 const hrefDe=o=>o.t==="cat"?url.cat(o.id):o.t==="mod"?url.mod(o.id):url[o.t](o.id);
 const icMod=ns=>{const c=ICMOD[ns];if(c)return c;const i=Object.keys(D.items).find(i=>i.startsWith(ns+":")&&D.icons[i]!==undefined);if(i)return i;const b=CRIS().find(i=>i.startsWith(ns+":"));return b?"c:"+b:null};
 const icDe=(o,z)=>o.t==="item"?ic(o.id,z):o.t==="criatura"?icC(o.id,z):o.t==="encanto"?ic("minecraft:enchanted_book",z):o.t==="mecanica"?ic(MEC[o.id].ic,z):o.t==="cat"?ic(CATS[o.id].ic,z):o.t==="estrutura"?`<i class="ic sim" style="--z:${z}px">${sv("casa")}</i>`:o.t==="bioma"?`<i class="ic sim" style="--z:${z}px">${sv("folha")}</i>`:o.t==="mod"&&icMod(o.id)?ic(icMod(o.id),z):`<i class="ic sim" style="--z:${z}px">${sv(o.t==="mod"&&Object.keys(X.estruturas).some(e=>e.startsWith(o.id+":"))?"casa":"dado")}</i>`;
-const subDe=o=>o.t==="item"?(CATN[catDe(o.id)]||"Item")+" · "+modDe(o.id.split(":")[0]):o.t==="criatura"?(CHEFES.some(c=>c[0]===o.id)?"Chefe":"Criatura")+" · "+modDe(o.id.split(":")[0]):o.t==="mecanica"?"Mecânica · "+MEC[o.id].capN:o.t==="estrutura"?"Estrutura · "+(X.estruturas[o.id].d.map(d=>DIMN[d]).join(", ")):o.t==="bioma"?"Bioma · "+DIMN[X.biomas[o.id].d]:o.id==="comparador"?"Ferramenta da wiki":TIPO[o.t];
+const subDe=o=>o.t==="item"?(CATN[catDe(o.id)]||"Item")+" · "+modDe(o.id.split(":")[0]):o.t==="criatura"?(CHEFES.some(c=>c[0]===o.id)?"Chefe":"Criatura")+" · "+modDe(o.id.split(":")[0]):o.t==="mecanica"?"Mecânica · "+MEC[o.id].capN:o.t==="estrutura"?"Estrutura · "+(X.estruturas[o.id].d.map(d=>DIMN[d]).join(", ")):o.t==="bioma"?"Bioma · "+DIMN[X.biomas[o.id].d]:o.id==="comparador"||o.id==="qualidades"?"Ferramenta da wiki":TIPO[o.t];
 
 /* caixa de sugestões, usada no topo e na página inicial */
 function ligaBusca(form){
@@ -379,7 +380,7 @@ function pCategoria(c){
   const sub=t==="item"?modDe(id.split(":")[0]):t==="criatura"?modDe(id.split(":")[0]):t==="estrutura"?X.estruturas[id].e:t==="bioma"?DIMN[X.biomas[id].d]:t==="encanto"?"Até "+(ROMANO[X.encantos[id].max]||X.encantos[id].max):t==="mecanica"?MEC[id].capN:t==="mod"?"":"";
   return`<a class="card" href="${hrefDe(o)}" data-f="${esc(norm(o.n+" "+sub+" "+(t==="item"?enItem(id):t==="criatura"?X.criaturas[id].e:"")))}">${icDe(o,32)}<span><b>${esc(o.n)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span></a>`};
  const ord=l.map(x=>[x,card(x)]).sort((a,b)=>a[1].replace(/<[^>]+>/g,"").localeCompare(b[1].replace(/<[^>]+>/g,""),"pt-BR")).map(x=>x[1]);
- return`${migalha(c.startsWith("cap-")?[[url.cat("mecanicas"),"Mecânicas"],[null,C.t]]:[[null,C.t]])}<header class="titulo"><h1>${esc(C.t)}</h1>${C.d?`<p class="sub">${esc(C.d)}</p>`:""}</header>${c==="arm"?`<p class="atalho-comp"><a class="botao" href="${url.cat("comparador")}">${ic("armory_rpgs:destroyer_armor_chest",24)}Abrir o comparador de armaduras</a></p>`:""}<div class="filtro"><input type="search" id="filtro" placeholder="Filtrar ${fmt(l.length)} ${l.length>1?"páginas":"página"}" aria-label="Filtrar a lista" autocomplete="off"><span id="conta" role="status"></span></div><div class="cards" id="cards">${ord.join("")}</div>`}
+ return`${migalha(c.startsWith("cap-")?[[url.cat("mecanicas"),"Mecânicas"],[null,C.t]]:[[null,C.t]])}<header class="titulo"><h1>${esc(C.t)}</h1>${C.d?`<p class="sub">${esc(C.d)}</p>`:""}</header>${c==="arm"?`<p class="atalho-comp"><a class="botao" href="${url.cat("comparador")}">${ic("armory_rpgs:destroyer_armor_chest",24)}Abrir o comparador de armaduras</a></p>`:""}${c==="arm"||c==="tool"?`<p class="atalho-comp"><a class="botao" href="${url.cat("qualidades")}${c==="arm"?"?tipo=all_armor":""}">${ic("minecraft:anvil",24)}Qualidades: de Comum a Único</a></p>`:""}<div class="filtro"><input type="search" id="filtro" placeholder="Filtrar ${fmt(l.length)} ${l.length>1?"páginas":"página"}" aria-label="Filtrar a lista" autocomplete="off"><span id="conta" role="status"></span></div><div class="cards" id="cards">${ord.join("")}</div>`}
 function pProprios(){return`${migalha([[null,"Feitos pro pack"]])}<header class="titulo"><h1>Feitos pro pack</h1><p class="sub">Mods escritos só pra este pack, pra deixar o jogo com os amigos melhor.</p></header><div class="cards largos">${PROPRIOS.map(p=>`<article class="card texto"><header>${ic(p[3],44)}<b>${esc(p[0])}</b></header><p>${esc(p[1])}</p><div class="chips">${p[2].map(x=>{const[t,i]=ref(x);return chip(t,i)}).join("")}</div></article>`).join("")}</div>`}
 
 function pBusca(q){const r=busca(q,80);
@@ -395,6 +396,7 @@ function pInicio(){
  <section class="passos"><div class="cabecalho"><h2>Primeiros passos pra quem só jogou o Minecraft normal</h2><p>As dez coisas que mais mudam. Leia antes de sair explorando.</p></div><ol>${PASSOS.map((p,k)=>`<li><span class="n">${k+1}</span><div><h3>${esc(p[0])}</h3><p>${texto(p[1])}</p><div class="chips">${p[2].map(lk).join("")}</div></div></li>`).join("")}</ol></section>
  <section class="portais"><h2>Por assunto</h2><div class="grade-p">${PORTAIS.map(p=>`<article class="portal"><header>${ic(p[2],40)}<div><h3>${esc(p[1])}</h3><p>${esc(p[3])}</p></div></header><div class="chips">${p[4].map(lk).join("")}</div></article>`).join("")}</div></section>
  <a class="convite" href="${url.cat("comparador")}"><span class="convite-i">${["armory_rpgs:destroyer_armor_head","armory_rpgs:destroyer_armor_chest","armory_rpgs:destroyer_armor_legs","armory_rpgs:destroyer_armor_feet"].map(i=>ic(i,52)).join("")}</span><span class="convite-t"><b>Comparador de armaduras</b><small>${Object.keys(W.cj).length} conjuntos e peças lado a lado: proteção, durabilidade, atributos e o que cada conjunto completo dá.</small></span>${sv("seta")}</a>
+ <a class="convite q-conv" href="${url.cat("qualidades")}"><span class="convite-i">${RAR.slice(0,4).map(([,n,c])=>`<i class="q-gema" style="--q:${c}" title="${n}"></i>`).join("")}</span><span class="convite-t"><b>Qualidades dos itens</b><small>Todas as qualidades, de Comum a Único, com o que cada uma muda e a chance de sair ao nascer e na reforja.</small></span>${sv("seta")}</a>
  <section class="faixa">${destC?`<article class="destaque"><p class="sobre">Chefe do dia</p><a href="${url.criatura(dest)}" class="dest-l">${icC(dest,72)}<span><b>${esc(nomeC(dest))}</b><small>${esc(modDe(dest.split(":")[0]))}</small></span></a>${CRI[dest]?`<p>${puro(CRI[dest][0])}</p>`:destC.x?`<p>${esc(destC.x[0])}</p>`:""}</article>`:""}
  <article class="destaque"><p class="sobre">Feitos pro pack</p><p>Arena, eco de quem morreu, chat novo e mais: coisas que só existem aqui.</p><div class="chips">${chip("cat","proprios","Ver os mods feitos pro pack")}</div></article>
  <article class="destaque"><p class="sobre">Sem ideia do que procurar?</p><p>Abra uma página qualquer e descubra alguma coisa nova.</p><a class="botao" href="${BASE}aleatoria" data-aleatoria>${sv("dado")} Página aleatória</a></article></section>`}
@@ -480,6 +482,46 @@ function ligaArmaduras(){
  $("#af-q").oninput=e=>{AC.q=e.target.value;lista();grava()};$("#af-o").onchange=e=>{AC.o=e.target.value;lista();grava()};
  lista();comp()}
 
+/* ---------------------------------------------------------------- qualidades do Tiered (X.qualidades, de tools/wiki_dados.py)
+   Sorteio igual ao do mod (ModifierUtils.getRandomAttributeIDFor): ao nascer (craft, baú, aldeão, bicho) só entra peso maior
+   que 0, então Único nunca sai; na reforja todo peso ganha +1 (o Único fica com 1) e os maiores que metade do maior perdem 10%
+   (reforgeModifier 0.9). Com jogador, os pesos acima de um terço do maior perdem 2% por ponto de Sorte. Conta em float, igual ao Java */
+const RAR=[["unique","Único","#e35fe0"],["legendary","Legendário","#e8a317"],["epic","Épico","#a23fc4"],["rare","Raro","#4b6fe8"],["uncommon","Incomum","#2e9b3e"],["common","Comum","#8d9590"]];
+const QG=[["melee_weapons","Espadas","minecraft:diamond_sword","Vale na mão principal."],["all_armor","Armaduras","minecraft:diamond_chestplate","Vale por peça: com as 4 peças, os números somam 4 vezes."],["ranged_weapons","Arcos e bestas","minecraft:bow","Vale na mão principal ou na segunda mão."],["all_tools","Ferramentas","minecraft:diamond_pickaxe","Machado, picareta, pá e enxada. Vale na mão principal."],["shields","Escudos","minecraft:shield","Vale na mão principal ou na segunda mão."],["elytra","Elytra","minecraft:elytra","Vale vestida no peito."],["fishing_rod","Vara de pesca","minecraft:fishing_rod","Vale na mão principal ou na segunda mão."]];
+const QATR={durable:"Durabilidade",crit_chance:"Chance de crítico",luck:"Sorte",block_interaction_range:"Alcance pra quebrar e pôr bloco",entity_interaction_range:"Alcance de ataque",dig_speed:"Velocidade de mineração",range_attack_damage:"Dano à distância"};
+const qNome=t=>QATR[t]||ATR[t]||bonito(t);
+const qValor=(t,op,v)=>(v>0?"+":"")+(op?n1(v*100)+"%":n1(v)+(t==="max_health"?` (${n1(Math.abs(v)/2)} coraç${Math.abs(v)===2?"ão":"ões"})`:t.endsWith("interaction_range")?" bloco"+(Math.abs(v)>=2?"s":""):""));
+const F=Math.fround;
+function qChances(g,sorte,reforja){
+ const l=X.qualidades[g].q.filter(x=>reforja||x.w>0),w=l.map(x=>reforja?Math.max(1,x.w+1):x.w);
+ if(reforja&&w.length>2){const m=Math.max(...w);for(let i=0;i<w.length;i++)if(w[i]>Math.trunc(m/2))w[i]=Math.max(1,Math.trunc(F(w[i]*F(.9))))}
+ {const m=Math.max(...w),f=Math.max(0,F(1-F(F(.02)*sorte)));for(let i=0;i<w.length;i++)if(w[i]>Math.trunc(m/3))w[i]=Math.max(1,Math.trunc(F(w[i]*f)))}
+ const tot=w.reduce((a,b)=>a+b,0),out={};l.forEach((x,i)=>out[x.id]=tot>0?w[i]/tot:1/l.length);return out}
+const qPorc=c=>!c?"nunca":(c*100>=10?n1(Math.round(c*1000)/10):(Math.round(c*10000)/100).toLocaleString("pt-BR"))+"%";
+let QC={g:"melee_weapons",s:0};
+function pQualidades(q){
+ QC={g:X.qualidades[q.get("tipo")]?q.get("tipo"):"melee_weapons",s:Math.max(-10,Math.min(30,parseInt(q.get("sorte"))||0))};
+ return`${migalha([[null,"Qualidades dos itens"]])}<header class="titulo com-ic"><span class="ic-topo" aria-hidden="true">${ic("minecraft:anvil",44)}</span><h1>Qualidades dos itens</h1><p class="sub">Arma, armadura, ferramenta, escudo, elytra e vara nascem com uma qualidade sorteada, de Comum a Único. Aqui estão todas, com o que cada uma muda e a chance de sair.</p></header>
+ <div class="q-como"><div><b>Ao nascer</b><p>Item feito na bancada, achado em baú, comprado de aldeão ou largado por bicho já vem com qualidade, de Comum a Legendário. <strong>Único nunca sai assim.</strong></p></div>
+ <div><b>Na reforja</b><p>Na bigorna (ou na melhoria de bigorna da mochila), aba de reforja: o item, um ${chip("item","minecraft:amethyst_shard")} e o material que a tela pede. Sorteia de novo, e só aqui sai o <strong>Único</strong>. Depois que vira Único, a reforja trava pra você não perder.</p></div>
+ <div><b>Sorte ajuda</b><p>Cada ponto do atributo Sorte tira 2% do peso das qualidades mais comuns, e as raras ficam um pouco mais fáceis. Mexa na Sorte abaixo pra ver a conta.</p></div></div>
+ <div class="q-barra"><div class="seg" role="group" aria-label="Tipo de item">${QG.map(([g,t,i])=>`<button type="button" data-qg="${g}" aria-pressed="${g===QC.g}">${ic(i,22)}${t}</button>`).join("")}</div>
+ <label class="q-sorte">Sorte <input type="range" id="q-s" min="-10" max="30" step="1" value="${QC.s}"><output id="q-sv">${QC.s}</output></label></div>
+ <div id="q-l" aria-live="polite"></div>`}
+function listaQ(){
+ const g=QC.g,G=QG.find(x=>x[0]===g),qs=X.qualidades[g].q,cn=qChances(g,QC.s,false),cr=qChances(g,QC.s,true);
+ const soma=(c,r)=>qs.filter(x=>x.r===r).reduce((a,x)=>a+(c[x.id]||0),0);
+ const tab=`<div class="q-tab"><table><thead><tr><th scope="col">Qualidade</th><th scope="col">Ao nascer</th><th scope="col">Na reforja</th></tr></thead><tbody>${RAR.filter(r=>qs.some(x=>x.r===r[0])).map(([r,n,c])=>`<tr style="--q:${c}"><th scope="row"><i class="q-pt"></i>${n}</th><td>${qPorc(soma(cn,r))}</td><td>${qPorc(soma(cr,r))}</td></tr>`).join("")}</tbody></table><p class="nota-r">${esc(G[3])}${QC.s?` Conta feita com Sorte ${QC.s}.`:""}</p></div>`;
+ return tab+RAR.map(([r,n,c])=>{const l=qs.filter(x=>x.r===r);if(!l.length)return"";
+  return`<section class="q-rar" style="--q:${c}"><h2><i class="q-pt"></i>${n}<small>${l.length} ${l.length>1?"variações":"variação"}</small></h2><div class="q-cards">${l.map((x,k)=>`<article class="q-card"><header><b>${n} ${ROMANO[k+1]}</b><span title="Chance dessa variação a cada reforja">${qPorc(cr[x.id])} na reforja</span></header><ul>${x.a.slice().sort((a,b)=>(b[2]>0)-(a[2]>0)).map(([t,op,v])=>`<li class="${v>0?"bom":"ruim"}"><b>${qValor(t,op,v)}</b> ${esc(qNome(t).toLowerCase())}</li>`).join("")}</ul></article>`).join("")}</div></section>`}).join("")}
+function ligaQualidades(){
+ const l=$("#q-l");if(!l)return;
+ const grava=()=>{const u=new URLSearchParams();if(QC.g!=="melee_weapons")u.set("tipo",QC.g);if(QC.s)u.set("sorte",QC.s);const s=u.toString();history.replaceState(null,"",BASE+"qualidades"+(s?"?"+s:""))};
+ const desenha=anima=>{l.innerHTML=listaQ();if(anima&&!calmo){l.classList.remove("abrindo");void l.offsetWidth;l.classList.add("abrindo")}};
+ main.onclick=e=>{const b=e.target.closest("[data-qg]");if(!b)return;QC.g=b.dataset.qg;$$("[data-qg]",main).forEach(x=>x.setAttribute("aria-pressed",x===b));desenha(true);grava()};
+ $("#q-s").oninput=e=>{QC.s=+e.target.value;$("#q-sv").textContent=QC.s;desenha(false);grava()};
+ desenha(false)}
+
 /* ---------------------------------------------------------------- rotas */
 function rota(caminho=onde()[0],pergunta=onde()[1]){
  const p=rel(decodeURIComponent(caminho)).replace(/^#?\/wiki\/?/,"").replace(/\/$/,""),q=new URLSearchParams(pergunta);
@@ -496,6 +538,7 @@ function rota(caminho=onde()[0],pergunta=onde()[1]){
   else if(tipo==="mod"){h=pMod(r[0]);t=modDe(r[0])}
   else if(tipo==="categoria"){h=pCategoria(r[0]);t=(CATS[r[0]]||{t:"Feitos pro pack"}).t;ativo=r[0]}
   else if(tipo==="armaduras"){h=pArmaduras(q);t="Comparador de armaduras"}
+  else if(tipo==="qualidades"&&X.qualidades){h=pQualidades(q);t="Qualidades dos itens"}
   else if(tipo==="busca"){h=pBusca(q.get("q")||"");t="Busca"}
   else if(tipo==="aleatoria"){const o=IDX.filter(x=>x.p>=2)[Math.floor(Math.random()*IDX.length)%IDX.filter(x=>x.p>=2).length];history.replaceState(null,"",hrefDe(o));return rota(hrefDe(o),"")}
   else h=pNada();
@@ -524,7 +567,7 @@ let giro=null;
 function ligaPagina(){
  for(const f of $$("form.busca",main))ligaBusca(f);
  const fi=$("#filtro");if(fi){const cards=$$("#cards .card"),conta=$("#conta");const f=()=>{const q=palavras(norm(fi.value));let n=0;for(const c of cards){const ok=q.every(t=>c.dataset.f.includes(t));c.hidden=!ok;if(ok)n++}conta.textContent=q.length?`${n} de ${cards.length}`:""};fi.addEventListener("input",f)}
- ligaArmaduras();
+ ligaArmaduras();ligaQualidades();
  clearInterval(giro);let k=0;giro=setInterval(()=>{k++;for(const s of $$(".slot[data-v]",main)){if(s.matches(":hover,:focus-visible"))continue;const v=JSON.parse(s.dataset.v),id=v[k%v.length],q=$(".qt",s);s.href=url.item(id);s.dataset.dica=id;s.innerHTML=ic(id,s.classList.contains("grande")?44:34)+(q?q.outerHTML:"")}},1400);
  for(const d of $$("details.bau",main)){const s=$("summary",d);s.addEventListener("click",e=>{if(calmo)return;e.preventDefault();if(d.open){d.classList.add("fechando");setTimeout(()=>{d.open=false;d.classList.remove("fechando")},180)}else{d.open=true}})}}
 
