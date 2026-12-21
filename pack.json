@@ -1,14 +1,20 @@
 {
- "versao": "1.64.2",
+ "versao": "1.64.3",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.64.2.mrpack",
- "tamanho": 8462967,
+ "arquivo": "Distant-Horizons-Arturo-1.64.3.mrpack",
+ "tamanho": 8463028,
  "mods": 235,
  "mb": 658,
  "mudancas": [
-  "fix: mira com cajado e varinha aparece de verdade (a config estava com aspas que o Dynamic Crosshair não lia)"
+  "fix: escalada: as mãos apoiam de verdade no alto da borda e empurram o corpo pra cima, em primeira pessoa e pra quem vê (antes ficavam erguidas no ar no meio da subida), e a câmera olha pras mãos"
  ],
  "anteriores": [
+  {
+   "versao": "1.64.2",
+   "mudancas": [
+    "fix: mira com cajado e varinha aparece de verdade (a config estava com aspas que o Dynamic Crosshair não lia)"
+   ]
+  },
   {
    "versao": "1.64.1",
    "mudancas": [
@@ -36,28 +42,6 @@
     "fix: dá pra subir até o santuário da árvore-mãe (o piso do terraço virava teto no fim da rampa)",
     "fix: o gorila anda do seu lado no seu passo, vira aos poucos e não aparece do nada perto de você",
     "fix: chamar uma montaria pelo painel logo depois de descer dela acha o chão embaixo de você"
-   ]
-  },
-  {
-   "versao": "1.61.0",
-   "mudancas": [
-    "feat: cores no chat com os códigos & antigos (&d rosa, &l negrito, &r normal), que todo mundo vê",
-    "fix: Ceifador de Almas solta crânio de Wither em 10% das mortes, não mais 33%",
-    "fix: a Abominação do Mutante volta pra 3,6 blocos de altura, com o alcance de antes no soco, no Arremesso e no Devorar",
-    "fix: clicar nos efeitos do /particulas agora escolhe (antes o cartão acendia, mas o clique não pegava)",
-    "feat: /achar <item> acende os baús perto que têm o item, em português ou inglês",
-    "fix: o Infusor tira da barra exatamente os níveis que mostra, e completar um item aos poucos soma o mesmo que de uma vez",
-    "feat: o truco tem 12 bots sorteados, cada um com skin e jeito de jogar, em vez dos mesmos 3 de sempre",
-    "feat: roleta no cassino, mesa pra 5 no fundo do salão com /roleta, número paga 35, dúzia e coluna 2, cor, par e metade 1",
-    "feat: Selva do Rei com rumo: três entradas com portal, trilha calçada com lanterna e feixe de luz em cada santuário que falta e na cara do Rei",
-    "fix: os buracos gigantes sem saída da selva foram aterrados",
-    "feat: a selva volta a ser como era toda vez que o Rei Musgo cai: some o que foi posto e a planta colhida volta",
-    "fix: macacos de musgo não nascem mais amontoados, não fazem barulhão e não empurram mais como campo de força",
-    "fix: o gorila filhote não pisca mais, segue de perto e defende o dono",
-    "feat: Rei Musgo mais esperto: raízes que o grupo tem que cortar, virada em quem fica nas costas e cansaço que vem de errar o golpe",
-    "fix: a águia solta voa alta e afastada, com curva de ave, pousa numa árvore ou pedra perto quando você para e não teleporta mais a cada 12 blocos",
-    "fix: quem cai pescando com o jogo minimizado ou em segundo plano volta pescando, sem desistir enquanto o mundo carrega",
-    "feat: quem está AFK não precisa dormir: o resto do server deita e a noite passa sem ele"
    ]
   }
  ]
