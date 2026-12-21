@@ -1,14 +1,20 @@
 {
- "versao": "1.64.1",
+ "versao": "1.64.2",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.64.1.mrpack",
- "tamanho": 8462968,
+ "arquivo": "Distant-Horizons-Arturo-1.64.2.mrpack",
+ "tamanho": 8462967,
  "mods": 235,
  "mb": 658,
  "mudancas": [
-  "feat: o server põe em AFK sozinho quem fica 5 minutos sem andar nem mexer a câmera, e quem pesca parado com a pesca automática não segura mais a noite"
+  "fix: mira com cajado e varinha aparece de verdade (a config estava com aspas que o Dynamic Crosshair não lia)"
  ],
  "anteriores": [
+  {
+   "versao": "1.64.1",
+   "mudancas": [
+    "feat: o server põe em AFK sozinho quem fica 5 minutos sem andar nem mexer a câmera, e quem pesca parado com a pesca automática não segura mais a noite"
+   ]
+  },
   {
    "versao": "1.64.0",
    "mudancas": [
@@ -52,16 +58,6 @@
     "fix: a águia solta voa alta e afastada, com curva de ave, pousa numa árvore ou pedra perto quando você para e não teleporta mais a cada 12 blocos",
     "fix: quem cai pescando com o jogo minimizado ou em segundo plano volta pescando, sem desistir enquanto o mundo carrega",
     "feat: quem está AFK não precisa dormir: o resto do server deita e a noite passa sem ele"
-   ]
-  },
-  {
-   "versao": "1.54.0",
-   "mudancas": [
-    "fix: renomear montaria pelo painel aceita digitar o nome, e as teclas do painel (setas, Enter, G, R) funcionam",
-    "feat: armadura passa de 30 (até 100) e a redução do dano não trava mais em 80%: acima de 20 cada ponto ainda ajuda, cada vez menos, até perto de 90%. O dano das habilidades do Guardião continua contando a armadura só até 30",
-    "feat: /particulas abre um menu pra escolher um efeito que sai de você: cardume, vaga-lumes, pétalas, tinta, planetas, ampulheta, glitch, constelação, pegadas, runas, bolhas e cometa (de elytra vira rastro no céu), 4 cores cada",
-    "feat: a Abominação do Mutante cresceu de 3,6 pra 4,5 blocos de altura, com mais alcance no soco, no Arremesso e no Devorar",
-    "feat: chat com três estilos (Minimalista, Normal e Detalhado), trocados pelo botão no canto do campo de escrever"
    ]
   }
  ]
