@@ -1,15 +1,22 @@
 {
- "versao": "1.68.1",
+ "versao": "1.68.2",
  "data": "2026-12-21",
- "arquivo": "Distant-Horizons-Arturo-1.68.1.mrpack",
- "tamanho": 8588229,
+ "arquivo": "Distant-Horizons-Arturo-1.68.2.mrpack",
+ "tamanho": 8588663,
  "mods": 237,
  "mb": 658,
  "mudancas": [
-  "fix: clicar na lista de classes ou na bandeira da árvore (K) não joga mais a tela pra um canto vazio",
-  "fix: com a bandeira do Brasil ligada, as habilidades do livro das classes antigas também saem em português"
+  "style: aviso de reinício do server em vermelho, com ícone vermelho no chat e sino no lugar do título",
+  "fix: ao atualizar o server, a versão nova sai antes de ele abrir e quem volta sozinho atualiza antes de entrar"
  ],
  "anteriores": [
+  {
+   "versao": "1.68.1",
+   "mudancas": [
+    "fix: clicar na lista de classes ou na bandeira da árvore (K) não joga mais a tela pra um canto vazio",
+    "fix: com a bandeira do Brasil ligada, as habilidades do livro das classes antigas também saem em português"
+   ]
+  },
   {
    "versao": "1.68.0",
    "mudancas": [
@@ -42,12 +49,6 @@
    "versao": "1.64.2",
    "mudancas": [
     "fix: mira com cajado e varinha aparece de verdade (a config estava com aspas que o Dynamic Crosshair não lia)"
-   ]
-  },
-  {
-   "versao": "1.64.1",
-   "mudancas": [
-    "feat: o server põe em AFK sozinho quem fica 5 minutos sem andar nem mexer a câmera, e quem pesca parado com a pesca automática não segura mais a noite"
    ]
   }
  ]
