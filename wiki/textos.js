@@ -30,7 +30,7 @@ const CHEFES=[
 ["adventurez:blackstone_golem","chefes-0",600],["adventurez:the_eye","chefes-1",800],["adventurez:void_shadow","chefes-2",1000],
 ["alexsmobs:void_worm","chefes-4"],["alexsmobs:warped_mosco","chefes-5"],["alexsmobs:farseer","chefes-6"],["friendsandfoes:wildfire","chefes-7"],
 ["graveyard:lich","chefes-8"],["minecraft:ender_dragon","chefes-9"],["adventurez:piglin_beast","chefes-10"],["adventurez:summoner","chefes-11"],
-["minecraft:wither","chefes-13",600],["minecraft:warden","perigo-3"],["minecraft:elder_guardian",null],
+["minecraft:wither","chefes-13",1200],["minecraft:warden","perigo-3"],["minecraft:elder_guardian",null],
 ["adventurez:blaze_guardian","chefes-12"],["adventurez:necromancer","chefes-12"],["adventurez:soul_reaper","chefes-12"],["adventurez:amethyst_golem","chefes-12"],
 ["adventurez:desert_rhino","chefes-12"],["adventurez:terracotta_golem","chefes-12"],["adventurez:shaman","chefes-12"],
 ["zz_montanha:roc","chefes-18",900],
@@ -105,7 +105,7 @@ const CRI={
 "mutantmonsters:mutant_skeleton":["Esqueleto gigante. Morre e se desmonta em 18 ossos: clique em cada um com o botão direito. Cada osso tem chance de virar item (crânio 35%, os outros 50%); o resto se desfaz. Os ossos fazem a [[mutantmonsters:mutant_skeleton_chestplate|armadura de esqueleto mutante]], e um conjunto completo pede uns 3 mutantes."],
 "mutantmonsters:mutant_creeper":["Creeper gigante."],
 "mutantmonsters:mutant_enderman":["Enderman gigante. Deixa a [[mutantmonsters:endersoul_hand]]."],
-"minecraft:wither":["A luta foi refeita. Monte como sempre, com 4 [[minecraft:soul_sand|areias das almas]] e 3 crânios de Esqueleto-Wither, mas são 600 de vida, mais 25% por amigo a menos de 64 blocos. Solta caveira que persegue e chama esqueletos com nome e poder próprio.","Detalhe da luta na mecânica [[m:chefes-13]]."],
+"minecraft:wither":["A luta foi refeita: ele tem muito mais vida, que cresce com cada amigo na luta. Monte como sempre, com 4 [[minecraft:soul_sand|areias das almas]] e 3 crânios de Esqueleto-Wither. Solta caveira que persegue e chama esqueletos com nome e poder próprio.","Onde chamar e como vencer: [[m:chefes-13]]."],
 "minecraft:ender_dragon":["Mais vida, ataques novos e fases. Fica até 50% mais forte com o tempo."],
 "minecraft:camel_husk":["Camelo zumbi do deserto. Não nasce sozinho: às vezes o [[c:minecraft:husk|Husk]] já aparece montado nele."],
 "minecraft:creaking":["Nasce do [[minecraft:creaking_heart|coração de rangedor]] das árvores do Jardim Pálido, de noite. Bater nele não mata: só quebrando o coração."],
@@ -135,7 +135,7 @@ const PASSOS=[
 ["Pegue logo uma mochila","A [[travelersbackpack:standard]] vai nas costas e abre com B. Tem tanque de líquido e saco de dormir, e dá pra aumentar e pôr melhoria, tipo ímã e fornalha.",["m:mochila-0","m:mochila-1"]],
 ["Longe de casa é mais perigoso","A cada 300 blocos do spawn os mobs ganham 10% de vida, dano e proteção. Descer ou subir muito também conta. Em troca dão até o dobro de XP.",["m:perigo-0","cat:criaturas"]],
 ["O combate mudou","Os golpes acertam tudo no caminho da arma, dá pra lutar com uma arma em cada mão, e R rola pra esquivar. Todo item vem com uma qualidade, de comum a lendária, que muda dano, defesa e durabilidade.",["m:combate-0","m:combate-2","m:combate-3"]],
-["Escolha uma classe","Mago, paladino, sacerdote, ladino, guerreiro ou arqueiro. A classe vem do livro de feitiços, e matar mob dá pontos pra árvore de habilidades (tecla K).",["m:classes-0","m:classes-1","m:arvore-0"]],
+["Escolha uma classe","Mago, paladino, sacerdote, ladino, guerreiro, arqueiro e outras que só existem neste pack. A classe vem do livro de feitiços, e matar mob dá pontos pra árvore de habilidades (tecla K).",["m:classes-0","m:classes-1","m:arvore-0"]],
 ["Encantar não é mais loteria","O [[enchantinginfuser:enchanting_infuser|Infusor]] deixa escolher o encantamento e paga em níveis. Na bigorna, consertar não fica impossível e renomear é de graça.",["m:encantar-0","m:encantar-5"]],
 ["Para viajar, waystone","Ache ou faça uma [[waystones:andesite_waystone|waystone]] e clique pra ativar: achado por um, vale pra todo mundo do server, e viajar custa XP. A [[explorerscompass:explorerscompass]] aponta a estrutura que você escolher.",["m:explorar-8","m:explorar-7"]],
 ["Comida boa dá efeito","Com [[farmersdelight:cooking_pot|panela]], frigideira e tábua de corte saem pratos novos. Sopa e ensopado dão Nutrição: a fome para de cair por até 5 minutos.",["m:cozinha-0","m:cozinha-2"]],
@@ -223,7 +223,7 @@ const FAZ={
 "baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
 };
 /* Queda que o jogo faz por código, fora da tabela de saque: [criatura, [item, mínimo, máximo, chance]] */
-const CAI=[["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]]];
+const CAI=[["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]]];
 /* Nome que o jogo repete em itens diferentes */
 const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistro (ponta)","graveyard:middle_bone_staff":"Fragmento de cajado de osso sinistro (meio)","graveyard:lower_bone_staff":"Fragmento de cajado de osso sinistro (cabo)"};
 

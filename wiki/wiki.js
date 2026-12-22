@@ -1,7 +1,8 @@
 /* Wiki do Super Amigos. Um app só, com rotas de verdade (/wiki/item/ns/id): o Firebase manda toda /wiki/** pra este index.html.
    Dados: /data.json (itens, receitas e textos do Manual), /conteudo.js (mecânicas), /wiki/dados.json (lido dos jars pelo
    tools/wiki_dados.py), /wiki/itens.json (números, trocas e armaduras lidos do jogo: tools/wiki_itens.py), /wiki/icones.json
-   (ordem dos desenhos: tools/wiki_icones.py) e /wiki/textos.js (o que foi escrito à mão). */
+   (ordem dos desenhos: tools/wiki_icones.py) e /wiki/textos.js (o que foi escrito à mão). As páginas de lista moram no
+   /wiki/guias.js. */
 "use strict";
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const raiz=document.documentElement,main=$("#conteudo"),calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -78,7 +79,7 @@ function montaCategorias(){
  const it=c=>Object.keys(D.items).filter(i=>D.items[i][1]===c);
  CATS={
   itens:{t:"Todos os itens do pack",ic:"minecraft:chest",d:"Itens e blocos que os mods trazem. Item do Minecraft normal tem página quando aparece em alguma receita ou saque.",l:()=>Object.keys(D.items).map(i=>["item",i])},
-  tool:{t:"Ferramentas e armas",ic:"minecraft:diamond_sword",l:()=>it("tool").map(i=>["item",i])},
+  tool:{t:"Armas e ferramentas",ic:"minecraft:diamond_sword",l:()=>it("tool").map(i=>["item",i])},
   comparador:{t:"Comparador de armaduras",ic:"armory_rpgs:destroyer_armor_chest",l:()=>[]},
   qualidades:{t:"Qualidades dos itens",ic:"minecraft:anvil",l:()=>[]},
   arm:{t:"Armaduras",ic:"minecraft:iron_chestplate",d:"Cada peça que os mods trazem. Pra ver conjuntos lado a lado, abra o comparador.",l:()=>it("arm").map(i=>["item",i])},
@@ -214,6 +215,7 @@ function tabelaSaque(lista,tipo){if(!lista||!lista.length)return"";
  return`<table class="saque"><thead><tr><th>Item</th><th>Quantidade</th><th>Chance</th></tr></thead><tbody>${lista.map(d=>`<tr><td>${chip("item",d[0])}</td><td>${qtd(d[1],d[2])}</td><td>${pct(d[3])}${d[4]?` <span class="obs" title="Só se for você ou seu bicho que matar">se você matar</span>`:""}${d[5]?` <span class="obs" title="Depende de alguma coisa: variante, fogo, montaria...">em certos casos</span>`:""}</td></tr>`).join("")}</tbody></table>${tipo==="bau"?'<p class="nota-r">Chance de vir em cada baú. A quantidade é por vez que o item sai.</p>':'<p class="nota-r">Pilhagem aumenta a quantidade e a chance da maioria dos itens.</p>'}`}
 
 /* ---------------------------------------------------------------- páginas */
+const placar=l=>{l=l.filter(Boolean);return l.length?`<ul class="placar">${l.map(([a,b,d])=>`<li><b>${b}</b><span>${a}${d?` (${d})`:""}</span></li>`).join("")}</ul>`:""};
 /* números do item, do jeito que o jogo mostra: [nome, valor] */
 const ATR={armor:"Armadura",armor_toughness:"Dureza",knockback_resistance:"Resistência a empurrão",attack_damage:"Dano",attack_speed:"Velocidade de ataque",attack_knockback:"Empurrão",max_health:"Vida máxima",movement_speed:"Velocidade",jump_strength:"Força do pulo",safe_fall_distance:"Queda sem dano",step_height:"Altura do passo",
  "ranged_weapon:damage":"Dano da flecha","ranged_weapon:haste":"Velocidade de disparo","ranged_weapon:pull_time":"Tempo de puxar","critical_strike:chance":"Chance de crítico","critical_strike:damage":"Dano crítico","spell_engine:evasion_chance":"Chance de esquiva",
@@ -269,6 +271,7 @@ function pItem(id){
  const poderes=(jogo&&jogo[1]||[]).filter(([a])=>!/^Com \d peças$/.test(a)).map(([a,b])=>bonus(a,b)).concat(FAZ[id]||[]),uteis=[...new Map(poderes.map(x=>[x[1],x])).values()];
  const faz=uteis.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(frase(b))}</dd>`).join("")+(efeitos.length?`<dt>Ao comer</dt><dd>${efeitos.map(esc).join(", ")}.</dd>`:"");
  if(faz)corpo+=secao("O que faz",`<dl class="poderes">${faz}</dl>`);
+ if(cat==="tool"&&(o.a||[]).length)corpo+=`<p><a class="botao" href="${url.cat("tool")}?aba=${tipoA(id)}">${sv("balanca")}Comparar com ${TIPOA.find(t=>t[0]===tipoA(id))[1].toLowerCase()}</a></p>`;else if(f&&f.n)corpo+=`<p><a class="botao" href="${url.cat("food")}">${sv("balanca")}Comparar com outras comidas</a></p>`;
  const js=jeitos(id);
  if(js.length>1||js.length&&js[0][3]!=="fazer")corpo+=`<nav class="jeitos" aria-label="Jeitos de conseguir">${js.map(j=>`<a href="#${j[3]}" data-ir="${j[3]}">${ic(j[0],34)}<span><b>${j[1]}</b><small>${esc(j[2])}</small></span></a>`).join("")}</nav>`;
  const rec=receitas(id),how=D.how[id]?`<p>${esc(D.how[id])}</p>`:"";
@@ -289,21 +292,24 @@ function pItem(id){
  h+=`<div class="artigo">${infobox(n,`<span class="grande">${ic(id,96)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`;
  return h+rodapeCats([CATP[cat]?[url.cat(cat),CATP[cat]]:null,[url.mod(ns),modDe(ns)]])}
 
-/* vida, dano e armadura de fábrica; chefe que o pack refaz usa o número conferido à mão (CHEFES) */
-function vidaDe(id,chefe){const v=W.vida[id]||[0,0,0],refeito=id==="minecraft:ender_dragon"||id==="minecraft:wither",vida=chefe&&chefe[2]||(refeito?0:v[0]);
- return[vida?["Vida",`${fmt(vida)} <small>(${fmt(vida/2)} corações)</small>`]:null,v[1]&&!refeito?["Dano",fmt(v[1])]:null,v[2]&&!refeito?["Armadura",fmt(v[2])]:null]}
 function pCriatura(id){
  const c=X.criaturas[id];if(!c||SEM_PAGINA.includes(id))return pNada();
  const ns=id.split(":")[0],n=nomeC(id),chefe=CHEFES.find(x=>x[0]===id);
- const linhas=[["Nome no jogo",c.n!==n?esc(c.n):null],["Tipo",chefe?"Chefe":c.cat?CATC[c.cat]||c.cat:null],...vidaDe(id,chefe),["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["ID",`<code>${esc(id)}</code>`]];
+ const v=numBicho(id),b=bicho(id),j=jeitoBicho(id),xp=xpBicho(id),tm=b.t||[];
+ const linhas=[["Nome no jogo",c.n!==n?esc(c.n):null],["Tipo",chefe?"Chefe":c.cat?CATC[c.cat]||c.cat:null],["Tamanho",tm.length?`${n1(tm[1])} de altura, ${n1(tm[0])} de largura <small>(blocos)</small>`:null],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["ID",`<code>${esc(id)}</code>`]];
  let corpo="";
  if(CRI[id])corpo+=CRI[id].map((p,k)=>`<p${k?"":` class="lead"`}>${texto(p)}</p>`).join("");
  if(c.x&&c.x.length)corpo+=`<section class="sec livro"><h2>No Livro dos bichos</h2>${c.x.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="nota-r">Texto do próprio jogo, do ${chip("item","alexsmobs:animal_dictionary","Livro dos bichos")}, feito na bancada${c.xl!=="pt_br"?" (só tem em inglês)":""}.</p></section>`;
  if(!CRI[id])corpo=`<p class="lead">${esc(n)} é ${chefe?"um chefe":"uma criatura"} ${ns==="minecraft"?"do Minecraft normal":`que vem do ${esc(modDe(ns))}`}.</p>`+corpo;
+ corpo+=placar([v[0]&&["Vida",fmt(v[0]),`${n1(v[0]/2)} corações`],v[1]&&["Dano por golpe",n1(v[1])],v[2]&&["Armadura",n1(v[2])],xp&&["XP ao morrer",xp]]);
+ const fatos=[j&&[j[0],j[1]+"."],b.d&&["Domar","Dá pra domar e ter um seu."],b.c&&b.co&&["Criar","Dá filhote: ofereça a comida dele a dois adultos."],b.m&&["Montar","Dá pra subir e guiar. Alguns só com sela ou depois de domar."],b.f&&["Fogo","Fogo e lava não machucam."],b.r&&["Água","Respira debaixo d'água."]].filter(Boolean);
+ corpo+=secao("Como ele é",fatos.length?`<dl class="poderes">${fatos.map(([a,t])=>`<dt>${a}</dt><dd>${t}</dd>`).join("")}</dl>${bicho(id).i&&(v[0]||v[1])?`<p class="nota-r">Os números são os de perto do spawn. Longe dele, ficam maiores: ${chip("mecanica","perigo-0")}</p>`:""}`:"");
+ corpo+=secao("O que come",b.co&&b.co.length?grade(b.co.map(i=>chip("item",i)),12,"chips"):"");
  if(chefe&&chefe[1]&&MEC[chefe[1]])corpo+=secao("Como enfrentar",`<div class="chips">${chip("mecanica",chefe[1])}</div>`);
  corpo+=secao("O que deixa",c.dr&&c.dr.length?tabelaSaque(c.dr):"");
  const bs=c.b||[];if(bs.length){const dims={};for(const b of bs)(dims[(X.biomas[b]||{}).d||"overworld"]||=[]).push(b);
-  corpo+=secao("Onde nasce",Object.entries(dims).map(([d,l])=>`<h3>${DIMN[d]}</h3><div class="chips">${l.sort((a,b)=>nomeB(a).localeCompare(nomeB(b))).map(b=>chip("bioma",b)).join("")}</div>`).join(""))}
+  const pb=Object.fromEntries(bs.map(x=>[x,pesoBioma(x,id)])),tem=bs.some(x=>pb[x]);
+  corpo+=secao(`Onde nasce <small>${bs.length} ${bs.length>1?"biomas":"bioma"}</small>`,(tem?`<p class="nota-r">Dos lugares onde é mais comum pros mais raros. A porcentagem é a parte dele entre os bichos do mesmo tipo daquele bioma.</p>`:"")+Object.entries(dims).map(([d,l])=>`<h3>${DIMN[d]}</h3>${grade(l.sort((a,b)=>(pb[b]?pb[b][0]:0)-(pb[a]?pb[a][0]:0)||nomeB(a).localeCompare(nomeB(b))).map(b=>`<a class="linha" href="${url.bioma(b)}">${faixaBioma(b,"mini")}<span>${esc(nomeB(b))}</span>${pb[b]?`<small>${pct(pb[b][0])}</small>`:""}</a>`),18)}`).join(""))}
  if(c.s&&c.s.length)corpo+=secao("Em estruturas",`<p class="nota-r">Aparece dentro dessas estruturas, já na hora em que elas são geradas ou num spawner.</p>${grade(c.s.map(s=>`<a class="linha" href="${url.estrutura(s)}">${sv("casa")}<span>${esc(nomeE(s))}</span></a>`),18)}`);
  if(!bs.length&&!(c.s||[]).length&&!chefe)corpo+=secao("Onde nasce",`<p>Não nasce sozinho em nenhum bioma.${CRI[id]?" Como ele aparece está explicado lá em cima.":""}</p>`);
  if(ns==="minecraft")corpo+=`<p class="externo"><a href="https://minecraft.wiki/w/${encodeURIComponent(c.e.replace(/ /g,"_"))}" target="_blank" rel="noopener">Ver ${esc(c.e)} na Minecraft Wiki ${sv("fora")}</a></p>`;
@@ -311,29 +317,35 @@ function pCriatura(id){
 
 function pEstrutura(id){
  const e=X.estruturas[id];if(!e)return pNada();const ns=id.split(":")[0],n=nomeE(id);
- const linhas=[["Onde",e.d.map(d=>DIMN[d]).join(", ")],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["Na bússola",`<span lang="en">${esc(e.e)}</span>`],["ID",`<code>${esc(id)}</code>`]];
+ const r=raro(id),on=ondeE(id),t=TIPOE.find(t=>t[0]===tipoE(id)),fam=familiaDe(id).filter(x=>x!==id),ms=melhorSaque(id);
+ const linhas=[["Tipo",`<a href="${url.cat("estruturas")}?aba=${t[0]}">${t[1]}</a>`],["Onde",e.d.map(d=>DIMN[d]).join(", ")],["Altura",on],["Raridade",r&&r.n],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["Na bússola",`<span lang="en">${esc(e.e)}</span>`],["ID",`<code>${esc(id)}</code>`]];
  let corpo=`<p class="lead">${esc(n)} é uma estrutura ${e.d.includes("overworld")?"do mundo normal":e.d.includes("nether")?"do Nether":"do End"}${ns!=="minecraft"?`, do ${esc(modDe(ns))}`:""}. Pra achar, a ${chip("item","explorerscompass:explorerscompass")} aponta a mais próxima: procure por <b lang="en">${esc(e.e)}</b> na lista dela.</p>`;
- corpo+=secao("Onde aparece",`<p class="nota-r">Em ${e.b.length} ${e.b.length>1?"biomas":"bioma"}.</p>${grade(e.b.map(b=>chip("bioma",b)),30)}`);
+ if(r)corpo+=secao("É difícil de achar?",`<p>${esc(r.x)}</p>`);
+ corpo+=secao("O melhor do saque",ms.length?`<ul class="g-saque longo">${ms.slice(0,8).map(([i,c,b])=>`<li><a href="${url.item(i)}">${ic(i,28)}${esc(nomeItem(i))}</a><small>${pct(c)}, ${esc(b)}</small></li>`).join("")}</ul>`:"");
+ corpo+=secao("Onde aparece",`<p class="nota-r">Em ${e.b.length} ${e.b.length>1?"biomas":"bioma"}.</p>${grade(e.b.map(b=>chip("bioma",b)),18)}`);
+ corpo+=secao("Outras versões",fam.length?`<div class="chips">${fam.map(x=>chip("estrutura",x)).join("")}</div>`:"");
  corpo+=secao("Criaturas",e.m.length?`<div class="chips">${e.m.filter(m=>!SEM_PAGINA.includes(m)).map(m=>chip("criatura",m)).join("")}</div>`:"");
  const ls=e.l.filter(l=>(X.baus[l]||[]).length),rots=rotulosBau(ls);
- if(ls.length){corpo+=`<section class="sec"><h2>Saque</h2><p class="nota-r">Cada lista é um tipo de baú (ou de pote e areia suspeita) que aparece aqui.</p>${ls.map((l,k)=>{const its=X.baus[l];return its.length?`<details class="bau"${k<2?" open":""}><summary>${sv("baixo")}<span>${esc(rots[k])}</span><small>${its.length} ${its.length>1?"itens":"item"}</small></summary><div class="dentro"><div>${tabelaSaque(its,"bau")}</div></div></details>`:""}).join("")}</section>`}
- return cabeca(n,e.e,[[url.cat("estruturas"),"Estruturas"],[null,n]],sv("casa"))+`<div class="artigo">${infobox(n,`<span class="grande sim">${sv("casa")}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("estruturas"),"Estruturas"],[url.mod(ns),modDe(ns)]])}
+ if(ls.length){corpo+=`<section class="sec"><h2>Saque completo</h2><p class="nota-r">Cada lista é um tipo de baú (ou de pote e areia suspeita) que aparece aqui.</p>${ls.map((l,k)=>{const its=X.baus[l];return its.length?`<details class="bau"${k<1?" open":""}><summary>${sv("baixo")}<span>${esc(rots[k])}</span><small>${its.length} ${its.length>1?"itens":"item"}</small></summary><div class="dentro"><div>${tabelaSaque(its,"bau")}</div></div></details>`:""}).join("")}</section>`}
+ return cabeca(n,e.e,[[url.cat("estruturas"),"Estruturas"],[null,n]],ic(t[2],56))+`<div class="artigo">${infobox(n,`<span class="grande">${ic(t[2],80)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("estruturas"),"Estruturas"],[url.mod(ns),modDe(ns)]])}
 /* rótulo em português de cada lista (vem do dados.json); repetidos na mesma página ganham número */
 const rotulosBau=ls=>{const r=ls.map(l=>X.rotulos[l]||"Baú"),tot={},vez={};r.forEach(x=>tot[x]=(tot[x]||0)+1);return r.map(x=>tot[x]>1?`${x} ${vez[x]=(vez[x]||0)+1}`:x)};
 
 function pBioma(id){
  const b=X.biomas[id];if(!b)return pNada();const ns=id.split(":")[0];
- const clima=b.t==null?"":b.t<.15?"Frio":b.t<.6?"Ameno":b.t<1?"Quente":"Muito quente",chuva=!b.c?"Não chove":b.t<.15?"Neva":"Chove";
- const linhas=[["Onde",DIMN[b.d]],["Clima",clima],["Tempo",b.d==="overworld"?chuva:""],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["ID",`<code>${esc(id)}</code>`]];
+ const clima=b.d==="overworld"?climaB(b):"",chuva=!b.c?"Não chove":b.t<.15?"Neva":"Chove";
+ const linhas=[["Onde",DIMN[b.d]],["Clima",clima],["Tempo",b.d==="overworld"?chuva:""],["Minério",(b.esp||[]).map(x=>x==="ouro"?"Mais ouro que o normal":"Tem esmeralda").join("<br>")],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["ID",`<code>${esc(id)}</code>`]];
  let corpo=`<p class="lead">${esc(b.n)} é um bioma ${b.d==="overworld"?"do mundo normal":b.d==="nether"?"do Nether":"do End"}${ns!=="minecraft"?`, do ${esc(modDe(ns))}`:""}. A ${chip("item","naturescompass:naturescompass")} aponta o mais próximo.</p>`;
- const vem={};for(const[cat,l]of Object.entries(b.sp||{}))for(const[e]of l)if(X.criaturas[e]&&!SEM_PAGINA.includes(e))(vem[cat]||=new Set()).add(e);
- for(const[c,v]of Object.entries(X.criaturas))if((v.b||[]).includes(id)&&!SEM_PAGINA.includes(c)&&!Object.values(vem).some(s=>s.has(c)))(vem[v.cat||"mod"]||=new Set()).add(c);
- const ordem=["monster","creature","mod","water_creature","water_ambient","underground_water_creature","axolotls","ambient"];
- const CATB={monster:"Monstros",creature:"Animais",mod:"Bichos dos mods",water_creature:"Aquáticos",water_ambient:"Peixes",underground_water_creature:"Aquáticos de caverna",axolotls:"Aquáticos de caverna",ambient:"Ambiente",misc:"Outros"};
- corpo+=secao("Criaturas",Object.keys(vem).length?Object.entries(vem).sort((a,b)=>ordem.indexOf(a[0])-ordem.indexOf(b[0])).map(([c,s])=>`<h3>${CATB[c]||c}</h3><div class="chips">${[...s].map(e=>chip("criatura",e)).join("")}</div>`).join(""):"");
- const est=Object.entries(X.estruturas).filter(([s,v])=>v.b.includes(id)).map(([s])=>s).sort((a,c)=>nomeE(a).localeCompare(nomeE(c)));
- corpo+=secao("Estruturas que aparecem aqui",est.length?`<p class="nota-r">${est.length} ${est.length>1?"estruturas":"estrutura"}.</p>${grade(est.map(s=>`<a class="linha" href="${url.estrutura(s)}">${sv("casa")}<span>${esc(nomeE(s))}</span></a>`),24)}`:"");
- return cabeca(b.n,b.e,[[url.cat("biomas"),"Biomas"],[null,b.n]],sv("folha"))+`<div class="artigo">${infobox(b.n,`<span class="grande sim">${sv("folha")}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("biomas"),"Biomas"],[url.mod(ns),modDe(ns)]])}
+ const [sc,se]=soAqui(id);
+ corpo+=secao("Só existe aqui",sc.length+se.length?`<div class="chips">${sc.map(c=>chip("criatura",c)).join("")}${se.map(x=>chip("estrutura",x)).join("")}</div>`:"");
+ const CATB={monster:"Monstros",creature:"Animais",water_creature:"Aquáticos",water_ambient:"Peixes",underground_water_creature:"Aquáticos de caverna",axolotls:"Aquáticos de caverna",ambient:"Ambiente",misc:"Outros"},tab=new Set();
+ const vem=Object.keys(CATB).concat(Object.keys(b.sp||{}).filter(k=>!CATB[k])).map(k=>{const l=((b.sp||{})[k]||[]),tot=l.reduce((a,x)=>a+x[1],0),m={};for(const[e,w,x,y]of l)if(X.criaturas[e]&&!SEM_PAGINA.includes(e)){tab.add(e);const o=m[e]||=[0,x,y];o[0]+=w/tot;o[1]=Math.min(o[1],x);o[2]=Math.max(o[2],y)}
+  const it=Object.entries(m).sort((a,b)=>b[1][0]-a[1][0]);return it.length?`<h3>${CATB[k]||"Outros"}</h3><table class="saque spawn"><thead><tr><th>Criatura</th><th>Bando</th><th>Chance</th></tr></thead><tbody>${it.map(([e,[c,x,y]])=>`<tr><td>${chip("criatura",e)}</td><td>${qtd(x,y)}</td><td>${barra(c,1,pct(c))}</td></tr>`).join("")}</tbody></table>`:""}).join("");
+ const solto=bichosDe(id).filter(e=>!tab.has(e));
+ corpo+=secao("Criaturas",vem||solto.length?(vem?'<p class="nota-r">Chance de cada um no sorteio entre os bichos do mesmo tipo. Alguns ainda dependem de outra coisa, como o lugar, a luz ou a hora.</p>':"")+vem+(solto.length?`<h3>Também aparecem</h3><div class="chips">${solto.map(e=>chip("criatura",e)).join("")}</div>`:""):"");
+ const est=estruturasDe(id);
+ corpo+=secao(`Estruturas <small>${est.length}</small>`,est.length?TIPOE.map(([t,n])=>{const l=est.filter(x=>tipoE(x)===t).sort((a,c)=>nomeE(a).localeCompare(nomeE(c)));return l.length?`<h3>${n}</h3>${grade(l.map(x=>`<a class="linha" href="${url.estrutura(x)}"><span>${esc(nomeE(x))}</span>${raro(x)?`<small>${raro(x).n}</small>`:""}</a>`),10)}`:""}).join(""):"");
+ return cabeca(b.n,b.e,[[url.cat("biomas"),"Biomas"],[null,b.n]],faixaBioma(id))+`<div class="artigo">${infobox(b.n,faixaBioma(id,"larga"),linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("biomas"),"Biomas"],[url.mod(ns),modDe(ns)]])}
 
 function pEncanto(id){
  const e=X.encantos[id];if(!e)return pNada();const ns=id.split(":")[0];
@@ -341,8 +353,9 @@ function pEncanto(id){
  const linhas=[["Nível máximo",ROMANO[e.max]||e.max],["Onde sai",onde],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["ID",`<code>${esc(id)}</code>`]];
  let corpo=e.x?`<p class="lead">${esc(e.x)}</p>`:`<p class="lead">Encantamento ${ns==="minecraft"?"do Minecraft normal":"do "+esc(modDe(ns))}.</p>`;
  if(e.x)corpo+=`<p class="nota-r">No jogo, segure <kbd>Shift</kbd> no tooltip do livro pra ver essa explicação.</p>`;
- corpo+=secao("Vai em",grade(e.it.filter(i=>!i.startsWith("#")).map(i=>slot(i)),40));
- corpo+=secao("Não combina com",e.exc.length?`<div class="chips">${e.exc.filter(x=>X.encantos[x]).map(x=>chip("encanto",x)).join("")}</div>`:"");
+ corpo+=secao("Quanto dá em cada nível",tabelaNiveis(e));
+ corpo+=secao("Vai em",`<ul class="etiq">${vaiEm(e).map(p=>gEtiq(ic(p[0],22)+esc(p[1]),"item")).join("")}</ul>${grade(e.it.filter(i=>!i.startsWith("#")).map(i=>slot(i)),24)}`);
+ corpo+=secao("Não combina com",e.exc.some(x=>X.encantos[x])?`<div class="chips">${e.exc.filter(x=>X.encantos[x]).map(x=>chip("encanto",x)).join("")}</div>`:"");
  if(ns==="minecraft")corpo+=`<p class="externo"><a href="https://minecraft.wiki/w/${encodeURIComponent(e.e.replace(/ /g,"_"))}" target="_blank" rel="noopener">Ver ${esc(e.e)} na Minecraft Wiki ${sv("fora")}</a></p>`;
  return cabeca(e.n,e.e,[[url.cat("encantos"),"Encantamentos"],[null,e.n]],ic("minecraft:enchanted_book",56))+`<div class="artigo">${infobox(e.n,`<span class="grande">${ic("minecraft:enchanted_book",64)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("encantos"),"Encantamentos"],[url.mod(ns),modDe(ns)]])}
 
@@ -357,6 +370,7 @@ function pMecanica(id){
  corpo+=secao(chefes.length>1?"Criaturas":"Criatura",chefes.length?`<div class="chips">${chefes.map(c=>chip("criatura",c[0])).join("")}</div>`:"");
  corpo+=secao("Itens citados",grade(itens.map(i=>slot(i)),30));
  corpo+=secao("Mais sobre "+m.capN.toLowerCase(),`<div class="chips">${irmas.map(o=>chip("mecanica",o.id)).join("")}</div>`);
+ const todas=Object.values(MEC),mk=todas.findIndex(o=>o.id===id),viz=o=>o&&[url.mecanica(o.id),o.t];corpo+=vizinhas(viz(todas[mk-1]),viz(todas[mk+1]));
  const linhas=[["Assunto",`<a href="${url.cat("cap-"+m.cap)}">${esc(m.capT)}</a>`],["No Manual",`<a href="${SITE}#${m.cap}">Capítulo ${esc(m.capN)} ${sv("fora")}</a>`]];
  return cabeca(m.t,"",[[url.cat("mecanicas"),"Mecânicas"],[url.cat("cap-"+m.cap),m.capN],[null,m.t]],ic(m.ic,56))+`<div class="artigo" style="--c:${m.cor}">${infobox(m.t,`<span class="grande">${ic(m.ic,64)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("mecanicas"),"Mecânicas"],[url.cat("cap-"+m.cap),m.capT]])}
 
@@ -364,7 +378,7 @@ function pMod(ns){
  const nome=modDe(ns);
  const its=Object.keys(D.items).filter(i=>i.startsWith(ns+":")),cs=CRIS().filter(i=>i.startsWith(ns+":")),es=Object.keys(X.estruturas).filter(i=>i.startsWith(ns+":")),bs=Object.keys(X.biomas).filter(i=>i.startsWith(ns+":")),ns2=Object.keys(X.encantos).filter(i=>i.startsWith(ns+":"));
  if(!its.length&&!cs.length&&!es.length&&!bs.length&&!ns2.length)return pNada();
- let corpo=`<p class="lead">Tudo que o ${esc(nome)} traz pro jogo${[its.length&&fmt(its.length)+" itens",cs.length&&cs.length+" criaturas",es.length&&es.length+" estruturas",bs.length&&bs.length+" biomas",ns2.length&&ns2.length+" encantamentos"].filter(Boolean).length?": "+[its.length&&fmt(its.length)+(its.length>1?" itens":" item"),cs.length&&cs.length+(cs.length>1?" criaturas":" criatura"),es.length&&es.length+(es.length>1?" estruturas":" estrutura"),bs.length&&bs.length+(bs.length>1?" biomas":" bioma"),ns2.length&&ns2.length+(ns2.length>1?" encantamentos":" encantamento")].filter(Boolean).join(", "):""}.</p>`;
+ let corpo=(MODX[ns]?`<p class="lead">${esc(MODX[ns][1])}</p>`:"")+`<p${MODX[ns]?"":' class="lead"'}>Tudo que o ${esc(nome)} traz pro jogo${[its.length&&fmt(its.length)+" itens",cs.length&&cs.length+" criaturas",es.length&&es.length+" estruturas",bs.length&&bs.length+" biomas",ns2.length&&ns2.length+" encantamentos"].filter(Boolean).length?": "+[its.length&&fmt(its.length)+(its.length>1?" itens":" item"),cs.length&&cs.length+(cs.length>1?" criaturas":" criatura"),es.length&&es.length+(es.length>1?" estruturas":" estrutura"),bs.length&&bs.length+(bs.length>1?" biomas":" bioma"),ns2.length&&ns2.length+(ns2.length>1?" encantamentos":" encantamento")].filter(Boolean).join(", "):""}.</p>`;
  corpo+=secao("Criaturas",cs.length?`<div class="chips">${cs.sort((a,b)=>nomeC(a).localeCompare(nomeC(b))).map(c=>chip("criatura",c)).join("")}</div>`:"");
  corpo+=secao("Itens",grade(its.map(i=>slot(i)),96));
  corpo+=secao("Encantamentos",ns2.length?`<div class="chips">${ns2.map(e=>chip("encanto",e)).join("")}</div>`:"");
@@ -373,30 +387,31 @@ function pMod(ns){
  return cabeca(nome,"",[[url.cat("mods"),"Mods"],[null,nome]])+`<div class="artigo so">${`<div class="corpo">${corpo}</div>`}</div>`}
 
 /* listas de categoria: filtro na hora e, onde faz sentido, abas */
-function pCategoria(c){
- if(c==="proprios")return pProprios();
- const C=CATS[c];if(!C)return pNada();const l=C.l();
- const card=([t,id])=>{const o={t,id,n:t==="item"?nomeItem(id):t==="criatura"?nomeC(id):t==="estrutura"?nomeE(id):t==="bioma"?nomeB(id):t==="encanto"?nomeN(id):t==="mecanica"?MEC[id].t:t==="mod"?modDe(id):id};
-  const sub=t==="item"?modDe(id.split(":")[0]):t==="criatura"?modDe(id.split(":")[0]):t==="estrutura"?X.estruturas[id].e:t==="bioma"?DIMN[X.biomas[id].d]:t==="encanto"?"Até "+(ROMANO[X.encantos[id].max]||X.encantos[id].max):t==="mecanica"?MEC[id].capN:t==="mod"?"":"";
-  return`<a class="card" href="${hrefDe(o)}" data-f="${esc(norm(o.n+" "+sub+" "+(t==="item"?enItem(id):t==="criatura"?X.criaturas[id].e:"")))}">${icDe(o,32)}<span><b>${esc(o.n)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span></a>`};
- const ord=l.map(x=>[x,card(x)]).sort((a,b)=>a[1].replace(/<[^>]+>/g,"").localeCompare(b[1].replace(/<[^>]+>/g,""),"pt-BR")).map(x=>x[1]);
- return`${migalha(c.startsWith("cap-")?[[url.cat("mecanicas"),"Mecânicas"],[null,C.t]]:[[null,C.t]])}<header class="titulo"><h1>${esc(C.t)}</h1>${C.d?`<p class="sub">${esc(C.d)}</p>`:""}</header>${c==="arm"?`<p class="atalho-comp"><a class="botao" href="${url.cat("comparador")}">${ic("armory_rpgs:destroyer_armor_chest",24)}Abrir o comparador de armaduras</a></p>`:""}${c==="arm"||c==="tool"?`<p class="atalho-comp"><a class="botao" href="${url.cat("qualidades")}${c==="arm"?"?tipo=all_armor":""}">${ic("minecraft:anvil",24)}Qualidades: de Comum a Único</a></p>`:""}<div class="filtro"><input type="search" id="filtro" placeholder="Filtrar ${fmt(l.length)} ${l.length>1?"páginas":"página"}" aria-label="Filtrar a lista" autocomplete="off"><span id="conta" role="status"></span></div><div class="cards" id="cards">${ord.join("")}</div>`}
+function pCategoria(c,q){
+ if(c==="proprios")return pProprios();if(c==="chefes")return pChefes();if(GUIAS[c])return pGuia(c,q);
+ if(!c.startsWith("cap-")||!CATS[c])return pNada();
+ const cap=c.slice(4),C=CATS[c],ms=Object.values(MEC).filter(m=>m.cap===cap),caps=CH.filter(x=>x[7].some(Boolean)),k=caps.findIndex(x=>x[0]===cap);
+ return`${migalha([[url.cat("mecanicas"),"Mecânicas"],[null,C.t]])}<header class="titulo com-ic"><span class="ic-topo" aria-hidden="true">${ic(C.ic,44)}</span><h1>${esc(C.t)}</h1><p class="sub">${esc(C.d)}</p></header>
+ <nav class="indice" aria-label="Nesta página">${ms.map(m=>`<a href="#${m.id}" data-ir="${m.id}">${ic(m.ic,22)}${esc(m.t)}</a>`).join("")}</nav>
+ <div class="caps">${ms.map(m=>`<article class="cap" id="${m.id}"><h2>${ic(m.ic,36)}<a href="${url.mecanica(m.id)}">${esc(m.t)}</a></h2><p>${texto(m.x)}</p>${m.como?`<div class="caixa como">${sv("como")}<div><b>Como faz</b><p>${texto(m.como)}</p></div></div>`:""}${m.aviso?`<div class="caixa cuida">${sv("cuida")}<div><b>Cuidado</b><p>${texto(m.aviso)}</p></div></div>`:""}</article>`).join("")}</div>${vizinhas(caps[k-1]&&[url.cat("cap-"+caps[k-1][0]),caps[k-1][4]],caps[k+1]&&[url.cat("cap-"+caps[k+1][0]),caps[k+1][4]])}`}
+const vizinhas=(a,b)=>`<nav class="vizinhas" aria-label="Continuar lendo">${a?`<a href="${a[0]}"><small>Anterior</small><b>${esc(a[1])}</b></a>`:"<span></span>"}${b?`<a class="prox" href="${b[0]}"><small>Próxima</small><b>${esc(b[1])}</b></a>`:""}</nav>`;
 function pProprios(){return`${migalha([[null,"Feitos pro pack"]])}<header class="titulo"><h1>Feitos pro pack</h1><p class="sub">Mods escritos só pra este pack, pra deixar o jogo com os amigos melhor.</p></header><div class="cards largos">${PROPRIOS.map(p=>`<article class="card texto"><header>${ic(p[3],44)}<b>${esc(p[0])}</b></header><p>${esc(p[1])}</p><div class="chips">${p[2].map(x=>{const[t,i]=ref(x);return chip(t,i)}).join("")}</div></article>`).join("")}</div>`}
 
 function pBusca(q){const r=busca(q,80);
  return`${migalha([[null,"Busca"]])}<header class="titulo"><h1>${q?`Resultados pra "${esc(q)}"`:"Buscar"}</h1><p class="sub">${q?(r.length?`${r.length===80?"Os 80 melhores":r.length} ${r.length>1?"resultados":"resultado"}.`:"Nada encontrado. Tente outro nome, em português ou inglês, ou só o começo da palavra."):""}</p></header><form class="busca grandona" id="busca-pagina" role="search"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV.lupa}</svg><input type="search" name="q" value="${esc(q)}" placeholder="Buscar na wiki" aria-label="Buscar na wiki" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug-pagina"><div class="sug" id="sug-pagina" role="listbox"></div></form><div class="resultados">${r.map(o=>`<a class="card" href="${hrefDe(o)}">${icDe(o,36)}<span><b>${esc(o.n)}</b><small>${esc(subDe(o))}${o.b&&o.b!==o.a?` · <i lang="en">${esc(o.e)}</i>`:""}</small></span></a>`).join("")}</div>`}
 
 function pInicio(){
- const nC=CRIS().length,n=[[fmt(Object.keys(D.items).length),"itens",url.cat("itens")],[nC,"criaturas",url.cat("criaturas")],[fmt(Object.keys(X.estruturas).length),"estruturas",url.cat("estruturas")],[Object.keys(X.biomas).length,"biomas",url.cat("biomas")],[Object.keys(X.encantos).length,"encantamentos",url.cat("encantos")],[Object.keys(MEC).length,"mecânicas",url.cat("mecanicas")]];
+ const T=o=>Object.keys(o).length,it=c=>GUIAS[c]().itens().length;
+ const guias=[["criaturas",CRIS().length,"Vida, dano, o que deixa, onde nasce, quem dá pra domar e montar."],["chefes",CHEFES.length,"Como chamar cada um, quanta vida tem e a recompensa."],["estruturas",familias().length,"Onde fica, se é rara, quem mora lá e o melhor do baú."],["biomas",T(X.biomas),"As cores, o clima e o que só existe em cada um."],
+  ["tool",it("tool"),"Dano, rapidez, durabilidade e poder de cada arma."],["comparador",T(W.cj),"Conjuntos lado a lado, com o bônus de cada um."],["qualidades",7,"De Comum a Único: o que muda e a chance de sair.","tipos de item"],["encantos",T(X.encantos),"O que faz e quanto dá em cada nível."],
+  ["food",it("food"),"Quanto enche, quanto dura e o efeito."],["itens",T(D.items),"Tudo que os mods trazem, com receita e uso."],["mecanicas",T(MEC),"O que funciona diferente, por assunto."],["mods",listaMods().length,"O que cada mod traz pro jogo."]];
  const hoje=new Date(),dia=Math.floor(hoje/864e5),dest=CHEFES[dia%CHEFES.length][0],destC=X.criaturas[dest];
  const lk=x=>{const[t,i]=ref(x);return chip(t,i)};
  return`<section class="capa"><div class="capa-b" aria-hidden="true">${CAPA.map(c=>foto(c,170)).join("")}</div><div class="capa-in"><p class="sobre">Wiki do modpack</p><h1>Tudo que tem no Super Amigos</h1><p class="sub">Como fazer cada item, onde fica cada estrutura, o que cada chefe deixa e o que mudou do Minecraft normal.</p>
- <form class="busca grandona" id="busca-capa" role="search"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV.lupa}</svg><input type="search" name="q" placeholder="Ex.: mochila, golem de pedra-negra, wildfire, panela" aria-label="Buscar na wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug-capa"><div class="sug" id="sug-capa" role="listbox"></div></form>
- <ul class="numeros">${n.map(x=>`<li><a href="${x[2]}"><b>${x[0]}</b> ${x[1]}</a></li>`).join("")}</ul></div></section>
+ <form class="busca grandona" id="busca-capa" role="search"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV.lupa}</svg><input type="search" name="q" placeholder="Ex.: mochila, golem de pedra-negra, wildfire, panela" aria-label="Buscar na wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug-capa"><div class="sug" id="sug-capa" role="listbox"></div></form></div></section>
+ <section class="guias"><div class="cabecalho"><h2>O que você quer ver?</h2></div><div class="guias-g">${guias.map(([k,n,d,r])=>`<a class="guia-c" href="${url.cat(k)}">${ic(CATS[k].ic,44)}<span><b>${esc(CATS[k].t)}</b><small>${esc(d)}</small></span><em>${fmt(n)}${r?` ${r}`:""}</em></a>`).join("")}</div></section>
  <section class="passos"><div class="cabecalho"><h2>Primeiros passos pra quem só jogou o Minecraft normal</h2><p>As dez coisas que mais mudam. Leia antes de sair explorando.</p></div><ol>${PASSOS.map((p,k)=>`<li><span class="n">${k+1}</span><div><h3>${esc(p[0])}</h3><p>${texto(p[1])}</p><div class="chips">${p[2].map(lk).join("")}</div></div></li>`).join("")}</ol></section>
  <section class="portais"><h2>Por assunto</h2><div class="grade-p">${PORTAIS.map(p=>`<article class="portal"><header>${ic(p[2],40)}<div><h3>${esc(p[1])}</h3><p>${esc(p[3])}</p></div></header><div class="chips">${p[4].map(lk).join("")}</div></article>`).join("")}</div></section>
- <a class="convite" href="${url.cat("comparador")}"><span class="convite-i">${["armory_rpgs:destroyer_armor_head","armory_rpgs:destroyer_armor_chest","armory_rpgs:destroyer_armor_legs","armory_rpgs:destroyer_armor_feet"].map(i=>ic(i,52)).join("")}</span><span class="convite-t"><b>Comparador de armaduras</b><small>${Object.keys(W.cj).length} conjuntos e peças lado a lado: proteção, durabilidade, atributos e o que cada conjunto completo dá.</small></span>${sv("seta")}</a>
- <a class="convite q-conv" href="${url.cat("qualidades")}"><span class="convite-i">${RAR.slice(0,4).map(([,n,c])=>`<i class="q-gema" style="--q:${c}" title="${n}"></i>`).join("")}</span><span class="convite-t"><b>Qualidades dos itens</b><small>Todas as qualidades, de Comum a Único, com o que cada uma muda e a chance de sair ao nascer e na reforja.</small></span>${sv("seta")}</a>
  <section class="faixa">${destC?`<article class="destaque"><p class="sobre">Chefe do dia</p><a href="${url.criatura(dest)}" class="dest-l">${icC(dest,72)}<span><b>${esc(nomeC(dest))}</b><small>${esc(modDe(dest.split(":")[0]))}</small></span></a>${CRI[dest]?`<p>${puro(CRI[dest][0])}</p>`:destC.x?`<p>${esc(destC.x[0])}</p>`:""}</article>`:""}
  <article class="destaque"><p class="sobre">Feitos pro pack</p><p>Arena, eco de quem morreu, chat novo e mais: coisas que só existem aqui.</p><div class="chips">${chip("cat","proprios","Ver os mods feitos pro pack")}</div></article>
  <article class="destaque"><p class="sobre">Sem ideia do que procurar?</p><p>Abra uma página qualquer e descubra alguma coisa nova.</p><a class="botao" href="${BASE}aleatoria" data-aleatoria>${sv("dado")} Página aleatória</a></article></section>`}
@@ -536,7 +551,7 @@ function rota(caminho=onde()[0],pergunta=onde()[1]){
   else if(tipo==="encantamento"){h=pEncanto(id);t=nomeN(id)}
   else if(tipo==="mecanica"){h=pMecanica(r[0]);t=(MEC[r[0]]||{}).t||t}
   else if(tipo==="mod"){h=pMod(r[0]);t=modDe(r[0])}
-  else if(tipo==="categoria"){h=pCategoria(r[0]);t=(CATS[r[0]]||{t:"Feitos pro pack"}).t;ativo=r[0]}
+  else if(tipo==="categoria"){h=pCategoria(r[0]||"",q);t=(CATS[r[0]]||{t:"Feitos pro pack"}).t;ativo=r[0]}
   else if(tipo==="armaduras"){h=pArmaduras(q);t="Comparador de armaduras"}
   else if(tipo==="qualidades"&&X.qualidades){h=pQualidades(q);t="Qualidades dos itens"}
   else if(tipo==="busca"){h=pBusca(q.get("q")||"");t="Busca"}
@@ -565,6 +580,7 @@ if(OFF)addEventListener("hashchange",()=>{if(!location.hash||location.hash.start
 /* depois de desenhar: buscas, filtro, receitas que giram, abrir e fechar baú com animação */
 let giro=null;
 function ligaPagina(){
+ main.onclick=null;ligaGuia();
  for(const f of $$("form.busca",main))ligaBusca(f);
  const fi=$("#filtro");if(fi){const cards=$$("#cards .card"),conta=$("#conta");const f=()=>{const q=palavras(norm(fi.value));let n=0;for(const c of cards){const ok=q.every(t=>c.dataset.f.includes(t));c.hidden=!ok;if(ok)n++}conta.textContent=q.length?`${n} de ${cards.length}`:""};fi.addEventListener("input",f)}
  ligaArmaduras();ligaQualidades();
