@@ -144,10 +144,10 @@ const PASSOS=[
 
 /* Mods feitos pro pack (só o que os amigos veem). [nome, o que faz, mecânicas do Manual, ícone] (ícone: item, ou c:ns:id pra criatura) */
 const PROPRIOS=[
-["Classes novas","Quatro classes a mais na árvore de habilidades: Tritão (tridente), Guardião (escudo), Engenheiro (crossbow) e Mutante (mão vazia, vira a Abominação), cada uma com livro, habilidades e passivas.",["m:classes-12","m:classes-13","m:classes-14","m:classes-15","m:arvore-0"],"superamigos:spell_book/tritao"],
+["Classes novas","Cinco classes a mais na árvore de habilidades: Tritão (tridente), Guardião (escudo), Engenheiro (crossbow), Mutante (mão vazia, vira a Abominação) e Ninja (lâmina de pulso, luta com a própria sombra), cada uma com livro, habilidades e passivas.",["m:classes-12","m:classes-13","m:classes-14","m:classes-15","m:classes-16","m:arvore-0"],"superamigos:spell_book/tritao"],
 ["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
 ["Selva do Rei","Jungle com ruínas, três santuários com guardas e o Rei Musgo, um gorila de 12 blocos. Quem vence pode domar o próprio gorila.",["m:chefes-21","m:chefes-22","m:chefes-24","m:chefes-26"],"c:zz_selva:rei"],
-["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco e roleta, valendo esmeralda. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32"],"minecraft:emerald"],
+["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco, roleta e dardos, valendo esmeralda. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32","m:explorar-34"],"minecraft:emerald"],
 ["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-17","m:explorar-18"],"minecraft:diamond_sword"],
 ["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
 ["Cadeira de Praia","Cadeira listrada em 16 cores pra deitar, beber e relaxar.",["m:cozinha-10"],"cadeira:cadeira_de_praia_red"],
