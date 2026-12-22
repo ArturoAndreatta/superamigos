@@ -41,6 +41,14 @@ const CHEFES=[
 /* Texto de criatura que não tem livro dentro do jogo. Fonte: livro do AdventureZ (dentro do jar), wiki do Friends&Foes,
    página do The Graveyard pra 26.3, página do Variants&Ventures e o Manual. */
 const CRI={
+"mutantmonsters:creeper_minion":["Nasce do ovo que o [[c:mutantmonsters:mutant_creeper]] deixa. O próprio Creeper Mutante também solta alguns no meio da luta.","Domado, obedece pelo [[mutantmonsters:creeper_minion_tracker]]."],
+"mutantmonsters:mutant_snow_golem":["Só aparece se você fizer: jogue [[mutantmonsters:chemical_x]] num golem de neve."],
+"mutantmonsters:spider_pig":["Mistura de porco com aranha: sobe parede. Pra ter um, dê [[minecraft:fermented_spider_eye]] a um porco e jogue [[mutantmonsters:chemical_x]] nele. Come cenoura, batata, beterraba, costeleta crua e olho de aranha."],
+"zz_montanha:aguia":["Nasce do [[zz_montanha:ovo_aguia]], do lado de uma fogueira acesa, e é de quem estiver mais perto.","Cresce enquanto está perto de você: filhote, jovem (com 5 dias de jogo, já dá pra montar) e adulta (com 20 dias, aceita baú nas costas e solta raio no fim do mergulho)."],
+"alexsmobs:underminer":["Fantasma de mineiro que fica nas [[e:minecraft:mineshaft|minas abandonadas]]. Só toma dano de magia.","Quebre o bloco que ele estiver minerando: pode ter um minério escondido ali."],
+"naturalist:caterpillar":["É o filhote da [[c:naturalist:butterfly|borboleta]]: nasce quando duas cruzam, e depois faz o casulo pra virar uma."],
+"takesapillage:clay_golem":["Golem que você monta com argila e uma abóbora esculpida em cima."],
+"takesapillage:skirmisher":["Entra nas raids, junto dos outros illagers."],
 "zz_montanha:roc":["Dona do cume da [[m:chefes-14]]. Só desce quando todo mundo que está na montanha se junta no platô lá em cima. Passa quase a luta toda voando: mergulha, sopra vento, chama raio e gira com a asa aberta.","Quebre um cristal de tormenta e ela despenca por uns 8 segundos: é a hora de bater de perto. Vida e golpe crescem com quantos estão lutando. Derrotada, deixa a [[zz_montanha:pena_tormenta]] e um [[zz_montanha:ovo_aguia]] no ninho, e volta depois de 7 dias de jogo."],
 "zz_selva:rei":["Dono da arena no meio da [[m:chefes-21]]. Despenca da copa quando todo mundo que está na selva fica junto na arena, com os três santuários acesos. Soca o chão, varre, arremessa pedregulho e pula por cima das árvores.","Pule as ondas e espere ele cansar: caído, o golpe nas costas vale mais que o dobro. Derrotado, deixa o [[zz_selva:punho_rei]] e um filhote de gorila solto, e volta depois de 7 dias de jogo."],
 "zz_selva:guarda":["Gorila de pedra e musgo que dorme nos [[m:chefes-22|santuários]] da [[m:chefes-21]]. Acorda quando alguém toca na joia apagada e pula em quem foge."],
