@@ -32,12 +32,13 @@ const nomeItem=id=>{if(id.startsWith("#"))return nomeTag(id);return D.names[id]|
 const enItem=id=>(D.en&&D.en[id])||(X.itensExtra[id]&&X.itensExtra[id][1])||"";
 const bonito=id=>{const p=id.split(":").pop().split("/").pop().replace(/_/g," ");return p.charAt(0).toUpperCase()+p.slice(1)};
 const nomeTag=t=>{t=t.slice(1);if(GRUPO[t])return GRUPO[t];if(X.tags&&X.tags[t])return X.tags[t].n;const l=(D.tags[t]||[]).map(nomeItem);return!l.length?bonito(t):l.length===1?l[0]:l.length<4?l.slice(0,-1).join(", ")+" ou "+l[l.length-1]:l[0]+" ou parecido"};
-/* item: atlas do Manual (48 colunas) ou o da wiki (32 colunas). Criatura: retrato 3D, ovo de spawn ou a letra. "c:ns:id" é criatura */
+/* data-i diz de quem é o ícone: o ligaTudo põe link em todo ícone que não estiver dentro de um.
+   Item: atlas do Manual (48 colunas) ou o da wiki (32 colunas). Criatura: retrato 3D, ovo de spawn ou a letra. "c:ns:id" é criatura */
 const ic=(id,z=32)=>{if(id&&id.startsWith("c:"))return icC(id.slice(2),z);if(id&&id.startsWith("#")){const l=listaTag(id);id=l[0]||id}
- const i=D.icons[id];if(i!==undefined)return`<i class="ic" style="--z:${z}px;--x:${i%D.cols};--y:${Math.floor(i/D.cols)}" aria-hidden="true"></i>`;
- const k=IX.get(id);return k===undefined?`<i class="ic none" style="--z:${z}px" aria-hidden="true"></i>`:`<i class="ic extra" style="--z:${z}px;--x:${k%32};--y:${Math.floor(k/32)}" aria-hidden="true"></i>`};
-const icC=(id,z=32)=>{const b=BX.get(id);if(b!==undefined)return`<i class="ic bicho" style="--z:${z}px;--x:${b%20};--y:${Math.floor(b/20)}" aria-hidden="true"></i>`;
- const k=X.ovos.indexOf(id);if(k<0){const n=nomeC(id);return`<i class="ic letra" style="--z:${z}px;--h:${[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%360}" aria-hidden="true">${esc(n.charAt(0))}</i>`}return`<i class="ic ovo" style="--z:${z}px;--x:${k%24};--y:${Math.floor(k/24)}" aria-hidden="true"></i>`};
+ const i=D.icons[id];if(i!==undefined)return`<i class="ic" data-i="${esc(id)}" style="--z:${z}px;--x:${i%D.cols};--y:${Math.floor(i/D.cols)}" aria-hidden="true"></i>`;
+ const k=IX.get(id);return k===undefined?`<i class="ic none" data-i="${esc(id||"")}" style="--z:${z}px" aria-hidden="true"></i>`:`<i class="ic extra" data-i="${esc(id)}" style="--z:${z}px;--x:${k%32};--y:${Math.floor(k/32)}" aria-hidden="true"></i>`};
+const icC=(id,z=32)=>{const b=BX.get(id);if(b!==undefined)return`<i class="ic bicho" data-i="c:${esc(id)}" style="--z:${z}px;--x:${b%20};--y:${Math.floor(b/20)}" aria-hidden="true"></i>`;
+ const k=X.ovos.indexOf(id);if(k<0){const n=nomeC(id);return`<i class="ic letra" data-i="c:${esc(id)}" style="--z:${z}px;--h:${[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%360}" aria-hidden="true">${esc(n.charAt(0))}</i>`}return`<i class="ic ovo" data-i="c:${esc(id)}" style="--z:${z}px;--x:${k%24};--y:${Math.floor(k/24)}" aria-hidden="true"></i>`};
 /* retrato grande (512 px), pra onde o bicho aparece com mais de 100 px. Sem arquivo, cai no desenho pequeno */
 const foto=(id,z)=>{const u=OFF?(WIKI_OFF.r||{})[id]:BX.has(id)&&BASE+"bichos/"+id.replace(":","__")+".webp"+V;return u?`<img class="foto" src="${u}" style="--z:${z}px" width="${z}" height="${z}" alt="" decoding="async">`:icC(id,z)};
 const listaTag=t=>D.tags[t.slice(1)]||(X.tags[t.slice(1)]||{}).l||[];
@@ -46,13 +47,13 @@ const nomeE=id=>NOMES_E[id]||(X.estruturas[id]&&X.estruturas[id].n)||bonito(id);
 const nomeB=id=>(X.biomas[id]&&X.biomas[id].n)||bonito(id);
 const nomeN=id=>(X.encantos[id]&&X.encantos[id].n)||bonito(id);
 const caminho=id=>id.replace(":","/");
-const url={item:id=>BASE+"item/"+caminho(id),criatura:id=>BASE+"criatura/"+caminho(id),estrutura:id=>BASE+"estrutura/"+caminho(id),bioma:id=>BASE+"bioma/"+caminho(id),
+const url={grupo:t=>BASE+"grupo/"+caminho(t.replace(/^#/,"")),item:id=>BASE+"item/"+caminho(id),criatura:id=>BASE+"criatura/"+caminho(id),estrutura:id=>BASE+"estrutura/"+caminho(id),bioma:id=>BASE+"bioma/"+caminho(id),
  encanto:id=>BASE+"encantamento/"+caminho(id),mecanica:id=>BASE+"mecanica/"+id,mod:ns=>BASE+"mod/"+ns,cat:c=>c==="comparador"?BASE+"armaduras":c==="qualidades"?BASE+"qualidades":BASE+"categoria/"+c};
 const temItem=id=>!!(D.items[id]||D.names[id]||X.itensExtra[id]);
 
 /* chip: link com ícone, pra qualquer tipo de página */
 function chip(tipo,id,rot){
- if(tipo==="item"){if(id.startsWith("#")){const l=D.tags[id.slice(1)]||(X.tags[id.slice(1)]||{}).l;if(l&&l.length===1)id=l[0];else return`<span class="chip tag" title="${esc((l||[]).map(nomeItem).join(", ")||id)}">${ic(id,22)}${esc(rot||nomeTag(id))}</span>`}return`<a class="chip" href="${url.item(id)}" data-dica="${esc(id)}">${ic(id,22)}${esc(rot||nomeItem(id))}</a>`}
+ if(tipo==="item"){if(id.startsWith("#")){const l=D.tags[id.slice(1)]||(X.tags[id.slice(1)]||{}).l;if(l&&l.length===1)id=l[0];else return l&&l.length?`<a class="chip tag" href="${url.grupo(id)}" title="${esc(l.map(nomeItem).join(", "))}">${ic(id,22)}${esc(rot||nomeTag(id))}</a>`:`<span class="chip tag">${ic(id,22)}${esc(rot||nomeTag(id))}</span>`}return`<a class="chip" href="${url.item(id)}" data-dica="${esc(id)}">${ic(id,22)}${esc(rot||nomeItem(id))}</a>`}
  if(tipo==="criatura")return X.criaturas[id]?`<a class="chip" href="${url.criatura(id)}">${icC(id,22)}${esc(rot||nomeC(id))}</a>`:`<span class="chip">${esc(rot||bonito(id))}</span>`;
  if(tipo==="estrutura")return`<a class="chip" href="${url.estrutura(id)}">${sv("casa")}${esc(rot||nomeE(id))}</a>`;
  if(tipo==="bioma")return`<a class="chip" href="${url.bioma(id)}">${sv("folha")}${esc(rot||nomeB(id))}</a>`;
@@ -68,7 +69,7 @@ const puro=t=>String(t).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(x,id,l)=>{i
 const SV={balanca:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/>',mais:'<path d="M12 5v14M5 12h14"/>',certo:'<path d="M5 12.5l4.5 4.5L19 7"/>',xis:'<path d="M7 7l10 10M17 7L7 17"/>',lupa:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',lua:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',casa:'<path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/>',folha:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',como:'<path d="M6 3.5l12 8.2-5.4 1.1 3 5.7-2.6 1.4-3-5.8-4 3.8z"/>',cuida:'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.4M12 17v.1"/>',dado:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/>',baixo:'<path d="M6 9l6 6 6-6"/>',fora:'<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>'};
 const sv=n=>`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV[n]}</svg>`;
 const guarda={le:(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch{return p}},poe:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const NOMES_EN=guarda.le("nomes","pt")==="en",PT_DE={};  /* botão PT/EN: ver nomesDoPack */
+const NOMES_EN=guarda.le("nomes","pt")==="en",PT_DE={},PT_JOGO={};  /* botão PT/EN: ver nomesDoPack */
 
 /* ---------------------------------------------------------------- índices montados uma vez */
 let MEC={},CATS={},IDX=[],REV=null;
@@ -211,7 +212,7 @@ function receitas(id){const rs=receitasDe(id);if(!rs.length)return"";
 const secao=(t,h,id)=>h?`<section class="sec"${id?` id="${id}"`:""}><h2>${t}</h2>${h}</section>`:"";
 /* linha de saque que sorteia um grupo ("Arma única") aberta item por item, todos com a mesma chance */
 const abreGrupo=d=>{if(!d[0].startsWith("#"))return[d];const l=listaTag(d[0]);return l.map(i=>[i,d[1],d[2],d[3]/l.length,d[4],d[5]])};
-const linkSaque=(i,z)=>i.startsWith("#")?`<span class="sort-i">${ic(i,z)}${esc(nomeTag(i))}</span>`:`<a href="${url.item(i)}">${ic(i,z)}${esc(nomeItem(i))}</a>`;
+const linkSaque=(i,z)=>i.startsWith("#")?`<a href="${url.grupo(i)}">${ic(i,z)}${esc(nomeTag(i))}</a>`:`<a href="${url.item(i)}">${ic(i,z)}${esc(nomeItem(i))}</a>`;
 /* o conteúdo do grupo só é desenhado quando a pessoa abre: repetido em cada baú, a página passava de 500 KB */
 document.addEventListener("toggle",e=>{const g=e.target.open&&e.target.matches("details.sorteio")&&e.target.querySelector("[data-grupo]:empty");if(g)g.innerHTML=listaTag(g.dataset.grupo).map(i=>chip("item",i)).join("")},true);
 const pct=c=>c<0?"varia":c>=.995?"sempre":c>=.1?Math.round(c*100)+"%":c>=.001?(Math.round(c*1000)/10).toLocaleString("pt-BR")+"%":"menos de 0,1%";
@@ -219,6 +220,9 @@ const qtd=(a,b)=>a===b?`${a}`:`${a} a ${b}`;
 function infobox(titulo,img,linhas,extra=""){return`<aside class="info"><h2>${esc(titulo)}</h2>${img?`<div class="quadro">${img}</div>`:""}<dl>${linhas.filter(l=>l&&l[1]!==undefined&&l[1]!==""&&l[1]!==null).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${extra}</aside>`}
 function grade(lista,lim=36,cl="grade"){if(!lista.length)return"";const id="g"+Math.random().toString(36).slice(2,8),mais=lista.length-lim;
  return`<div class="${cl}">${lista.slice(0,lim).join("")}</div>${mais>0?`<div class="resto" id="${id}" hidden><div class="${cl}">${lista.slice(lim).join("")}</div></div><button type="button" class="mais" data-abre="${id}">Mostrar mais ${mais} ${sv("baixo")}</button>`:""}`}
+/* grupo de itens que valem a mesma coisa numa receita, ou que o baú sorteia ("Arma única") */
+function pGrupo(t){const l=listaTag("#"+t).filter(temItem),n=nomeTag("#"+t);if(!l.length)return pNada();
+ return cabeca(n,"",[[url.cat("itens"),"Itens"],[null,n]],ic(l[0],56))+`<p class="lead">${l.length>1?`São ${l.length} itens. Onde a wiki fala deste grupo, vale qualquer um deles.`:"Só um item entra neste grupo."}</p><div class="usos">${l.map(i=>`<a class="uso" href="${url.item(i)}" data-dica="${esc(i)}">${ic(i,34)}<span><b>${esc(nomeItem(i))}</b><small>${esc(modDe(i.split(":")[0]))}</small></span></a>`).join("")}</div>`}
 const migalha=l=>`<nav class="migalha" aria-label="Você está em"><a href="${BASE}">Wiki</a>${l.map(([h,t])=>` <span aria-hidden="true">/</span> ${h?`<a href="${h}">${esc(t)}</a>`:`<span>${esc(t)}</span>`}`).join("")}</nav>`;
 const cabeca=(t,en,mig,ico="")=>{const pt=PT_DE[t],sub=pt||en;return`${migalha(mig)}<header class="titulo${ico?" com-ic":""}">${ico?`<span class="ic-topo" aria-hidden="true">${ico}</span>`:""}<h1${pt?' lang="en"':""}>${esc(t)}</h1>${sub&&norm(sub)!==norm(t)?`<p class="en"${pt?"":' lang="en"'}>${esc(sub)}</p>`:""}</header>`};
 const rodapeCats=l=>`<footer class="cats"><span>Categorias:</span> ${l.filter(Boolean).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</footer>`;
@@ -251,7 +255,8 @@ const preco=l=>l.map(([i,n])=>`<a class="linha preco" href="${url.item(i)}">${ic
 const tabelaTroca=(l,dir)=>`<table class="saque"><thead><tr><th>Quem</th><th>Você paga</th><th>${dir?"Recebe":"Leva"}</th></tr></thead><tbody>${l.map(t=>`<tr><td><b>${esc(t[0])}</b>${t[1]?`<small class="niv">${nivel(t[1])}</small>`:""}</td><td><div class="fila">${preco(t[2])}</div></td><td>${preco([t[3]])}${t[5]?' <span class="obs" title="Vem encantado, tingido ou com outro detalhe sorteado">com detalhe sorteado</span>':""}</td></tr>`).join("")}</tbody></table><p class="nota-r">Preço de tabela: muda com a procura e com a sua fama na vila.</p>`;
 /* bônus do jogo com a frase ajeitada */
 const bonus=(a,b)=>[a,b.replace(/^Enderman não (?:te ataca|ataca você)/,"enderman não ataca você").replace(/^Piglins não (?:te ataca|ataca você)/,"piglins não atacam você").replace(/^Espectros não (?:te ataca|ataca você)/,"phantoms não atacam você").replace("em 1 blocos","em 1 bloco")];
-const frase=t=>t.charAt(0).toUpperCase()+t.slice(1);
+/* no texto do Advanced Netherite, "Espectro" é o Phantom */
+const frase=t=>(t=t.replace(/Espectros não te ataca\b/g,"Phantoms não te atacam").replace(/(Membrana de|matar) Espectro/g,"$1 Phantom").replace(/Piglin-Zumbi/g,nomeC("minecraft:zombified_piglin"))).charAt(0).toUpperCase()+t.slice(1);
 
 /* no que vira sem ser receita (ferramenta, tempo, capsídeo...): o que aparece embaixo do nome */
 const VIRA={mao:"na mão",comer:"às vezes, ao comer",machado:"com o machado",enxada:"com a enxada",pa:"com a pá",tempo:"com o tempo",agua:"na água",capsideo:"no capsídeo",placa:"na placa de teleporte"};
@@ -625,6 +630,7 @@ function rota(caminho=onde()[0],pergunta=onde()[1]){
   else if(tipo==="item"){h=pItem(id);t=nomeItem(id)}
   else if(tipo==="criatura"){h=pCriatura(id);t=nomeC(id)}
   else if(tipo==="estrutura"){h=pEstrutura(id);t=nomeE(id)}
+  else if(tipo==="grupo"){h=pGrupo(id);t=nomeTag("#"+id)}
   else if(tipo==="bioma"){h=pBioma(id);t=nomeB(id)}
   else if(tipo==="encantamento"){h=pEncanto(id);t=nomeN(id)}
   else if(tipo==="mecanica"){h=pMecanica(r[0]);t=(MEC[r[0]]||{}).t||t}
@@ -657,37 +663,53 @@ if(OFF)addEventListener("hashchange",()=>{if(!location.hash||location.hash.start
 
 /* nome de item, bicho ou estrutura no meio de um texto vira link sozinho, uma vez por parágrafo. Palavra solta e comum
    (NAO_LIGA) fica de fora; nome de duas palavras ou mais entra sempre. Vale o nome da tela, o português e o do jogo */
-const NAO_LIGA=new Set("terra ar agua lava areia pedra vidro livro mapa cama porta placa bau barril tapete corda osso linha papel vaca porco gato lobo cavalo peixe abelha musgo gelo neve argila luz arco escudo flecha balde carvao trigo ovo couro pena tijolo folha tocha escada vela bigorna caldeirao bandeira quadro semente raiz galho cano sino corrente barreira estrutura bloco comida arma armadura espada machado picareta pa enxada tridente vaso pote grama flor cogumelo rosa samambaia cacto cana bambu abobora melancia cenoura batata beterraba pao bolo biscoito maca mel acucar leite sela rede isca vara runa anel colar gema estante arqueiro guardiao dragao espectro altar corrupcao dente mangueira verdejante murmurio pesadelo arbusto pelagem etiqueta mosca trouxa larva tigela cesto".split(" "));
-let NOMEL=null;
+const NAO_LIGA=new Set("terra ar agua lava areia pedra vidro livro mapa cama porta placa bau barril tapete corda osso linha papel vaca porco gato lobo cavalo peixe abelha musgo gelo neve argila luz arco escudo flecha balde carvao trigo ovo couro pena tijolo folha tocha escada vela bigorna caldeirao bandeira quadro semente raiz galho cano sino corrente barreira estrutura bloco comida arma armadura espada machado picareta pa enxada tridente vaso pote grama flor cogumelo rosa samambaia cacto cana bambu abobora melancia cenoura batata beterraba pao bolo biscoito maca mel acucar leite sela rede isca vara runa anel colar gema estante arqueiro guardiao dragao espectro altar corrupcao dente mangueira verdejante murmurio pesadelo arbusto pelagem etiqueta mosca trouxa larva tigela cesto pega alvo laco xama".split(" "));
+let NOMEL=null,NOMEX=null;
 const chaveL=s=>norm(s).split(/[^a-z0-9]+/).filter(Boolean).map(w=>w.length>3?w.replace(/s$/,""):w).join(" ");
 function nomesLink(){
- if(NOMEL)return NOMEL;NOMEL=new Map();
- const poe=(n,href,id)=>{if(!n)return;for(const x of new Set([n,PT_DE[n]])){if(!x)continue;const k=chaveL(x),p=k.split(" ").length;if(!k||p>6||p<2&&(k.length<5||NAO_LIGA.has(k)||NAO_LIGA.has(norm(x))))continue;if(!NOMEL.has(k))NOMEL.set(k,[href,id])}};
- for(const id of CRIS())poe(nomeC(id),url.criatura(id),"c:"+id);
+ if(NOMEL)return NOMEL;NOMEL=new Map();NOMEX=new Map();
+ const poe=(n,href,id)=>{if(!n)return;for(const x of new Set([n,PT_DE[n],PT_JOGO[n]])){if(!x)continue;const k=chaveL(x),p=k.split(" ").length;if(!k||p>6||p<2&&(k.length<3||NAO_LIGA.has(k)||NAO_LIGA.has(norm(x))))continue;if(!NOMEL.has(k))NOMEL.set(k,[href,id])}};
+ for(const id of CRIS())poe(nomeC(id),url.criatura(id),"c:"+id);poe("Águia-rainha",url.criatura("zz_montanha:roc"),"c:zz_montanha:roc");
  const its=[...new Set([...Object.keys(D.items),...Object.keys(D.names),...Object.keys(X.itensExtra)])].filter(temItem).sort((a,b)=>b.startsWith("minecraft:")-a.startsWith("minecraft:"));
- for(const id of its)poe(nomeItem(id),url.item(id),id);
+ for(const id of its){poe(nomeItem(id),url.item(id),id);for(const x of[nomeItem(id),PT_DE[nomeItem(id)]])if(x&&!NOMEX.has(chaveL(x)))NOMEX.set(chaveL(x),[url.item(id),id])}
  for(const id of Object.keys(X.estruturas))if(nomeE(id).includes(" "))poe(nomeE(id),url.estrutura(id),"e:"+id);
  for(const id of its)if(enItem(id).includes(" "))poe(enItem(id),url.item(id),id);
  return NOMEL}
+const BLOCOL="p,dd,li,td,th,h3,.estacao,.g-jt,.nota,.passo";
+/* regra da wiki: item, bicho ou estrutura que aparece na tela sempre leva até a página dele. Ícone solto vira link;
+   título de cartão e nome da bancada seguem o ícone do lado; nome no meio do texto, pelo ligaNomes */
+const paginaDe=i=>!i?"":i.startsWith("c:")?X.criaturas[i.slice(2)]?url.criatura(i.slice(2)):"":temItem(i)?url.item(i):"";
+const poeA=(el,href,rot)=>{const a=document.createElement("a");a.href=href;if(rot){a.className="ic-a";a.setAttribute("aria-label",rot);el.replaceWith(a);a.append(el)}else{a.className="auto";a.append(...el.childNodes);el.append(a)}};
+function ligaTudo(raiz,eu){
+ for(const i of $$(".ic[data-i]",raiz)){const id=i.dataset.i,h=paginaDe(id);if(!h||id===eu||i.closest("a,button,summary,label,select,h1,.ic-topo,.quadro,.atual,.grande"))continue;
+  const li=i.closest(".destinos li,.estacao"),r=li&&$(li.matches("li")?"b":"span",li);
+  if(r&&!$("a",r)&&(li.matches("li")||chaveL(r.textContent).includes(chaveL(nomeItem(id)))))poeA(r,h);
+  poeA(i,h,id.startsWith("c:")?nomeC(id.slice(2)):nomeItem(id))}
+ ligaNomes(raiz,eu)}
+const euAgora=()=>{const o=(OFF?location.hash:location.pathname).split("/").slice(-3),p={item:"",criatura:"c:",estrutura:"e:"}[o[0]];return p===undefined?"":p+o[1]+":"+o[2]};
+/* filtro de guia, comparador e grupo aberto desenham depois: o que entrar na página passa pela mesma regra */
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1&&n.isConnected&&!n.closest("a"))ligaTudo(n,euAgora())}).observe(main,{childList:true,subtree:true});
+/* palavra comum (Ovo, Areia) só é o item quando está sozinha entre vírgulas, com maiúscula, em lista de ingrediente ou etiqueta */
+const LISTA=".nota-r,li.item";
 function ligaNomes(raiz,eu){
+ const solto=(ps,i,q,t)=>lista&&/^\p{Lu}/u.test(ps[i][0])&&/(^|[,.:])\s*$/.test(t.slice(0,ps[i].index))&&/^\s*($|[,.])/.test(t.slice(ps[i+q-1].index+ps[i+q-1][0].length));let lista=false;
  const N=nomesLink(),it=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),nos=[];
- while(it.nextNode()){const n=it.currentNode,p=n.parentElement;if(n.data.trim().length>4&&p.closest("p,dd,.estacao")&&!p.closest("a,button,summary,code,select,label,nav,.chip,.obs,.externo,[lang=en]"))nos.push(n)}
+ while(it.nextNode()){const n=it.currentNode,p=n.parentElement;if(n.data.trim().length>2&&p.closest(BLOCOL)&&!p.closest("h1,h2,a,button,summary,code,select,label,nav,.chip,.obs,.externo,[lang=en]"))nos.push(n)}
  for(const n of nos){
   const t=n.data,ps=[...t.matchAll(/[\p{L}\p{N}]+/gu)],fr=[];let fim=0,mudou=false;
-  const bloco=n.parentElement.closest("p,dd,.estacao"),tem=new Set($$("a",bloco).map(a=>a.getAttribute("href")));
+  lista=!!n.parentElement.closest(LISTA);const bloco=n.parentElement.closest(BLOCOL),tem=new Set($$("a:not(.ic-a)",bloco).map(a=>a.getAttribute("href")));
   for(let i=0;i<ps.length;i++)for(let q=Math.min(6,ps.length-i);q>0;q--){
-   const a=ps[i].index,u=ps[i+q-1],b=u.index+u[0].length,s=t.slice(a,b);if(/[.,;:!?()]/.test(s))continue;
-   const m=N.get(chaveL(s));if(!m)continue;
+   const a=ps[i].index,u=ps[i+q-1],b=u.index+u[0].length,s=t.slice(a,b);if(/[.,;:!?()]/.test(s)||t[a-1]==="-"||t[b]==="-"&&/\p{L}/u.test(t[b+1]||""))continue;
+   const m=N.get(chaveL(s))||(solto(ps,i,q,t)&&NOMEX.get(chaveL(s)));if(!m)continue;
    if(m[1]!==eu&&!tem.has(m[0])){tem.add(m[0]);fr.push(t.slice(fim,a));const l=document.createElement("a");l.href=m[0];l.textContent=s;l.className="auto";fr.push(l);fim=b;mudou=true}
    i+=q-1;break}
-  if(mudou){fr.push(t.slice(fim));n.replaceWith(...fr)}}}
+  if(mudou){fr.push(t.slice(fim));/* dentro de flex cada pedaço viraria uma coluna */if(n.isConnected&&/flex|grid/.test(getComputedStyle(n.parentElement).display)){const x=document.createElement("span");x.append(...fr);n.replaceWith(x)}else n.replaceWith(...fr)}}}
 
 /* depois de desenhar: buscas, filtro, receitas que giram, abrir e fechar baú com animação */
 let giro=null;
 function ligaPagina(){
  main.onclick=null;ligaGuia();
- const ond=(OFF?location.hash:location.pathname).split("/").slice(-3),eu={item:"",criatura:"c:",estrutura:"e:"}[ond[0]];
- if($(".corpo",main))ligaNomes($(".corpo",main),eu===undefined?"":eu+ond[1]+":"+ond[2]);
+ ligaTudo(main,euAgora());
  for(const f of $$("form.busca",main))ligaBusca(f);
  const fi=$("#filtro");if(fi){const cards=$$("#cards .card"),conta=$("#conta");const f=()=>{const q=palavras(norm(fi.value));let n=0;for(const c of cards){const ok=q.every(t=>c.dataset.f.includes(t));c.hidden=!ok;if(ok)n++}conta.textContent=q.length?`${n} de ${cards.length}`:""};fi.addEventListener("input",f)}
  ligaArmaduras();ligaQualidades();
@@ -732,7 +754,7 @@ function junta(k){
    PT/EN da barra, todos com o nome original em inglês. O inglês (.e, D.en) nunca muda: é ele que vai no link da Minecraft
    Wiki e na lista da bússola. PT_DE guarda o português de cada nome trocado, pro subtítulo e pra busca */
 function nomesDoPack(){
- const tr=(pt,en,t)=>{if(!pt)return pt;const g=nomeGamer(pt,en,t);if(!NOMES_EN||!en)return g;PT_DE[en]=g;return en};
+ const tr=(pt,en,t)=>{if(!pt)return pt;const g=nomeGamer(pt,en,t);if(g!==pt)PT_JOGO[NOMES_EN&&en?en:g]=pt;if(!NOMES_EN||!en)return g;PT_DE[en]=g;return en};
  for(const id of new Set([...Object.keys(D.items),...Object.keys(D.names)])){const en=enItem(id);if(D.items[id])D.items[id][0]=tr(D.items[id][0],en);if(D.names[id])D.names[id]=tr(D.names[id],en)}
  for(const v of Object.values(X.itensExtra))v[0]=tr(v[0],v[1]);
  for(const[id,c]of Object.entries(X.criaturas)){c.n=tr(c.n,c.e,"criatura");if(NOMES[id])NOMES[id]=tr(NOMES[id],c.e,"criatura")}
