@@ -217,8 +217,51 @@ const AJUDA={
 const NA_MAO=[
 {t:"mao",i:["baseado:flor_de_cannabis"],tool:"baseado:dichavador",o:["baseado:erva_dichavada",1],dica:"Segure o botão direito com o dichavador na mão e a flor no inventário."},
 {t:"mao",i:["baseado:erva_dichavada","minecraft:paper"],o:["baseado:baseado",1],dica:"Segure o botão direito com a erva na mão e o papel no inventário."},
-{t:"mao",i:["baseado:baseado"],tool:"baseado:isqueiro",o:["baseado:baseado_aceso",1],dica:"Segure o botão direito com o baseado na mão e o isqueiro no inventário."}
+{t:"mao",i:["baseado:baseado"],tool:"baseado:isqueiro",o:["baseado:baseado_aceso",1],dica:"Segure o botão direito com o baseado na mão e o isqueiro no inventário."},
+{t:"mao",i:["minecraft:glass_bottle"],tool:"graveyard:bone_dagger",o:["graveyard:vial_of_blood",1],dica:"Bata num villager com a adaga de osso, com um frasco vazio na barra de itens."},
+{t:"mao",i:["waystones:blank_scroll"],o:["waystones:bound_scroll",1],dica:"Clique numa waystone com o pergaminho em branco na mão. Ele fica preso a ela."},
+{t:"placa",i:["waystones:dormant_shard"],o:["waystones:attuned_shard",1],dica:"Deixe o fragmento numa placa de teleporte até ele sintonizar."},
+{t:"agua",i:["alexsmobs:banana_slug_slime_block"],o:["alexsmobs:crystalized_banana_slug_mucus",1],dica:"Ponha o bloco na água: ele seca a água em volta e vira muco."},
+{t:"tempo",i:["farmersdelight:organic_compost"],o:["farmersdelight:rich_soil",1],dica:"Deixe o bloco no chão. Sol, água por perto e cogumelos aceleram."},
+{t:"mao",i:["minecraft:flower_pot"],o:["alexsmobs:potted_flutter",1],dica:"Use o vaso num florante domado."},
+{t:"mao",i:["farmersdelight:rice"],o:["alexsmobs:shrimp_fried_rice",1],dica:"Dê o arroz a um camarão-louva-a-deus domado (Shift + clique), com uma fornalha ou fogueira por perto."},
+{t:"comer",i:["fishofthieves:mango"],o:["fishofthieves:mango_pit",1],dica:"Às vezes sobra quando você come a manga."},
+{t:"comer",i:["fishofthieves:pomegranate"],o:["fishofthieves:pomegranate_seeds",1],dica:"Às vezes sobram quando você come a romã."},
+{t:"mao",i:["minecraft:pumpkin"],tool:"minecraft:shears",o:["minecraft:carved_pumpkin",1],dica:"Clique com a tesoura na abóbora colocada no chão."},
+{t:"mao",i:["minecraft:map"],o:["minecraft:filled_map",1],dica:"Clique com o botão direito com o mapa vazio na mão."},
+{t:"mao",i:["minecraft:writable_book"],o:["minecraft:written_book",1],dica:"Escreva e assine o livro. Depois de assinado, não dá mais pra mudar."}
 ];
+/* Uso que não é receita nem vira outro item: [ícone, título, texto]. Fato tirado do Manual, do jar ou do código do mod.
+   Os que valem pra um grupo inteiro (melhoria de mochila, molde de enfeite) saem do usoGrupo, no wiki.js */
+const RITUAL=["c:graveyard:lich","Chamar o Campeão Corrompido","De noite, no [[graveyard:altar]], com um [[graveyard:vial_of_blood]] cheio e as três peças do cajado de osso: [[graveyard:upper_bone_staff]], [[graveyard:middle_bone_staff]] e [[graveyard:lower_bone_staff]]."];
+const GOLEMF=["c:minecraft:iron_golem","Montar um golem de ferro","4 [[minecraft:iron_block]] em T e uma [[minecraft:carved_pumpkin]] em cima."],GOLEMN=["c:minecraft:snow_golem","Montar um golem de neve","2 [[minecraft:snow_block]] empilhados e uma [[minecraft:carved_pumpkin]] em cima."],GOLEMC=["c:minecraft:copper_golem","Montar um golem de cobre","1 [[minecraft:copper_block]] e uma [[minecraft:carved_pumpkin]] em cima."];
+const ALTARN=["c:adventurez:blackstone_golem","Chamar o Golem de Pedra-negra","No Nether, ponha um [[adventurez:gilded_blackstone_shard]] em cada um dos 4 [[adventurez:chiseled_polished_blackstone_holder]] do altar."];
+const WITHERI=["c:minecraft:wither","Chamar o Wither","3 [[minecraft:wither_skeleton_skull]] em cima de [[minecraft:soul_sand]] ou [[minecraft:soul_soil]] em T. Veja antes: [[m:chefes-13]]"];
+const USO={
+"graveyard:altar":[RITUAL],"graveyard:vial_of_blood":[RITUAL],"graveyard:upper_bone_staff":[RITUAL],"graveyard:middle_bone_staff":[RITUAL],"graveyard:lower_bone_staff":[RITUAL],
+"minecraft:carved_pumpkin":[GOLEMF,GOLEMN,GOLEMC],"minecraft:iron_block":[GOLEMF],"minecraft:snow_block":[GOLEMN],"minecraft:copper_block":[GOLEMC],
+"adventurez:gilded_blackstone_shard":[ALTARN],"adventurez:chiseled_polished_blackstone_holder":[ALTARN],
+"minecraft:wither_skeleton_skull":[WITHERI],"minecraft:soul_sand":[WITHERI],"minecraft:soul_soil":[WITHERI],
+...Object.fromEntries(["naturalist:fur","naturalist:fat","naturalist:tooth"].map(i=>[i,[[i,"Só coleção","Nenhuma receita do pack usa este item."]]])),
+"alexsmobs:mysterious_worm":[["c:alexsmobs:void_worm","Chamar o Verme do Vazio","Jogue no void do End. Vá de armadura boa."]],
+"alexsmobs:capsid":[["alexsmobs:capsid","Transformar item","[[minecraft:cod]] vira [[alexsmobs:cosmic_cod]], [[alexsmobs:mosquito_larva]] vira [[alexsmobs:mysterious_worm]], [[alexsmobs:music_disc_thime]] vira [[alexsmobs:music_disc_daze]] e [[alexsmobs:dimensional_carver]] vira [[alexsmobs:shattered_dimensional_carver]]."]],
+"alexsmobs:mungal_spores":[["c:alexsmobs:bunfungus","Criar um Bunfungus","Dê vários a um coelho, e ele cresce e passa a atacar monstros."]],
+"alexsmobs:fish_oil":[["c:alexsmobs:bald_eagle","Domar águia","Dê o óleo pra ela."]],
+"alexsmobs:acacia_blossom":[["c:alexsmobs:elephant","Domar elefante","Só o que não tem presa, ou filhote de qualquer um."]],
+"alexsmobs:cosmic_cod":[["c:alexsmobs:cosmaw","Domar o cosmaw","Dê o bacalhau cósmico pra ele."]],
+"alexsmobs:lobster_tail":[["c:alexsmobs:mimic_octopus","Domar bicho","Crua, doma [[c:alexsmobs:mimic_octopus]] e [[c:alexsmobs:mudskipper]]."]],
+"alexsmobs:ancient_dart":[["c:alexsmobs:capuchin_monkey","Armar o macaco-prego","Dê pro seu macaco domado: ele passa a atirar dardo que perfura."]],
+"alexsmobs:pigshoes":[["c:alexsmobs:tusklin","Ferrar o tusklin","Com a ferradura, ele carrega você por mais tempo."]],
+"alexsmobs:mimicream":[["minecraft:diamond_sword","Copiar um item","8 em volta de uma ferramenta, arma ou armadura na bancada: sai uma cópia quase sem durabilidade, com quase todos os encantamentos."]],
+"alexsmobs:bison_fur_block":[["minecraft:leather_boots","Forrar uma bota","Na bancada, junto com qualquer bota: ela anda por cima da neve fofa sem afundar nem congelar."]],
+"zz_montanha:pelo_gelo":[["minecraft:iron_chestplate","Forrar armadura","2 pelos e uma peça de armadura na bancada: ela segura o frio da montanha, sem perder encantamento nem durabilidade."]],
+"mutantmonsters:chemical_x":[["c:mutantmonsters:mutant_zombie","Virar mutante","Jogue num mob normal: ele vira a versão mutante, se tiver uma."]],
+"archers:auto_fire_hook":[["minecraft:anvil","Pôr numa arma","Na bigorna, com um arco ou crossbow: ela atira sozinha quando termina de carregar."]],
+"jewelry:socket_mount":[["minecraft:anvil","Abrir um engaste","Na bigorna, com uma peça de armadura. Depois, encaixe nela uma gema lapidada: [[jewelry:ruby]], [[jewelry:sapphire]], [[jewelry:jade]], [[jewelry:topaz]], [[jewelry:citrine]] ou [[jewelry:tanzanite]]."]],
+"jewelry:jewelers_kit":[["jewelry:ruby","Lapidar gema","Cada gema tem de 4 a 5 cortes, e cada corte dá um bônus. Veja na página de cada uma: [[jewelry:ruby]], [[jewelry:sapphire]], [[jewelry:jade]], [[jewelry:topaz]], [[jewelry:citrine]] e [[jewelry:tanzanite]]."]],
+"minecraft:amethyst_shard":[["minecraft:anvil","Reforjar a qualidade","Na [[minecraft:anvil]], aba de reforja: sorteia outra qualidade pro item. Chances em [[cat:qualidades]]"]],
+"travelersbackpack:blank_upgrade":[["travelersbackpack:standard","Voltar a mochila pro começo","Shift + clique numa mochila no chão: ela volta pro nível Couro e larga em volta tudo que tinha dentro, itens e melhorias."]]
+};
 /* Efeito de item que não vem no número nem na dica do jogo */
 const FAZ={
 "baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
