@@ -152,7 +152,7 @@ const PASSOS=[
 
 /* Mods feitos pro pack (só o que os amigos veem). [nome, o que faz, mecânicas do Manual, ícone] (ícone: item, ou c:ns:id pra criatura) */
 const PROPRIOS=[
-["Classes novas","Cinco classes a mais na árvore de habilidades: Tritão (tridente), Guardião (escudo), Engenheiro (crossbow), Mutante (mão vazia, vira a Abominação) e Ninja (lâmina de pulso, luta com a própria sombra), cada uma com livro, habilidades e passivas.",["m:classes-12","m:classes-13","m:classes-14","m:classes-15","m:classes-16","m:arvore-0"],"superamigos:spell_book/tritao"],
+["Classes novas","Seis classes a mais na árvore de habilidades: Tritão (tridente), Guardião (escudo), Engenheiro (crossbow), Mutante (mão vazia, vira a Abominação), Ninja (lâmina de pulso, luta com a própria sombra) e Enxofre (florete, luta se teleportando), cada uma com livro, habilidades e passivas.",["m:classes-12","m:classes-13","m:classes-14","m:classes-15","m:classes-16","m:classes-17","m:arvore-0"],"superamigos:spell_book/tritao"],
 ["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
 ["Selva do Rei","Jungle com ruínas, três santuários com guardas e o Rei Musgo, um gorila de 12 blocos. Quem vence pode domar o próprio gorila.",["m:chefes-21","m:chefes-22","m:chefes-24","m:chefes-26"],"c:zz_selva:rei"],
 ["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco, roleta e dardos, valendo esmeralda. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32","m:explorar-34"],"minecraft:emerald"],

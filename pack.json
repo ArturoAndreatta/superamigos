@@ -1,45 +1,44 @@
 {
- "versao": "1.78.0",
+ "versao": "1.79.0",
  "data": "2026-12-22",
- "arquivo": "Distant-Horizons-Arturo-1.78.0.mrpack",
- "tamanho": 9622641,
+ "arquivo": "Distant-Horizons-Arturo-1.79.0.mrpack",
+ "tamanho": 10053080,
  "mods": 241,
  "mb": 654,
  "mudancas": [
-  "feat: câmera no ombro no F5, na ordem primeira pessoa, terceira pessoa, ombro e de frente, com F6 pra trocar de ombro"
+  "feat: classe Enxofre na árvore (K), que some numa nuvem de fumaça e aparece até 8 blocos à frente, até atravessando parede, com livro próprio e 6 habilidades",
+  "feat: Florete de ferro, diamante e netherite, a arma do Enxofre, um só ou um em cada mão",
+  "feat: a lista de classes da árvore (K) agora rola, com a roda do mouse ou arrastando a barra",
+  "fix: reduzir a recarga de uma habilidade não faz mais a barra dela encher de novo",
+  "feat: câmera no ombro no F5, na ordem primeira pessoa, terceira pessoa, ombro e de frente, com F6 pra trocar de ombro",
+  "feat: arco e vara de pesca agora se consertam com linha na bigorna, 4 linhas deixam novo",
+  "feat: águia e gorila de montaria têm 10% de chance de vir na versão Ancestral, com outras cores",
+  "fix: painel de montarias mais largo, sem cortar o nome e a fase",
+  "fix: o server reiniciou? Quem estava jogando volta em AFK e fica protegido até mexer",
+  "feat: Wither com 3 vezes o tamanho, 10 blocos e meio de altura, com os ataques saindo da altura certa",
+  "fix: águia de montaria não anda mais no céu e parou de girar à toa, com voo mais solto e fluido",
+  "feat: a águia caça em mergulho, de asa fechada, e crava as garras no alvo",
+  "feat: montado na águia, você inclina junto com ela nas curvas",
+  "fix: águia não fica mais presa em árvore nem congelada longe de você",
+  "fix: no cassino, o clique agora pega a opção que você está mirando, e não a de cima, nos quatro jogos",
+  "feat: dardos no cassino, 301 valendo esmeralda de 2 a 4 pessoas ou treino sozinho, com /dardos",
+  "feat: Covil do Wither no Nether (X -112, Z -1268), o único lugar onde ele pode ser invocado, com arena que se refaz depois da luta",
+  "feat: Wither mais difícil que a águia e o gorila, com 3.000 de XP divididos entre quem lutou",
+  "feat: classe Ninja na árvore (K), com lâmina de pulso nas duas mãos e uma sombra que repete suas habilidades e troca de lugar com você",
+  "fix: Engenheiro e Mutante voltam a aparecer na página de classes do Manual",
+  "feat: horário do jogo embaixo do minimapa, logo depois das coordenadas",
+  "feat: todo chefe dá bem mais XP de encantamento, dividido por igual entre quem lutou, como Águia-rainha 2.000, Rei Musgo 2.500 e dragão do End 2.000 da segunda vez em diante",
+  "feat: no truco, quem faz sinal mostra o emoji do gesto em cima do texto",
+  "fix: nome em cima dos mobs voltou a aparecer, sem repetir em aldeão e mob com nome",
+  "feat: águia com baú guarda nele o que os bichos que ela mata soltam, caçando sozinha ou com você montado",
+  "fix: dá pra subir no gorila e na girafa com qualquer item na mão, e a comida só é gasta quando serve pro bicho (vale pra águia também)",
+  "fix: E montado na águia adulta agora abre o inventário dela, com espaço pra pôr e tirar o baú",
+  "style: sela nova na águia de montaria, mais baixa e de couro",
+  "fix: Litematica saiu do pack dos amigos, pra não atrapalhar mais na hora de pôr bloco",
+  "fix: pesca automática não para mais sozinha: linha que some ou boia presa é lançada de novo",
+  "feat: pesca automática não usa vara com 8 usos ou menos, pega a próxima da barra ou avisa"
  ],
  "anteriores": [
-  {
-   "versao": "1.77.5",
-   "mudancas": [
-    "feat: arco e vara de pesca agora se consertam com linha na bigorna, 4 linhas deixam novo",
-    "feat: águia e gorila de montaria têm 10% de chance de vir na versão Ancestral, com outras cores",
-    "fix: painel de montarias mais largo, sem cortar o nome e a fase",
-    "fix: o server reiniciou? Quem estava jogando volta em AFK e fica protegido até mexer",
-    "feat: Wither com 3 vezes o tamanho, 10 blocos e meio de altura, com os ataques saindo da altura certa",
-    "fix: águia de montaria não anda mais no céu e parou de girar à toa, com voo mais solto e fluido",
-    "feat: a águia caça em mergulho, de asa fechada, e crava as garras no alvo",
-    "feat: montado na águia, você inclina junto com ela nas curvas",
-    "fix: águia não fica mais presa em árvore nem congelada longe de você",
-    "fix: no cassino, o clique agora pega a opção que você está mirando, e não a de cima, nos quatro jogos",
-    "feat: dardos no cassino, 301 valendo esmeralda de 2 a 4 pessoas ou treino sozinho, com /dardos",
-    "feat: Covil do Wither no Nether (X -112, Z -1268), o único lugar onde ele pode ser invocado, com arena que se refaz depois da luta",
-    "feat: Wither mais difícil que a águia e o gorila, com 3.000 de XP divididos entre quem lutou",
-    "feat: classe Ninja na árvore (K), com lâmina de pulso nas duas mãos e uma sombra que repete suas habilidades e troca de lugar com você",
-    "fix: Engenheiro e Mutante voltam a aparecer na página de classes do Manual",
-    "feat: horário do jogo embaixo do minimapa, logo depois das coordenadas",
-    "feat: todo chefe dá bem mais XP de encantamento, dividido por igual entre quem lutou, como Águia-rainha 2.000, Rei Musgo 2.500 e dragão do End 2.000 da segunda vez em diante",
-    "feat: no truco, quem faz sinal mostra o emoji do gesto em cima do texto",
-    "fix: nome em cima dos mobs voltou a aparecer, sem repetir em aldeão e mob com nome",
-    "feat: águia com baú guarda nele o que os bichos que ela mata soltam, caçando sozinha ou com você montado",
-    "fix: dá pra subir no gorila e na girafa com qualquer item na mão, e a comida só é gasta quando serve pro bicho (vale pra águia também)",
-    "fix: E montado na águia adulta agora abre o inventário dela, com espaço pra pôr e tirar o baú",
-    "style: sela nova na águia de montaria, mais baixa e de couro",
-    "fix: Litematica saiu do pack dos amigos, pra não atrapalhar mais na hora de pôr bloco",
-    "fix: pesca automática não para mais sozinha: linha que some ou boia presa é lançada de novo",
-    "feat: pesca automática não usa vara com 8 usos ou menos, pega a próxima da barra ou avisa"
-   ]
-  },
   {
    "versao": "1.68.3",
    "mudancas": [
@@ -58,14 +57,6 @@
    "mudancas": [
     "fix: clicar na lista de classes ou na bandeira da árvore (K) não joga mais a tela pra um canto vazio",
     "fix: com a bandeira do Brasil ligada, as habilidades do livro das classes antigas também saem em português"
-   ]
-  },
-  {
-   "versao": "1.68.0",
-   "mudancas": [
-    "fix: tela não treme mais: upscaler no modo Classic, sem o balanço que fazia os nomes do mapa tremerem",
-    "fix: nome do item não cresce mais na bigorna (Incomum Incomum Arco), e item já quebrado volta ao normal ao passar por ela",
-    "feat: árvore de habilidades (K) com lista de classes, a árvore só da escolhida e as habilidades do livro dela em dupla, como na Mesa de vinculação"
    ]
   }
  ]
