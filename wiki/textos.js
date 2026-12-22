@@ -164,7 +164,7 @@ const PROPRIOS=[
 ["Receitas Liberadas","Toda receita do pack já vem liberada no livro da bancada.",["m:mochila-4"],"minecraft:crafting_table"],
 ["Dash Aéreo","O Corte Deslizante da foice também funciona no ar.",["m:classes-11"],"rogues:iron_sickle"],
 ["Infusor Caro","O Infusor cobra o encantamento em níveis, aos poucos ou de uma vez.",["m:encantar-0","m:encantar-2"],"enchantinginfuser:enchanting_infuser"],
-["XP dos Chefes","Todo chefe solta bem mais XP de encantamento.",["m:chefes-27"],"minecraft:experience_bottle"],
+["XP dos Chefes","Todo chefe dá bem mais XP de encantamento, dividido por igual entre quem lutou.",["m:chefes-27"],"minecraft:experience_bottle"],
 ["Spawner Fraco","Bicho de spawner rende metade dos itens e do XP.",["m:perigo-9"],"minecraft:spawner"],
 ["Backup do Mundo","Toda vez que o mundo do server abre, uma cópia é guardada antes.",["m:explorar-11"],"minecraft:bookshelf"],
 ["Árvore em Português","Aba na árvore de habilidades com tudo traduzido.",["m:arvore-8"],"skill_tree_rpgs:orb_of_oblivion"]
