@@ -193,6 +193,7 @@ mochila:[
  ["h","Inventário"],
  [6,"minecraft:chest","Arrumar","Um botão organiza tudo, e os baús se arrumam sozinhos ao fechar.","<kbd>P</kbd>"],
  [13,"minecraft:spyglass","Achar item","Acende os baús por perto que têm o que você procura.","<kbd>/achar</kbd> e o nome."],
+ [14,"minecraft:item_frame","Moldura no baú","Clicar na moldura abre o baú atrás dela.","<kbd>Shift</kbd> + botão direito gira o item."],
  [4,"minecraft:book","Ver receitas","Todas já vêm liberadas.","Mouse no item: <kbd>R</kbd> receita, <kbd>U</kbd> usos. <kbd>O</kbd> mostra a lista."],
  [11,"minecraft:netherite_chestplate","Seus status","Vida, armadura, dano e o resto, somados.","No inventário, o botão do livro e pena."],
  [9,"minecraft:shield","Segunda mão","Conserta com Mending e dá os bônus do item, mesmo com arma de duas mãos."],

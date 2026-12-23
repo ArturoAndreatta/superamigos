@@ -167,6 +167,7 @@ const PROPRIOS=[
 ["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido e @nome pra marcar alguém.",["m:explorar-22","m:explorar-23"],"minecraft:oak_sign"],
 ["Mapa Junto","Pontos do mapa públicos ou privados, e a cabeça de cada amigo no mapa.",["m:explorar-16","m:explorar-20"],"minecraft:filled_map"],
 ["Baú Arrumado","Baú, barril e caixa de shulker se arrumam por categoria quando você fecha.",["m:mochila-6"],"minecraft:chest"],
+["Moldura no Baú","Botão direito na moldura presa num baú abre o baú. Com Shift, gira o item.",["m:mochila-14"],"minecraft:item_frame"],
 ["Segunda Mão","Mending funciona com arma de duas mãos, e dá pra pescar com arma de magia na outra mão.",["m:mochila-9"],"minecraft:fishing_rod"],
 ["Reforja na Bolsa","Melhora a qualidade do item dentro da mochila, com a melhoria de bigorna.",["m:combate-4"],"travelersbackpack:anvil_upgrade"],
 ["Poção em Pack","Poções iguais juntam até 8 no mesmo espaço.",["m:mochila-10"],"minecraft:potion"],

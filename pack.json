@@ -1,14 +1,21 @@
 {
- "versao": "1.82.1",
+ "versao": "1.83.0",
  "data": "2026-12-23",
- "arquivo": "Distant-Horizons-Arturo-1.82.1.mrpack",
- "tamanho": 10698896,
- "mods": 241,
+ "arquivo": "Distant-Horizons-Arturo-1.83.0.mrpack",
+ "tamanho": 10701036,
+ "mods": 242,
  "mb": 654,
  "mudancas": [
-  "fix: Aposta do truco agora vale de verdade em qualquer mesa, também contra bots: quem ganha dobra o que pôs e quem perde fica sem"
+  "feat: botão direito na moldura presa num baú abre o baú, e Shift + botão direito gira o item",
+  "feat: arco, vara e livro da pesca vêm com encantamento mais fraco, às vezes sem nenhum no arco e na vara, e os fortes ficaram mais raros"
  ],
  "anteriores": [
+  {
+   "versao": "1.82.1",
+   "mudancas": [
+    "fix: Aposta do truco agora vale de verdade em qualquer mesa, também contra bots: quem ganha dobra o que pôs e quem perde fica sem"
+   ]
+  },
   {
    "versao": "1.82.0",
    "mudancas": [
@@ -50,13 +57,6 @@
    "versao": "1.80.1",
    "mudancas": [
     "fix: Florete, bastões e lâmina de pulso agora aparecem na lista do JEI, com a receita"
-   ]
-  },
-  {
-   "versao": "1.80.0",
-   "mudancas": [
-    "feat: classe Monge na árvore (K), que luta de longe com o bastão e salta uns 8 blocos com ele, com livro próprio e 6 habilidades",
-    "feat: bastão de madeira, pedra, cobre, ferro, ouro, diamante e netherite, a arma do Monge, de duas mãos e com mais alcance que a espada"
    ]
   }
  ]
