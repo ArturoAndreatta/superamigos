@@ -516,6 +516,10 @@ function armadura(k){
    depois cada ponto ajuda cada vez menos, até 90%. A dureza segura a armadura contra golpe forte */
 const efetiva=x=>x<=20?x:20+2.5*(1-Math.exp(-(x-20)/20));
 const passa=(a,g=20)=>g*(1-efetiva(Math.max(a.arm/5,a.arm-4*g/(a.dur+8)))/25);
+/* de que bicho vem o conjunto: quem deixa a peça ou o material próprio dela. Material do Minecraft fica de fora (ferro cai de golem de ferro
+   e não faz da armadura de ferro uma armadura de golem), e saque de grupo também */
+const vemDe=a=>a.vem||(a.vem=(()=>{if(a.mod==="minecraft")return[];const m=[...new Set([...a.h,...a.h.flatMap(i=>receitasDe(i).flatMap(r=>[...(r.g||[]).flat(),...(r.i||[])])).filter(x=>x!=null).flatMap(variantes)])].filter(i=>i&&!i.startsWith("minecraft:"));
+ return m.map(i=>[i,Object.keys(X.criaturas).filter(c=>!SEM_PAGINA.includes(c)&&(X.criaturas[c].dr||[]).some(d=>d[0]===i))]).filter(x=>x[1].length)})());
 const efeitos=a=>a.ef.length?`<dl class="ef">${a.ef.map(([q,x])=>`<dt${/^Com \d/.test(q)?' class="cj"':""}>${esc(q)}</dt><dd>${esc(frase(x))}</dd>`).join("")}</dl>`:"";
 const barra=(v,max,rot)=>`<span class="barrinha" style="--v:${Math.min(1,v/max)}"><i></i></span><b>${rot??n1(v)}</b>`;
 /* bloco do conjunto dentro da página de uma peça */
@@ -531,7 +535,7 @@ function pArmaduras(q){
  const bt=(g,v,t)=>`<button type="button" data-af="${g}" data-v="${v}" aria-pressed="${AC[g]===v}">${t}</button>`;
  return`${migalha([[url.cat("arm"),"Armaduras"],[null,"Comparador"]])}<header class="titulo"><h1>Comparador de armaduras</h1><p class="sub">Marque até ${MAXC} pra ver lado a lado. Os números são do conjunto inteiro, sem encantamento e sem a qualidade do item.</p></header>
  <section id="lado" aria-live="polite"></section>
- <div class="af"><input type="search" id="af-q" value="${esc(AC.q)}" placeholder="Nome, classe ou efeito" aria-label="Filtrar armaduras" autocomplete="off">
+ <div class="af"><input type="search" id="af-q" value="${esc(AC.q)}" placeholder="Nome, classe, efeito ou bicho" aria-label="Filtrar armaduras" autocomplete="off">
  <div class="seg" role="group" aria-label="Classe">${bt("cl","","Todas")}${CLASSES.map(c=>bt("cl",c,c)).join("")}${bt("cl","livre","Sem classe")}</div>
  <div class="seg" role="group" aria-label="Tipo">${bt("tp","","Tudo")}${bt("tp","conj","Conjuntos")}${bt("tp","solta","Peças soltas")}</div>
  <div class="seg" role="group" aria-label="Efeito">${bt("ef","","Com ou sem efeito")}${bt("ef","sim","Com efeito")}${bt("ef","conj","Efeito de conjunto")}</div>
@@ -541,11 +545,11 @@ function pArmaduras(q){
 function listaArm(){
  const ps=palavras(norm(AC.q)),l=Object.keys(W.cj).map(armadura).filter(a=>{
   if(AC.cl&&(AC.cl==="livre"?a.classe:a.classe!==AC.cl))return false;if(AC.tp&&(AC.tp==="conj")!==(a.h.length>1))return false;if(AC.ef==="sim"&&!a.ef.length||AC.ef==="conj"&&!a.conj)return false;
-  a.f||(a.f=norm([a.n,a.classe,modDe(a.mod),a.ef.flat().join(" "),a.extras.map(x=>x[0]).join(" "),...a.h.map(nomeItem),...a.h.map(enItem)].join(" ")));return ps.every(t=>a.f.includes(t))});
+  a.f||(a.f=norm([a.n,a.classe,modDe(a.mod),a.ef.flat().join(" "),a.extras.map(x=>x[0]).join(" "),...a.h.map(nomeItem),...a.h.map(enItem),...vemDe(a).flatMap(([i,cs])=>[nomeItem(i),enItem(i),...cs.flatMap(c=>[nomeC(c),X.criaturas[c].e])])].join(" ")));return ps.every(t=>a.f.includes(t))});
  const f=ORDENS[AC.o][1];return l.sort((a,b)=>f?f(b)-f(a)||a.n.localeCompare(b.n):a.n.localeCompare(b.n))}
 function cartaoArm(a){const on=AC.c.includes(a.k);
  return`<article class="arma${on?" marcada":""}" data-k="${a.k}"><div class="arma-i">${a.ps.map((i,p)=>i?slot(i):a.h.length>1?`<span class="slot vazio" title="Sem peça de ${PECA[p].toLowerCase()}"></span>`:"").join("")}</div>
- <div class="arma-t"><h3>${esc(a.n)}</h3><p>${[a.classe||"Sem classe",a.h.length>1?"":PECA[a.ps.indexOf(a.h[0])],esc(modDe(a.mod))].filter(Boolean).join(" · ")}</p></div>
+ <div class="arma-t"><h3>${esc(a.n)}</h3><p>${[a.classe||"Sem classe",a.h.length>1?"":PECA[a.ps.indexOf(a.h[0])],esc(modDe(a.mod))].filter(Boolean).join(" · ")}</p>${vemDe(a).length?`<p>Vem de ${[...new Set(vemDe(a).flatMap(x=>x[1]))].slice(0,3).map(c=>`<a href="${url.criatura(c)}">${esc(nomeC(c))}</a>`).join(", ")}</p>`:""}</div>
  <div class="arma-n"><div title="Armadura total"><span>Armadura</span>${barra(a.arm,26)}</div><div title="Dureza total"><span>Dureza</span>${barra(a.dur,16)}</div><div title="Durabilidade da peça mais fraca"><span>Durabilidade</span>${barra(a.usos,752,fmt(a.usos))}</div></div>
  <div class="arma-e">${a.extras.length?`<ul class="atrs">${a.extras.map(([x,v])=>`<li><b>${v}</b> ${esc(x.toLowerCase())}</li>`).join("")}</ul>`:""}${a.emp?`<ul class="atrs"><li><b>+${n1(a.emp*100)}%</b> resistência a empurrão</li></ul>`:""}${efeitos(a)}</div>
  <button type="button" class="marca" data-marca="${a.k}" aria-pressed="${on}">${sv(on?"certo":"mais")}<span>${on?"Na comparação":"Comparar"}</span></button></article>`}

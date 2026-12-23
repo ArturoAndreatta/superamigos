@@ -30,10 +30,10 @@ kbd{display:inline-block;font:600 .84em/1 var(--texto);border:1px solid var(--sl
 .pula{position:fixed;left:12px;top:-60px;z-index:60;background:var(--madeira);color:var(--letreiro);padding:10px 16px;border-radius:8px}.pula:focus{top:12px}
 
 /* ícones: o atlas do Manual (48 colunas) e os ovos de spawn (24 colunas) */
-.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=038f1482fa) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
-.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=038f1482fa);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
-.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=038f1482fa);background-size:calc(var(--z)*32) auto}
-.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=038f1482fa);background-size:calc(var(--z)*20) auto}
+.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=a85fd38e44) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
+.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=a85fd38e44);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
+.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=a85fd38e44);background-size:calc(var(--z)*32) auto}
+.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=a85fd38e44);background-size:calc(var(--z)*20) auto}
 .ic.none{background:repeating-conic-gradient(var(--slot-b) 0 25%,var(--slot) 0 50%) 0 0/50% 50%;border-radius:3px;opacity:.6}
 .ic.letra{background:hsl(var(--h) 38% 42%);color:#fff;border-radius:22%;display:inline-grid;place-items:center;font:800 calc(var(--z)*.55)/1 var(--titulo)}
 .ic.sim{background:var(--campo);color:var(--verde);border-radius:22%;display:inline-grid;place-items:center}.ic.sim .sv{width:62%;height:62%}
@@ -406,7 +406,7 @@ html{overflow-x:clip}
 .links{display:flex;order:5;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -9px}
 .links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;padding:6px 9px}
 
-/* ---------- guias: as listas com a informação no próprio cartão (guias.js?v=038f1482fa) ---------- */
+/* ---------- guias: as listas com a informação no próprio cartão (guias.js?v=a85fd38e44) ---------- */
 .g-abas{margin-bottom:12px;border-radius:12px}
 .g-abas button{display:inline-flex;align-items:center;gap:7px}.g-abas small{font-weight:500;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .g-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 0;margin-bottom:14px;position:sticky;top:96px;z-index:6;background:var(--bg)}
