@@ -1,15 +1,21 @@
 {
- "versao": "1.80.0",
+ "versao": "1.80.1",
  "data": "2026-12-22",
- "arquivo": "Distant-Horizons-Arturo-1.80.0.mrpack",
- "tamanho": 10502537,
+ "arquivo": "Distant-Horizons-Arturo-1.80.1.mrpack",
+ "tamanho": 10503560,
  "mods": 241,
  "mb": 654,
  "mudancas": [
-  "feat: classe Monge na árvore (K), que luta de longe com o bastão e salta uns 8 blocos com ele, com livro próprio e 6 habilidades",
-  "feat: bastão de madeira, pedra, cobre, ferro, ouro, diamante e netherite, a arma do Monge, de duas mãos e com mais alcance que a espada"
+  "fix: Florete, bastões e lâmina de pulso agora aparecem na lista do JEI, com a receita"
  ],
  "anteriores": [
+  {
+   "versao": "1.80.0",
+   "mudancas": [
+    "feat: classe Monge na árvore (K), que luta de longe com o bastão e salta uns 8 blocos com ele, com livro próprio e 6 habilidades",
+    "feat: bastão de madeira, pedra, cobre, ferro, ouro, diamante e netherite, a arma do Monge, de duas mãos e com mais alcance que a espada"
+   ]
+  },
   {
    "versao": "1.79.0",
    "mudancas": [
