@@ -1,14 +1,20 @@
 {
- "versao": "1.80.1",
+ "versao": "1.80.2",
  "data": "2026-12-22",
- "arquivo": "Distant-Horizons-Arturo-1.80.1.mrpack",
- "tamanho": 10503560,
+ "arquivo": "Distant-Horizons-Arturo-1.80.2.mrpack",
+ "tamanho": 10503996,
  "mods": 241,
  "mb": 654,
  "mudancas": [
-  "fix: Florete, bastões e lâmina de pulso agora aparecem na lista do JEI, com a receita"
+  "fix: o jogo não fecha mais sozinho com a foice ou outra arma de magia numa mão e escudo, comida ou arco na outra"
  ],
  "anteriores": [
+  {
+   "versao": "1.80.1",
+   "mudancas": [
+    "fix: Florete, bastões e lâmina de pulso agora aparecem na lista do JEI, com a receita"
+   ]
+  },
   {
    "versao": "1.80.0",
    "mudancas": [
@@ -63,13 +69,6 @@
    "mudancas": [
     "style: aviso de reinício do server em vermelho, com ícone vermelho no chat e sino no lugar do título",
     "fix: ao atualizar o server, a versão nova sai antes de ele abrir e quem volta sozinho atualiza antes de entrar"
-   ]
-  },
-  {
-   "versao": "1.68.1",
-   "mudancas": [
-    "fix: clicar na lista de classes ou na bandeira da árvore (K) não joga mais a tela pra um canto vazio",
-    "fix: com a bandeira do Brasil ligada, as habilidades do livro das classes antigas também saem em português"
    ]
   }
  ]
