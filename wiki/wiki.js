@@ -1,9 +1,9 @@
-/* Wiki do Super Amigos. Um app só, com rotas de verdade (/wiki/item/ns/id): o Firebase manda toda /wiki/** pra este index.html.
+/* Wiki de Netheria. Um app só, com rotas de verdade (/wiki/item/ns/id): o Firebase manda toda /wiki/** pra este index.html.
    Dados: /data.json (itens, receitas e textos do Manual), /conteudo.js (mecânicas), /wiki/dados.json (lido dos jars pelo
    tools/wiki_dados.py), /wiki/itens.json (números, trocas e armaduras lidos do jogo: tools/wiki_itens.py),
    /wiki/usos.json (no que cada item vira fora das receitas: tools/wiki_usos.py), /wiki/icones.json
    (ordem dos desenhos: tools/wiki_icones.py) e /wiki/textos.js (o que foi escrito à mão). As páginas de lista moram no
-   /wiki/guias.js. */
+   /wiki/guias.js, e as lutas com chefe no /wiki/batalhas.js. */
 "use strict";
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const raiz=document.documentElement,main=$("#conteudo"),calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -384,7 +384,8 @@ function pCriatura(id){
  const fatos=[j&&[j[0],j[1]+"."],b.d&&["Domar","Dá pra domar e ter um seu."],b.c&&b.co&&["Criar","Dá filhote: ofereça a comida dele a dois adultos."],b.m&&["Montar","Dá pra subir e guiar. Alguns só com sela ou depois de domar."],b.f&&["Fogo","Fogo e lava não machucam."],b.r&&["Água","Respira debaixo d'água."]].filter(Boolean);
  corpo+=secao("Como ele é",fatos.length?`<dl class="poderes">${fatos.map(([a,t])=>`<dt>${a}</dt><dd>${t}</dd>`).join("")}</dl>${bicho(id).i&&(v[0]||v[1])?`<p class="nota-r">Os números são os de perto do spawn. Longe dele, ficam maiores: ${chip("mecanica","perigo-0")}</p>`:""}`:"");
  corpo+=secao("O que come",b.co&&b.co.length?grade(b.co.map(i=>chip("item",i)),12,"chips"):"");
- if(chefe&&chefe[1]&&MEC[chefe[1]])corpo+=secao("Como enfrentar",`<div class="chips">${chip("mecanica",chefe[1])}</div>`);
+ if(chefe&&chefe[1]&&MEC[chefe[1]])corpo+=secao("Como enfrentar",`<div class="chips">${chip("mecanica",chefe[1])}${BT_CHEFES.includes(id)?`<a class="chip" href="${BASE}batalhas?chefe=${encodeURIComponent(id)}">${ic("minecraft:netherite_sword",22)}Batalhas contra ele</a>`:""}</div>`);
+ if(BT_PREMIO[id])corpo+=secao("Prêmio em esmeraldas",`<p>Vencendo em grupo, os três primeiros do placar ganham ${btPaga(id)} ${chip("item","minecraft:emerald","esmeraldas")}. Conta o dano, a cura nos amigos e o que cada um segurou dos golpes.</p>`);
  const so=(X.solta[id]||[]).filter(([i])=>!(c.dr||[]).some(d=>d[0]===i));
  corpo+=secao("O que deixa",(c.dr&&c.dr.length?tabelaSaque(c.dr):"")+(so.length?`<ul class="destinos">${so.map(([i,t])=>`<li>${ic(i,40)}<div>${chip("item",i)}<p>${esc(t||D.how[i]||"")}</p></div></li>`).join("")}</ul>`:"")||`<p>Nada na lista de saque dele, fora a experiência. ${b.t?"Se estiver segurando ou vestindo algo, às vezes larga.":""}</p>`);
  for(const o of X.outros.filter(o=>o[2]==="c:"+id&&!o[0].startsWith("heroi-")))corpo+=secao(esc(o[1]),`<p class="nota-r">${esc(o[3])}</p>${tabelaSaque(o[4])}`);
@@ -490,7 +491,7 @@ function pInicio(){
   ["food",it("food"),"Quanto enche, quanto dura e o efeito."],["itens",T(D.items),"Tudo que os mods trazem, com receita e uso."],["mecanicas",T(MEC),"O que funciona diferente, por assunto."],["mods",listaMods().length,"O que cada mod traz pro jogo."]];
  const hoje=new Date(),dia=Math.floor(hoje/864e5),dest=CHEFES[dia%CHEFES.length][0],destC=X.criaturas[dest];
  const lk=x=>{const[t,i]=ref(x);return chip(t,i)};
- return`<section class="capa"><div class="capa-b" aria-hidden="true">${CAPA.map(c=>foto(c,170)).join("")}</div><div class="capa-in"><p class="sobre">Wiki do modpack</p><h1>Tudo que tem no Super Amigos</h1><p class="sub">Como fazer cada item, onde fica cada estrutura, o que cada chefe deixa e o que mudou do Minecraft normal.</p>
+ return`<section class="capa"><div class="capa-b" aria-hidden="true">${CAPA.map(c=>foto(c,170)).join("")}</div><div class="capa-in"><p class="sobre">Wiki do modpack</p><h1>Tudo que tem em Netheria</h1><p class="sub">Como fazer cada item, onde fica cada estrutura, o que cada chefe deixa e o que mudou do Minecraft normal.</p>
  <form class="busca grandona" id="busca-capa" role="search"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV.lupa}</svg><input type="search" name="q" placeholder="Ex.: mochila, golem de pedra-negra, wildfire, panela" aria-label="Buscar na wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug-capa"><div class="sug" id="sug-capa" role="listbox"></div></form></div></section>
  <section class="guias"><div class="cabecalho"><h2>O que você quer ver?</h2></div><div class="guias-g">${guias.map(([k,n,d,r])=>`<a class="guia-c" href="${url.cat(k)}">${ic(CATS[k].ic,44)}<span><b>${esc(CATS[k].t)}</b><small>${esc(d)}</small></span><em>${fmt(n)}${r?` ${r}`:""}</em></a>`).join("")}</div></section>
  <section class="passos"><div class="cabecalho"><h2>Primeiros passos pra quem só jogou o Minecraft normal</h2><p>As dez coisas que mais mudam. Leia antes de sair explorando.</p></div><ol>${PASSOS.map((p,k)=>`<li><span class="n">${k+1}</span><div><h3>${esc(p[0])}</h3><p>${texto(p[1])}</p><div class="chips">${p[2].map(lk).join("")}</div></div></li>`).join("")}</ol></section>
@@ -628,7 +629,7 @@ function ligaQualidades(){
 function rota(caminho=onde()[0],pergunta=onde()[1]){
  const p=rel(decodeURIComponent(caminho)).replace(/^#?\/wiki\/?/,"").replace(/\/$/,""),q=new URLSearchParams(pergunta);
  const [tipo,...r]=p.split("/"),id=r.length>1?r[0]+":"+r.slice(1).join("/"):r[0];
- let h,t="Wiki do Super Amigos",ativo="";
+ let h,t="Wiki de Netheria",ativo="";
  try{
   if(!tipo)h=pInicio();
   else if(tipo==="item"){h=pItem(id);t=nomeItem(id)}
@@ -642,11 +643,13 @@ function rota(caminho=onde()[0],pergunta=onde()[1]){
   else if(tipo==="categoria"){h=pCategoria(r[0]||"",q);t=(CATS[r[0]]||{t:"Feitos pro pack"}).t;ativo=r[0]}
   else if(tipo==="armaduras"){h=pArmaduras(q);t="Comparador de armaduras"}
   else if(tipo==="qualidades"&&X.qualidades){h=pQualidades(q);t="Qualidades dos itens"}
+  else if(tipo==="batalhas"){h=pBatalhas(q);t="Batalhas"}
+  else if(tipo==="batalha"&&r[0]){h=pBatalha(r[0]);t="Batalha"}
   else if(tipo==="busca"){h=pBusca(q.get("q")||"");t="Busca"}
   else if(tipo==="aleatoria"){const o=IDX.filter(x=>x.p>=2)[Math.floor(Math.random()*IDX.length)%IDX.filter(x=>x.p>=2).length];history.replaceState(null,"",hrefDe(o));return rota(hrefDe(o),"")}
   else h=pNada();
  }catch(e){console.error(e);h=pNada()}
- document.title=t===("Wiki do Super Amigos")?t:t+" · Wiki do Super Amigos";
+ document.title=t===("Wiki de Netheria")?t:t+" · Wiki de Netheria";
  return{h,ativo}}
 let primeira=true,vez=0;
 function mostra(rolar=true){
@@ -716,7 +719,7 @@ function ligaPagina(){
  ligaTudo(main,euAgora());
  for(const f of $$("form.busca",main))ligaBusca(f);
  const fi=$("#filtro");if(fi){const cards=$$("#cards .card"),conta=$("#conta");const f=()=>{const q=palavras(norm(fi.value));let n=0;for(const c of cards){const ok=q.every(t=>c.dataset.f.includes(t));c.hidden=!ok;if(ok)n++}conta.textContent=q.length?`${n} de ${cards.length}`:""};fi.addEventListener("input",f)}
- ligaArmaduras();ligaQualidades();
+ ligaArmaduras();ligaQualidades();ligaBatalhas();
  clearInterval(giro);let k=0;giro=setInterval(()=>{k++;for(const s of $$(".slot[data-v]",main)){if(s.matches(":hover,:focus-visible"))continue;const v=JSON.parse(s.dataset.v),id=v[k%v.length],q=$(".qt",s);s.href=url.item(id);s.dataset.dica=id;s.innerHTML=ic(id,s.classList.contains("grande")?44:34)+(q?q.outerHTML:"")}},1400);
  for(const d of $$("details.bau",main)){const s=$("summary",d);s.addEventListener("click",e=>{if(calmo)return;e.preventDefault();if(d.open){d.classList.add("fechando");setTimeout(()=>{d.open=false;d.classList.remove("fechando")},180)}else{d.open=true}})}}
 

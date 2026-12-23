@@ -1,4 +1,4 @@
-/* Wiki do Super Amigos. Mesma família do Manual (letra de placa nos títulos, Atkinson no texto, madeira e amarelo no que leva
+/* Wiki de Netheria. Mesma família do Manual (letra de placa nos títulos, Atkinson no texto, madeira e amarelo no que leva
    a algum lugar), mas com cara de enciclopédia: página branca, ficha à direita, listas densas. */
 :root{
  color-scheme:light;
@@ -30,10 +30,10 @@ kbd{display:inline-block;font:600 .84em/1 var(--texto);border:1px solid var(--sl
 .pula{position:fixed;left:12px;top:-60px;z-index:60;background:var(--madeira);color:var(--letreiro);padding:10px 16px;border-radius:8px}.pula:focus{top:12px}
 
 /* ícones: o atlas do Manual (48 colunas) e os ovos de spawn (24 colunas) */
-.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=13031f6166) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
-.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=13031f6166);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
-.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=13031f6166);background-size:calc(var(--z)*32) auto}
-.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=13031f6166);background-size:calc(var(--z)*20) auto}
+.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=80c6b83a53) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
+.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=80c6b83a53);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
+.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=80c6b83a53);background-size:calc(var(--z)*32) auto}
+.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=80c6b83a53);background-size:calc(var(--z)*20) auto}
 .ic.none{background:repeating-conic-gradient(var(--slot-b) 0 25%,var(--slot) 0 50%) 0 0/50% 50%;border-radius:3px;opacity:.6}
 .ic.letra{background:hsl(var(--h) 38% 42%);color:#fff;border-radius:22%;display:inline-grid;place-items:center;font:800 calc(var(--z)*.55)/1 var(--titulo)}
 .ic.sim{background:var(--campo);color:var(--verde);border-radius:22%;display:inline-grid;place-items:center}.ic.sim .sv{width:62%;height:62%}
@@ -406,7 +406,7 @@ html{overflow-x:clip}
 .links{display:flex;order:5;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -9px}
 .links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;padding:6px 9px}
 
-/* ---------- guias: as listas com a informação no próprio cartão (guias.js?v=13031f6166) ---------- */
+/* ---------- guias: as listas com a informação no próprio cartão (guias.js?v=80c6b83a53) ---------- */
 .g-abas{margin-bottom:12px;border-radius:12px}
 .g-abas button{display:inline-flex;align-items:center;gap:7px}.g-abas small{font-weight:500;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .g-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 0;margin-bottom:14px;position:sticky;top:96px;z-index:6;background:var(--bg)}
@@ -492,3 +492,20 @@ details.sorteio summary{cursor:pointer;display:inline-flex;align-items:center;ga
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ícone solto que vira link (ligaTudo) */
 .ic-a{display:inline-flex;flex:none;border-radius:6px;transition:transform .18s var(--sai)}.ic-a:hover{transform:scale(1.1)}@media (prefers-reduced-motion:reduce){.ic-a{transition:none}.ic-a:hover{transform:none}}
+/* batalhas com chefe (batalhas.js?v=80c6b83a53) */
+.bts{display:grid;gap:10px}.bt-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px 18px 12px 12px;border:1px solid var(--linha);border-radius:14px;background:var(--papel);transition:border-color .15s}.bt-c:hover{border-color:var(--slot-b)}
+.bt-f{display:grid;place-items:center;width:92px;height:84px;border-radius:10px;background:var(--campo)}.bt-f>*{transition:transform .25s var(--sai)}.bt-c:hover .bt-f>*{transform:scale(1.05)}
+.bt-m h3{font-size:20px}.bt-m h3 a{color:var(--ink);text-decoration:none}.bt-m h3 a:hover{color:var(--link)}.bt-m small,.bt-x small{color:var(--mute);font-size:14.5px}
+.bt-g{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font-size:15px}.bt-x{display:grid;gap:5px;justify-items:end;text-align:right}
+.bts.abrindo,#bt-u.abrindo{animation:entra .3s var(--sai)}
+.bt-mvp{display:inline-block;margin-left:3px;padding:3px 6px;border-radius:5px;background:#f2b92c;color:#2b1d00;font:800 12px/1 var(--titulo);vertical-align:1px}.bt-r{font:800 16px/1 var(--titulo);color:var(--alerta)}.bt-r.sim{color:var(--verde)}
+.bt-topo{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:26px;align-items:center}.bt-topo>.foto,.bt-topo>.ic{justify-self:center}.bt-topo .bt-r{font-size:20px}.bt-topo .lead{margin:6px 0 10px}
+.bt-n{display:grid;grid-template-columns:repeat(2,auto);gap:14px 34px;margin:0}.bt-n dt{color:var(--mute);font-size:14.5px}.bt-n dd{margin:0;font:800 23px/1.15 var(--titulo);font-variant-numeric:tabular-nums}
+.bt-tab{overflow-x:auto;border:1px solid var(--linha);border-radius:14px;background:var(--papel)}.bt-tab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.bt-tab th,.bt-tab td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}.bt-tab tbody tr:last-child>*{border-bottom:0}
+.bt-tab thead th{font-size:14px;font-weight:600;color:var(--mute)}.bt-tab th:first-child{text-align:left;position:sticky;left:0;background:var(--papel)}.bt-tab tbody th i{display:inline-block;width:22px;color:var(--mute);font-style:normal;font-weight:400}
+.bt-tab td small{color:var(--mute);margin-left:7px}.bt-tab td .barrinha{display:block;height:5px;margin-top:5px}.bt-tab td.top{font-weight:700}
+.bt-i{width:20px;height:20px;padding:0;border:1px solid var(--slot-b);border-radius:50%;background:none;color:var(--mute);font:700 12px/1 var(--texto);transition:background-color .15s,color .15s}.bt-i:hover{background:var(--campo);color:var(--ink)}
+.bt-a{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bt-a li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.bt-a .chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.bt-a small{color:var(--mute);margin-right:10px}
+@media(max-width:760px){.bt-topo{grid-template-columns:110px minmax(0,1fr);gap:16px}.bt-topo .foto,.bt-topo>.ic{--z:104px!important;width:104px;height:104px}.bt-n{grid-column:1/-1;grid-template-columns:1fr 1fr}
+ .bt-c{grid-template-columns:auto minmax(0,1fr);gap:8px 14px}.bt-f{width:70px;height:70px}.bt-f .ic{--z:56px!important}.bt-x{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;align-items:center}.bt-a li{grid-template-columns:minmax(0,1fr);gap:4px}}

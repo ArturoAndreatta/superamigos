@@ -1,17 +1,39 @@
 {
- "versao": "1.81.0",
+ "versao": "1.82.0",
  "data": "2026-12-23",
- "arquivo": "Distant-Horizons-Arturo-1.81.0.mrpack",
- "tamanho": 10509653,
+ "arquivo": "Distant-Horizons-Arturo-1.82.0.mrpack",
+ "tamanho": 10698302,
  "mods": 241,
  "mb": 654,
  "mudancas": [
-  "fix: Florete com a guarda do Noturno: corpo baixo com uma lâmina na frente e outra erguida atrás, e as lâminas pra trás ao andar",
-  "fix: Ninja corre inclinado com os braços pra trás, e ganhou pose própria andando, parado e pulando",
-  "feat: Escolha em qual botão fica cada habilidade da sua classe: tecla K, na faixa Sua barra embaixo do livro, clique na habilidade e depois no lugar dela",
-  "fix: Cliques voltam a funcionar no AFK, na roda de emotes, nos sinais do truco, nas partículas, nas montarias e na reforja da mochila"
+  "fix: Enxofre parado fica de pé, em pose de esgrimista, e em primeira pessoa as mãos ficam mais baixas",
+  "fix: Sua barra, no K, mostra suas habilidades sem precisar da arma na mão",
+  "fix: O jogo não fecha mais ao abrir no K uma classe sem habilidade",
+  "feat: Truco no grito: Espaço dá um tapa na mesa e o pedido cresce, de pé no seis, na cadeira no nove e em cima da mesa no doze",
+  "style: O pack agora se chama Netheria, com ícone novo no launcher",
+  "fix: Vara com bônus de sorte na segunda mão não conta mais em dobro",
+  "feat: Placar no fim da luta com chefe grande, ganhando ou perdendo: dano, cura e distância de cada um no chat, e a luta inteira na página Batalhas da wiki. Em grupo, o melhor vira MVP, e na vitória os três primeiros ganham esmeraldas",
+  "feat: Torreta do Engenheiro nova: fica no lugar pra sempre, até 3 de pé, com corpo e tiro refeitos",
+  "fix: Torreta do Engenheiro mira o adversário sozinha na arena e atira 2 vezes por segundo",
+  "fix: Torreta do Engenheiro não nasce mais enterrada em ladeira",
+  "feat: Torreta do Engenheiro foca sempre em quem você está batendo, inclusive num duelo com amigo fora da arena",
+  "fix: Resetar as habilidades na arena gasta o Orb of Oblivion, e comida, fruta ou item de uso contado não sai mais de graça pra virar item a mais",
+  "feat: Torreta do Engenheiro agora tem vida: bicho e rival conseguem destruir, e ela se conserta depois de 10 segundos sem apanhar",
+  "feat: Câmera do F5 mais longe em montaria grande, como a águia e o gorila, com ajuste nas teclas = e - ou em Opções, Controles",
+  "fix: Torreta do Engenheiro acerta alvo até o fim do alcance, sem virote atravessando quem está parado",
+  "fix: Corações acima de 10 não aparecem mais gastos ao entrar no server",
+  "fix: Corações acima de 10 não se perdem mais ao sair do End pelo portal"
  ],
  "anteriores": [
+  {
+   "versao": "1.81.0",
+   "mudancas": [
+    "fix: Florete com a guarda do Noturno: corpo baixo com uma lâmina na frente e outra erguida atrás, e as lâminas pra trás ao andar",
+    "fix: Ninja corre inclinado com os braços pra trás, e ganhou pose própria andando, parado e pulando",
+    "feat: Escolha em qual botão fica cada habilidade da sua classe: tecla K, na faixa Sua barra embaixo do livro, clique na habilidade e depois no lugar dela",
+    "fix: Cliques voltam a funcionar no AFK, na roda de emotes, nos sinais do truco, nas partículas, nas montarias e na reforja da mochila"
+   ]
+  },
   {
    "versao": "1.80.2",
    "mudancas": [
@@ -65,12 +87,6 @@
     "fix: Litematica saiu do pack dos amigos, pra não atrapalhar mais na hora de pôr bloco",
     "fix: pesca automática não para mais sozinha: linha que some ou boia presa é lançada de novo",
     "feat: pesca automática não usa vara com 8 usos ou menos, pega a próxima da barra ou avisa"
-   ]
-  },
-  {
-   "versao": "1.68.3",
-   "mudancas": [
-    "fix: tridente arremessado no X1 não duplica mais, e garrafa de XP, ovo, fogos e comida dada a bicho gastam na luta"
    ]
   }
  ]
