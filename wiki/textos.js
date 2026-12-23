@@ -160,6 +160,7 @@ const PROPRIOS=[
 ["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
 ["Cadeira de Praia","Cadeira listrada em 16 cores pra deitar, beber e relaxar.",["m:cozinha-10"],"cadeira:cadeira_de_praia_red"],
 ["Emotes","Roda com 8 animações: acenar, dançar, rir, sentar e mais. Tecla X.",["m:explorar-26"],"minecraft:note_block"],
+["Teclas das Habilidades","Escolha em qual botão fica cada habilidade da sua classe, clicando na faixa Sua barra, dentro do K.",["m:classes-2"],"minecraft:blaze_powder"],
 ["Status","Botão no inventário com todos os seus números somados e de onde vem cada parte.",["m:mochila-11"],"minecraft:writable_book"],
 ["Eco","Fantasma que repete os últimos 10 segundos de quem morreu ali.",["m:explorar-20"],"minecraft:soul_lantern"],
 ["Volta Sozinho","Caiu do server? O jogo entra de novo e retoma a pesca ou a cama.",["m:explorar-27"],"minecraft:recovery_compass"],

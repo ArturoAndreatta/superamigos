@@ -1,14 +1,23 @@
 {
- "versao": "1.80.2",
- "data": "2026-12-22",
- "arquivo": "Distant-Horizons-Arturo-1.80.2.mrpack",
- "tamanho": 10503996,
+ "versao": "1.81.0",
+ "data": "2026-12-23",
+ "arquivo": "Distant-Horizons-Arturo-1.81.0.mrpack",
+ "tamanho": 10509653,
  "mods": 241,
  "mb": 654,
  "mudancas": [
-  "fix: o jogo não fecha mais sozinho com a foice ou outra arma de magia numa mão e escudo, comida ou arco na outra"
+  "fix: Florete com a guarda do Noturno: corpo baixo com uma lâmina na frente e outra erguida atrás, e as lâminas pra trás ao andar",
+  "fix: Ninja corre inclinado com os braços pra trás, e ganhou pose própria andando, parado e pulando",
+  "feat: Escolha em qual botão fica cada habilidade da sua classe: tecla K, na faixa Sua barra embaixo do livro, clique na habilidade e depois no lugar dela",
+  "fix: Cliques voltam a funcionar no AFK, na roda de emotes, nos sinais do truco, nas partículas, nas montarias e na reforja da mochila"
  ],
  "anteriores": [
+  {
+   "versao": "1.80.2",
+   "mudancas": [
+    "fix: o jogo não fecha mais sozinho com a foice ou outra arma de magia numa mão e escudo, comida ou arco na outra"
+   ]
+  },
   {
    "versao": "1.80.1",
    "mudancas": [
@@ -62,13 +71,6 @@
    "versao": "1.68.3",
    "mudancas": [
     "fix: tridente arremessado no X1 não duplica mais, e garrafa de XP, ovo, fogos e comida dada a bicho gastam na luta"
-   ]
-  },
-  {
-   "versao": "1.68.2",
-   "mudancas": [
-    "style: aviso de reinício do server em vermelho, com ícone vermelho no chat e sino no lugar do título",
-    "fix: ao atualizar o server, a versão nova sai antes de ele abrir e quem volta sozinho atualiza antes de entrar"
    ]
   }
  ]
