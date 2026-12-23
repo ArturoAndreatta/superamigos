@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual do Explorador</title>
-<meta name="claude:search" content="Manual de jogador de um modpack de Minecraft vanilla+, em forma de vale de blocos, com fotos tiradas no jogo: cada lugar do mapa explica uma parte do jogo. Chefes e altares, classes, runas, árvore de habilidades pra montar, pesca, cozinha, bichos, mochila e teclas, com busca e receita de todos os itens. Visual de placas de trilha num vale de blocos, com dia e noite.">
+<meta name="claude:search" content="Manual de jogador de um modpack de Minecraft vanilla+, em forma de vale de blocos, com fotos tiradas no jogo: cada lugar do mapa mostra o que dá pra fazer, em poucas palavras. Chefes e altares, classes, runas, árvore de habilidades pra montar, pesca, cozinha, bichos, mochila e teclas, com busca e receita de todos os itens. Visual de placas de trilha num vale de blocos, com dia e noite.">
 <meta name="description" content="Escolha um lugar no mapa e descubra o que dá pra fazer no modpack.">
 <meta name="theme-color" content="#cfe4ea">
 <meta property="og:title" content="Manual do Explorador">
@@ -29,7 +29,7 @@
  <button type="button" class="placa so" id="abre-busca" aria-label="Buscar" title="Buscar (Ctrl + K)"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
  <button type="button" class="placa so" id="dia" aria-label="Fazer anoitecer"></button>
 </header>
-<main id="pagina" tabindex="-1"><div class="mapa"><section class="abre"><div class="dz"><h1>Escolha um lugar e vá</h1><p>Cada canto deste mundo explica uma parte do modpack. Clique numa placa, ou siga a trilha do começo.</p></div></section></div></main>
+<main id="pagina" tabindex="-1"><div class="mapa"><section class="abre"><div class="dz"><h1>Escolha um lugar e vá</h1><p>Cada canto deste mundo mostra o que dá pra fazer no modpack. O passo a passo fica na wiki.</p></div></section></div></main>
 <nav id="pinos" aria-label="Lugares no mapa"></nav>
 <noscript><p style="position:relative;z-index:9;background:#fff;color:#111;padding:20px">O manual precisa de JavaScript ligado pra abrir.</p></noscript>
 
@@ -49,15 +49,16 @@
   <details id="nov" hidden><summary>O que mudou <svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul></ul></details>
  </div>
 </section></template>
-<template id="rodape"><p>A versão antiga deste site é o <a href="classico.html">manual clássico</a>. Procurando um item, um bicho ou uma estrutura? Tem tudo na <a href="https://arturoandreatta.github.io/superamigos/wiki/">wiki do pack</a>.</p></template>
+<template id="rodape"><p>A versão antiga deste site é o <a href="classico.html">manual clássico</a>. O passo a passo de cada coisa, com itens, bichos e estruturas, fica na <a href="https://arturoandreatta.github.io/superamigos/wiki/">wiki do pack</a>.</p></template>
 
 <dialog class="rec" id="dlg" aria-label="Item"><div class="mbox" id="mbox"></div></dialog>
-<dialog class="menu" id="menu" aria-label="Todos os lugares"><div><div class="mt"><h2>Pra onde?</h2><button type="button" class="placa so" data-fecha aria-label="Fechar"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="menu-l"></div><p class="fim">Prefere tudo numa página só? <a href="classico.html">Abra o manual clássico</a>. Procurando um item ou um bicho? <a href="https://arturoandreatta.github.io/superamigos/wiki/">Abra a wiki</a>.</p></div></dialog>
+<dialog class="menu" id="menu" aria-label="Todos os lugares"><div><div class="mt"><h2>Pra onde?</h2><button type="button" class="placa so" data-fecha aria-label="Fechar"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="menu-l"></div><p class="fim">Quer o passo a passo, um item ou um bicho? <a href="https://arturoandreatta.github.io/superamigos/wiki/">Abra a wiki</a>.</p></div></dialog>
 <dialog class="acha" id="acha" aria-label="Buscar no manual"><div><input class="campo" id="bq" type="search" placeholder="Chefe, item, tecla, o que for" aria-label="Buscar no manual" autocomplete="off"><div class="res" id="res"></div></div></dialog>
 <div class="tt" id="tt"></div>
 <div class="aviso" id="aviso" role="status"></div>
 
 <script src="conteudo.js"></script>
+<script src="resumo.js"></script>
 <script src="mundo.js"></script>
 <script src="site.js"></script>
 </body>

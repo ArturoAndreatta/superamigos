@@ -125,9 +125,9 @@ const CRI={
 
 /* Portais da página inicial: [id, título, ícone, frase, links] */
 const PORTAIS=[
-["comecar","Começando","minecraft:oak_sapling","O que muda em relação ao Minecraft normal.",["m:explorar-13","m:combate-3","m:mochila-0","m:mochila-4","m:explorar-8","m:perigo-0","m:arvore-0"]],
+["comecar","Começando","minecraft:oak_sapling","O que muda em relação ao Minecraft normal.",["m:explorar-14","m:combate-3","m:mochila-0","m:mochila-4","m:explorar-8","m:perigo-0","m:arvore-0"]],
 ["combate","Combate","minecraft:iron_sword","Golpes, esquiva, qualidade dos itens e equipamento.",["cat:comparador","m:combate-0","m:combate-2","m:combate-3","m:combate-4","m:combate-5","cat:arm","cat:tool"]],
-["exploracao","Exploração","explorerscompass:explorerscompass","Estruturas, bússolas, teleporte e mapa.",["m:explorar-7","m:explorar-8","m:explorar-9","m:explorar-15","cat:estruturas","cat:biomas"]],
+["exploracao","Exploração","explorerscompass:explorerscompass","Estruturas, bússolas, teleporte e mapa.",["m:explorar-7","m:explorar-8","m:explorar-9","m:explorar-16","cat:estruturas","cat:biomas"]],
 ["magia","Magia e classes","wizards:spell_book/fire","Classes, feitiços, runas, árvore de habilidades e encantamento.",["m:classes-0","m:classes-1","m:runas-0","m:arvore-0","m:encantar-0","cat:encantos"]],
 ["criaturas","Criaturas","alexsmobs:animal_dictionary","Bichos, monstros, quem doma e o que cada um deixa.",["cat:criaturas","m:bichos-2","m:bichos-3","m:perigo-1","m:perigo-2"]],
 ["chefes","Chefes","adventurez:blackstone_golem_heart","Quem são, como chamar e o que deixam.",["cat:chefes","m:chefes-0","m:chefes-1","m:chefes-13"]],
@@ -138,7 +138,7 @@ const PORTAIS=[
 
 /* Primeiros passos pra quem só jogou o Minecraft normal: [título, texto, links] */
 const PASSOS=[
-["Morrer não apaga seu inventário","Você volta com todos os itens, mas perde metade dos pontos de XP e 10% da durabilidade de tudo, e nasce com metade da vida, mais lento e batendo menos por 1 minuto. A tela de morte mostra as coordenadas.",["m:explorar-13","m:explorar-14"]],
+["Morrer não apaga seu inventário","Você volta com todos os itens, mas perde metade dos pontos de XP e 10% da durabilidade de tudo, e nasce com metade da vida, mais lento e batendo menos por 1 minuto. A tela de morte mostra as coordenadas.",["m:explorar-14","m:explorar-15"]],
 ["Veja a receita de tudo dentro do jogo","No inventário aparece a lista de todos os itens. Com o mouse em cima de um, R mostra como faz e U mostra onde usa. Aqui na wiki, toda página de item tem a receita e o que ele faz.",["m:mochila-4"]],
 ["Pegue logo uma mochila","A [[travelersbackpack:standard]] vai nas costas e abre com B. Tem tanque de líquido e saco de dormir, e dá pra aumentar e pôr melhoria, tipo ímã e fornalha.",["m:mochila-0","m:mochila-1"]],
 ["Longe de casa é mais perigoso","A cada 300 blocos do spawn os mobs ganham 10% de vida, dano e proteção. Descer ou subir muito também conta. Em troca dão até o dobro de XP.",["m:perigo-0","cat:criaturas"]],
@@ -156,16 +156,16 @@ const PROPRIOS=[
 ["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
 ["Selva do Rei","Jungle com ruínas, três santuários com guardas e o Rei Musgo, um gorila de 12 blocos. Quem vence pode domar o próprio gorila.",["m:chefes-21","m:chefes-22","m:chefes-24","m:chefes-26"],"c:zz_selva:rei"],
 ["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco, roleta e dardos, valendo esmeralda. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32","m:explorar-34"],"minecraft:emerald"],
-["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-17","m:explorar-18"],"minecraft:diamond_sword"],
+["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-18","m:explorar-19"],"minecraft:diamond_sword"],
 ["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
 ["Cadeira de Praia","Cadeira listrada em 16 cores pra deitar, beber e relaxar.",["m:cozinha-10"],"cadeira:cadeira_de_praia_red"],
-["Emotes","Roda com 8 animações: acenar, dançar, rir, sentar e mais. Tecla X.",["m:explorar-26"],"minecraft:note_block"],
+["Emotes","Roda com 8 animações: acenar, dançar, rir, sentar e mais. Tecla X.",["m:explorar-27"],"minecraft:note_block"],
 ["Teclas das Habilidades","Escolha em qual botão fica cada habilidade da sua classe, clicando na faixa Sua barra, dentro do K.",["m:classes-2"],"minecraft:blaze_powder"],
 ["Status","Botão no inventário com todos os seus números somados e de onde vem cada parte.",["m:mochila-11"],"minecraft:writable_book"],
-["Eco","Fantasma que repete os últimos 10 segundos de quem morreu ali.",["m:explorar-20"],"minecraft:soul_lantern"],
-["Volta Sozinho","Caiu do server? O jogo entra de novo e retoma a pesca ou a cama.",["m:explorar-27"],"minecraft:recovery_compass"],
-["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido e @nome pra marcar alguém.",["m:explorar-21","m:explorar-22"],"minecraft:oak_sign"],
-["Mapa Junto","Pontos do mapa públicos ou privados, e a cabeça de cada amigo no mapa.",["m:explorar-15","m:explorar-19"],"minecraft:filled_map"],
+["Eco","Fantasma que repete os últimos 10 segundos de quem morreu ali.",["m:explorar-21"],"minecraft:soul_lantern"],
+["Volta Sozinho","Caiu do server? O jogo entra de novo e retoma a pesca ou a cama.",["m:explorar-28"],"minecraft:recovery_compass"],
+["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido e @nome pra marcar alguém.",["m:explorar-22","m:explorar-23"],"minecraft:oak_sign"],
+["Mapa Junto","Pontos do mapa públicos ou privados, e a cabeça de cada amigo no mapa.",["m:explorar-16","m:explorar-20"],"minecraft:filled_map"],
 ["Baú Arrumado","Baú, barril e caixa de shulker se arrumam por categoria quando você fecha.",["m:mochila-6"],"minecraft:chest"],
 ["Segunda Mão","Mending funciona com arma de duas mãos, e dá pra pescar com arma de magia na outra mão.",["m:mochila-9"],"minecraft:fishing_rod"],
 ["Reforja na Bolsa","Melhora a qualidade do item dentro da mochila, com a melhoria de bigorna.",["m:combate-4"],"travelersbackpack:anvil_upgrade"],
@@ -176,7 +176,7 @@ const PROPRIOS=[
 ["Placar dos Chefes","No fim da luta com um chefe grande, o dano, a cura e a distância de cada um, com a luta inteira na wiki. O melhor vira MVP, e a vitória em grupo dá esmeraldas.",["m:chefes-28"],"minecraft:netherite_sword"],
 ["XP dos Chefes","Todo chefe dá bem mais XP de encantamento, dividido por igual entre quem lutou.",["m:chefes-27"],"minecraft:experience_bottle"],
 ["Spawner Fraco","Bicho de spawner rende metade dos itens e do XP.",["m:perigo-9"],"minecraft:spawner"],
-["Backup do Mundo","Toda vez que o mundo do server abre, uma cópia é guardada antes.",["m:explorar-11"],"minecraft:bookshelf"],
+["Backup do Mundo","Toda vez que o mundo do server abre, uma cópia é guardada antes.",["m:explorar-12"],"minecraft:bookshelf"],
 ["Árvore em Português","Aba na árvore de habilidades com tudo traduzido.",["m:arvore-8"],"skill_tree_rpgs:orb_of_oblivion"]
 ];
 
@@ -284,9 +284,9 @@ const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistr
 /* Ícone de cada mecânica. Sem linha aqui, vale o primeiro item citado no texto dela; sem item citado, o do capítulo. */
 const ICM={
 "mundo-0":"minecraft:spyglass","mundo-1":"minecraft:cherry_sapling","mundo-4":"minecraft:netherrack","mundo-5":"minecraft:sunflower","mundo-6":"minecraft:redstone","mundo-7":"minecraft:diamond_ore","mundo-9":"minecraft:torch",
-"explorar-0":"minecraft:bell","explorar-1":"minecraft:stone_bricks","explorar-3":"minecraft:mossy_stone_bricks","explorar-4":"graveyard:gravestone","explorar-6":"minecraft:end_stone_bricks","explorar-10":"minecraft:player_head","explorar-11":"minecraft:bookshelf",
-"explorar-13":"minecraft:skeleton_skull","explorar-17":"minecraft:diamond_sword","explorar-18":"minecraft:shield","explorar-19":"minecraft:compass","explorar-20":"minecraft:soul_lantern","explorar-21":"minecraft:oak_sign","explorar-22":"minecraft:name_tag",
-"explorar-24":"minecraft:creeper_head","explorar-25":"minecraft:gold_nugget","explorar-26":"minecraft:note_block","explorar-27":"minecraft:recovery_compass",
+"explorar-0":"minecraft:bell","explorar-1":"minecraft:stone_bricks","explorar-3":"minecraft:mossy_stone_bricks","explorar-4":"graveyard:gravestone","explorar-6":"minecraft:end_stone_bricks","explorar-10":"minecraft:player_head","explorar-12":"minecraft:bookshelf",
+"explorar-11":"minecraft:clock","explorar-14":"minecraft:skeleton_skull","explorar-18":"minecraft:diamond_sword","explorar-19":"minecraft:shield","explorar-20":"minecraft:compass","explorar-21":"minecraft:soul_lantern","explorar-22":"minecraft:oak_sign","explorar-23":"minecraft:name_tag",
+"explorar-25":"minecraft:creeper_head","explorar-26":"minecraft:gold_nugget","explorar-27":"minecraft:note_block","explorar-28":"minecraft:recovery_compass",
 "perigo-0":"minecraft:compass","perigo-1":"minecraft:zombie_head","perigo-2":"c:alexsmobs:crocodile","perigo-3":"c:alexsmobs:skreecher","perigo-4":"c:takesapillage:legioner","perigo-5":"c:mutantmonsters:mutant_zombie","perigo-6":"c:graveyard:ghoul","perigo-8":"minecraft:end_stone","perigo-9":"minecraft:spawner",
 "chefes-27":"minecraft:experience_bottle","chefes-28":"minecraft:netherite_sword","chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
 "chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle","chefes-21":"minecraft:mossy_cobblestone","chefes-22":"c:zz_selva:guarda","chefes-23":"c:zz_selva:macaco","chefes-24":"c:zz_selva:rei","chefes-25":"zz_selva:punho_rei","chefes-26":"c:zz_selva:gorila",

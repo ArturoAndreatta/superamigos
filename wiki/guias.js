@@ -137,7 +137,7 @@ const GUIAS={
  block:()=>guiaItens("block","Blocos","farmersdelight:cooking_pot","Blocos de trabalho, decoração e construção que os mods trazem."),
  itens:()=>guiaItens("","Todos os itens do pack","minecraft:chest","Tudo que os mods trazem, com o que faz e como conseguir."),
 
- mecanicas:()=>({ic:"minecraft:writable_book",t:"Mecânicas",sub:"Tudo que funciona diferente do Minecraft normal, por assunto. É o mesmo texto do Manual, com busca.",ph:"Assunto, item ou tecla",cl:"g-texto",
+ mecanicas:()=>({ic:"minecraft:writable_book",t:"Mecânicas",sub:"Tudo que funciona diferente do Minecraft normal, por assunto, com o texto completo e busca.",ph:"Assunto, item ou tecla",cl:"g-texto",
   abas:[["","Tudo","minecraft:writable_book"],...CH.filter(c=>c[7].some(Boolean)).map(c=>[c[0],c[3],c[1]])],filtros:[],ordens:null,grupos:CH.map(c=>[c[0],c[4]]),passo:400,
   itens:()=>Object.values(MEC).map(m=>({id:m.id,n:m.t,abas:[m.cap],grupo:m.cap,f:{},x:m.t+" "+m.capN+" "+puro(m.x+" "+m.como+" "+m.aviso),h:()=>cartaoMec(m)}))}),
 

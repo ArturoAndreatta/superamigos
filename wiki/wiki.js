@@ -93,7 +93,7 @@ function montaCategorias(){
   estruturas:{t:"Estruturas",ic:"minecraft:chest",d:"Tudo que aparece no mundo: vilas, castelos, masmorras e ruínas, com o saque dos baús. O nome em inglês é o mesmo que a bússola do explorador mostra.",l:()=>Object.keys(X.estruturas).map(i=>["estrutura",i])},
   biomas:{t:"Biomas",ic:"minecraft:grass_block",d:"Os biomas do pack, com as criaturas e as estruturas de cada um.",l:()=>Object.keys(X.biomas).map(i=>["bioma",i])},
   encantos:{t:"Encantamentos",ic:"minecraft:enchanted_book",d:"Todos os encantamentos, com o que fazem e onde podem ir.",l:()=>Object.keys(X.encantos).map(i=>["encanto",i])},
-  mecanicas:{t:"Mecânicas",ic:"minecraft:writable_book",d:"Tudo que funciona diferente do Minecraft normal, por assunto. É o mesmo texto do Manual.",l:()=>Object.keys(MEC).map(i=>["mecanica",i])},
+  mecanicas:{t:"Mecânicas",ic:"minecraft:writable_book",d:"Tudo que funciona diferente do Minecraft normal, por assunto, com o texto completo.",l:()=>Object.keys(MEC).map(i=>["mecanica",i])},
   mods:{t:"Mods",ic:"minecraft:command_block",d:"Os mods que trazem coisa nova pro jogo, com tudo que cada um adiciona.",l:()=>listaMods().map(ns=>["mod",ns])},
   proprios:{t:"Feitos pro pack",ic:"minecraft:name_tag",d:"Mods escritos só pra este pack.",l:()=>[]}};
  for(const c of CH)CATS["cap-"+c[0]]={t:c[4],ic:c[1],d:puro(c[5]),l:()=>c[7].map((t,i)=>t&&["mecanica",c[0]+"-"+i]).filter(Boolean)}}
@@ -366,7 +366,7 @@ function pItem(id){
  corpo+=secao("Comida de bicho",p.come.length?`<p class="nota-r">Estes bichos aceitam. Nos que dão filhote, é o que você oferece a dois adultos pra cruzar.</p>${grade(p.come.map(c=>chip("criatura",c)),18,"chips")}`:"","bichos");
  corpo+=secao("Quem compra",compra.length?tabelaTroca(compra.slice(0,20),0):"","compra");
  const enc=R.enc[id]||[];corpo+=secao("Encantamentos que aceita",enc.length?`<div class="chips">${enc.sort((a,b)=>nomeN(a).localeCompare(nomeN(b))).map(e=>chip("encanto",e)).join("")}</div>`:"");
- const mec=[...(R.mec[id]||[])];corpo+=secao("No Manual",mec.length?`<div class="chips">${mec.map(m=>chip("mecanica",m)).join("")}</div>`:"");
+ const mec=[...(R.mec[id]||[])];corpo+=secao("Como funciona",mec.length?`<div class="chips">${mec.map(m=>chip("mecanica",m)).join("")}</div>`:"");
  if(ns==="minecraft"&&en)corpo+=`<p class="externo"><a href="https://minecraft.wiki/w/${encodeURIComponent(en.replace(/ /g,"_"))}" target="_blank" rel="noopener">Ver ${esc(en)} na Minecraft Wiki ${sv("fora")}</a></p>`;
  h+=`<div class="artigo">${infobox(n,`<span class="grande">${ic(id,96)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`;
  return h+rodapeCats([CATP[cat]?[url.cat(cat),CATP[cat]]:null,[url.mod(ns),modDe(ns)]])}

@@ -1,30 +1,36 @@
 {
- "versao": "1.82.0",
+ "versao": "1.82.1",
  "data": "2026-12-23",
- "arquivo": "Distant-Horizons-Arturo-1.82.0.mrpack",
- "tamanho": 10698302,
+ "arquivo": "Distant-Horizons-Arturo-1.82.1.mrpack",
+ "tamanho": 10698896,
  "mods": 241,
  "mb": 654,
  "mudancas": [
-  "fix: Enxofre parado fica de pé, em pose de esgrimista, e em primeira pessoa as mãos ficam mais baixas",
-  "fix: Sua barra, no K, mostra suas habilidades sem precisar da arma na mão",
-  "fix: O jogo não fecha mais ao abrir no K uma classe sem habilidade",
-  "feat: Truco no grito: Espaço dá um tapa na mesa e o pedido cresce, de pé no seis, na cadeira no nove e em cima da mesa no doze",
-  "style: O pack agora se chama Netheria, com ícone novo no launcher",
-  "fix: Vara com bônus de sorte na segunda mão não conta mais em dobro",
-  "feat: Placar no fim da luta com chefe grande, ganhando ou perdendo: dano, cura e distância de cada um no chat, e a luta inteira na página Batalhas da wiki. Em grupo, o melhor vira MVP, e na vitória os três primeiros ganham esmeraldas",
-  "feat: Torreta do Engenheiro nova: fica no lugar pra sempre, até 3 de pé, com corpo e tiro refeitos",
-  "fix: Torreta do Engenheiro mira o adversário sozinha na arena e atira 2 vezes por segundo",
-  "fix: Torreta do Engenheiro não nasce mais enterrada em ladeira",
-  "feat: Torreta do Engenheiro foca sempre em quem você está batendo, inclusive num duelo com amigo fora da arena",
-  "fix: Resetar as habilidades na arena gasta o Orb of Oblivion, e comida, fruta ou item de uso contado não sai mais de graça pra virar item a mais",
-  "feat: Torreta do Engenheiro agora tem vida: bicho e rival conseguem destruir, e ela se conserta depois de 10 segundos sem apanhar",
-  "feat: Câmera do F5 mais longe em montaria grande, como a águia e o gorila, com ajuste nas teclas = e - ou em Opções, Controles",
-  "fix: Torreta do Engenheiro acerta alvo até o fim do alcance, sem virote atravessando quem está parado",
-  "fix: Corações acima de 10 não aparecem mais gastos ao entrar no server",
-  "fix: Corações acima de 10 não se perdem mais ao sair do End pelo portal"
+  "fix: Aposta do truco agora vale de verdade em qualquer mesa, também contra bots: quem ganha dobra o que pôs e quem perde fica sem"
  ],
  "anteriores": [
+  {
+   "versao": "1.82.0",
+   "mudancas": [
+    "fix: Enxofre parado fica de pé, em pose de esgrimista, e em primeira pessoa as mãos ficam mais baixas",
+    "fix: Sua barra, no K, mostra suas habilidades sem precisar da arma na mão",
+    "fix: O jogo não fecha mais ao abrir no K uma classe sem habilidade",
+    "feat: Truco no grito: Espaço dá um tapa na mesa e o pedido cresce, de pé no seis, na cadeira no nove e em cima da mesa no doze",
+    "style: O pack agora se chama Netheria, com ícone novo no launcher",
+    "fix: Vara com bônus de sorte na segunda mão não conta mais em dobro",
+    "feat: Placar no fim da luta com chefe grande, ganhando ou perdendo: dano, cura e distância de cada um no chat, e a luta inteira na página Batalhas da wiki. Em grupo, o melhor vira MVP, e na vitória os três primeiros ganham esmeraldas",
+    "feat: Torreta do Engenheiro nova: fica no lugar pra sempre, até 3 de pé, com corpo e tiro refeitos",
+    "fix: Torreta do Engenheiro mira o adversário sozinha na arena e atira 2 vezes por segundo",
+    "fix: Torreta do Engenheiro não nasce mais enterrada em ladeira",
+    "feat: Torreta do Engenheiro foca sempre em quem você está batendo, inclusive num duelo com amigo fora da arena",
+    "fix: Resetar as habilidades na arena gasta o Orb of Oblivion, e comida, fruta ou item de uso contado não sai mais de graça pra virar item a mais",
+    "feat: Torreta do Engenheiro agora tem vida: bicho e rival conseguem destruir, e ela se conserta depois de 10 segundos sem apanhar",
+    "feat: Câmera do F5 mais longe em montaria grande, como a águia e o gorila, com ajuste nas teclas = e - ou em Opções, Controles",
+    "fix: Torreta do Engenheiro acerta alvo até o fim do alcance, sem virote atravessando quem está parado",
+    "fix: Corações acima de 10 não aparecem mais gastos ao entrar no server",
+    "fix: Corações acima de 10 não se perdem mais ao sair do End pelo portal"
+   ]
+  },
   {
    "versao": "1.81.0",
    "mudancas": [
@@ -51,42 +57,6 @@
    "mudancas": [
     "feat: classe Monge na árvore (K), que luta de longe com o bastão e salta uns 8 blocos com ele, com livro próprio e 6 habilidades",
     "feat: bastão de madeira, pedra, cobre, ferro, ouro, diamante e netherite, a arma do Monge, de duas mãos e com mais alcance que a espada"
-   ]
-  },
-  {
-   "versao": "1.79.0",
-   "mudancas": [
-    "feat: classe Enxofre na árvore (K), que some numa nuvem de fumaça e aparece até 8 blocos à frente, até atravessando parede, com livro próprio e 6 habilidades",
-    "feat: Florete de ferro, diamante e netherite, a arma do Enxofre, um só ou um em cada mão",
-    "feat: a lista de classes da árvore (K) agora rola, com a roda do mouse ou arrastando a barra",
-    "fix: reduzir a recarga de uma habilidade não faz mais a barra dela encher de novo",
-    "feat: câmera no ombro no F5, na ordem primeira pessoa, terceira pessoa, ombro e de frente, com F6 pra trocar de ombro",
-    "feat: arco e vara de pesca agora se consertam com linha na bigorna, 4 linhas deixam novo",
-    "feat: águia e gorila de montaria têm 10% de chance de vir na versão Ancestral, com outras cores",
-    "fix: painel de montarias mais largo, sem cortar o nome e a fase",
-    "fix: o server reiniciou? Quem estava jogando volta em AFK e fica protegido até mexer",
-    "feat: Wither com 3 vezes o tamanho, 10 blocos e meio de altura, com os ataques saindo da altura certa",
-    "fix: águia de montaria não anda mais no céu e parou de girar à toa, com voo mais solto e fluido",
-    "feat: a águia caça em mergulho, de asa fechada, e crava as garras no alvo",
-    "feat: montado na águia, você inclina junto com ela nas curvas",
-    "fix: águia não fica mais presa em árvore nem congelada longe de você",
-    "fix: no cassino, o clique agora pega a opção que você está mirando, e não a de cima, nos quatro jogos",
-    "feat: dardos no cassino, 301 valendo esmeralda de 2 a 4 pessoas ou treino sozinho, com /dardos",
-    "feat: Covil do Wither no Nether (X -112, Z -1268), o único lugar onde ele pode ser invocado, com arena que se refaz depois da luta",
-    "feat: Wither mais difícil que a águia e o gorila, com 3.000 de XP divididos entre quem lutou",
-    "feat: classe Ninja na árvore (K), com lâmina de pulso nas duas mãos e uma sombra que repete suas habilidades e troca de lugar com você",
-    "fix: Engenheiro e Mutante voltam a aparecer na página de classes do Manual",
-    "feat: horário do jogo embaixo do minimapa, logo depois das coordenadas",
-    "feat: todo chefe dá bem mais XP de encantamento, dividido por igual entre quem lutou, como Águia-rainha 2.000, Rei Musgo 2.500 e dragão do End 2.000 da segunda vez em diante",
-    "feat: no truco, quem faz sinal mostra o emoji do gesto em cima do texto",
-    "fix: nome em cima dos mobs voltou a aparecer, sem repetir em aldeão e mob com nome",
-    "feat: águia com baú guarda nele o que os bichos que ela mata soltam, caçando sozinha ou com você montado",
-    "fix: dá pra subir no gorila e na girafa com qualquer item na mão, e a comida só é gasta quando serve pro bicho (vale pra águia também)",
-    "fix: E montado na águia adulta agora abre o inventário dela, com espaço pra pôr e tirar o baú",
-    "style: sela nova na águia de montaria, mais baixa e de couro",
-    "fix: Litematica saiu do pack dos amigos, pra não atrapalhar mais na hora de pôr bloco",
-    "fix: pesca automática não para mais sozinha: linha que some ou boia presa é lançada de novo",
-    "feat: pesca automática não usa vara com 8 usos ou menos, pega a próxima da barra ou avisa"
    ]
   }
  ]
