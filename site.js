@@ -84,20 +84,11 @@ const W={
 horizonte(e){e.className="seg";e.setAttribute("role","group");e.setAttribute("aria-label","Comparar o horizonte");e.innerHTML='<button type="button" aria-pressed="false">Sem o pack</button><button type="button" aria-pressed="true">Com o pack</button>';const b=$$("button",e);b.forEach((x,i)=>x.onclick=()=>{aperta(b,x);Mundo.nevoa(!i)})},
 zoom(e){e.innerHTML='<button type="button" class="bt">Segure pra dar zoom</button>';const b=$("button",e),v=x=>Mundo.zoom(x?2.6:1);b.onpointerdown=ev=>{b.setPointerCapture(ev.pointerId);v(1)};b.onpointerup=b.onpointercancel=()=>v(0);b.oncontextmenu=ev=>ev.preventDefault();b.onkeydown=ev=>{if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();v(1)}};b.onkeyup=b.onblur=()=>v(0)},
 altares(e){
- const b="minecraft:polished_blackstone_bricks",h="adventurez:chiseled_polished_blackstone_holder",g="adventurez:gilded_blackstone_shard",o="minecraft:obsidian",c="minecraft:crying_obsidian",ov="minecraft:dragon_egg",r="minecraft:end_rod";
- const q=(n,y,id,d=0)=>Array.from({length:n*n},(_,i)=>[i%n+d,y,Math.floor(i/n)+d,id]),lados=(y,id,p)=>[[5,0],[0,5],[10,5],[5,10]].map(([x,z])=>[x,y,z,id,p]);
- const A=[["Altar do Golem","No Nether",[[81,b,"9 x 9, tudo na mesma altura",q(9,0,b,1)],[4,h,"Um no meio de cada lado, na mesma altura. Deixe livre o bloco de cima",lados(0,h)],[4,g,"Clique com o fragmento na mão em cada suporte",lados(1,g,1)]],11],
-  ["Altar d'O Olho","No End",[[25,o,"Embaixo, 5 x 5",q(5,0,o)],[9,c,"No meio, 3 x 3",q(3,1,c,1)],[4,r,"Em cima, um em cada canto",[[1,2,1],[3,2,1],[1,2,3],[3,2,3]].map(p=>[...p,r,1])],[1,ov,"No centro. Espere 1 minuto",[[2,2,2,ov,1]]]],5]];
- e.innerHTML=`<div class="seg" role="group" aria-label="Altar">${A.map((a,i)=>`<button type="button" aria-pressed="${!i}">${a[0]}</button>`).join("")}</div><div class="altar"><canvas role="img"></canvas><div><h3></h3><p class="sub">Clique num passo pra ver como fica até ali.</p><ol></ol></div></div>`;
- const cv=$("canvas",e),im=new Image();im.src="atlas.webp";let a=A[0],ate=a[2].length;
- /* o ícone do jogo já é o bloco em pé de quina: 14,1 de largura num quadro de 16, e o próximo bloco de cima sobe 8,7 */
- const des=()=>{const L=cv.clientWidth,H=cv.clientHeight;if(!L||!im.complete)return;const d=Math.min(2,devicePixelRatio||1);cv.width=L*d;cv.height=H*d;const x=cv.getContext("2d");const n=a[3],m=Math.min(L/(n*2.06),H/(n+3.9)),ox=L/2,oy=(H-(n-1.9)*m)/2,S=m*2.263;
-  const bl=a[2].slice(0,ate).flatMap(p=>p[3]).sort((p,q)=>p[1]-q[1]||p[0]+p[2]-q[0]-q[2]);x.setTransform(d,0,0,d,0,0);
-  for(const[i,y,k,id,ave]of bl){const t=D.icons[id],w=ave&&id!=="minecraft:dragon_egg"?S*.72:S,px=ox+(i-k)*m,py=oy+(i+k)*m/2-y*m*1.225;
-   x.drawImage(im,t%D.cols*64,Math.floor(t/D.cols)*64,64,64,px-w/2,py+S*.49-w*.5+(w<S?S*.06:0),w,w)}
-  x.setTransform(1,0,0,1,0,0)};
- const tudo=()=>{$("h3",e).textContent=a[1];cv.setAttribute("aria-label",a[0]+" montado");$("ol",e).innerHTML=a[2].map((p,i)=>`<li><button type="button" class="passo" aria-pressed="${i===ate-1}">${icon(p[1],40)}<span><b>${p[0]} ${esc(nm(p[1]))}</b><br>${p[2]}</span></button></li>`).join("");des()};
- $(".seg",e).onclick=ev=>{const t=ev.target.closest("button");if(!t)return;const bs=$$(".seg button",e);aperta(bs,t);a=A[bs.indexOf(t)];ate=a[2].length;tudo()};
+ e.innerHTML=`<div class="seg" role="group" aria-label="Altar">${ALTARES.map((a,i)=>`<button type="button" aria-pressed="${!i}">${a.t}</button>`).join("")}</div><div class="altar"><canvas role="img"></canvas><div><h3></h3><p class="sub">Clique num passo pra ver como fica até ali.</p><ol></ol></div></div>`;
+ const cv=$("canvas",e),im=new Image();im.src="atlas.webp";let a=ALTARES[0],ate=a.passos.length;
+ const des=()=>desenhaAltar(cv,im,D.icons,D.cols,a,ate);
+ const tudo=()=>{$("h3",e).textContent=a.onde;cv.setAttribute("aria-label",a.t+" montado");$("ol",e).innerHTML=a.passos.map((p,i)=>`<li><button type="button" class="passo" aria-pressed="${i===ate-1}">${icon(p[1],40)}<span><b>${p[0]} ${esc(nm(p[1]))}</b><br>${p[2]}</span></button></li>`).join("");des()};
+ $(".seg",e).onclick=ev=>{const t=ev.target.closest("button");if(!t)return;const bs=$$(".seg button",e);aperta(bs,t);a=ALTARES[bs.indexOf(t)];ate=a.passos.length;tudo()};
  $("ol",e).onclick=ev=>{const t=ev.target.closest(".passo");if(!t)return;const bs=$$(".passo",e);ate=bs.indexOf(t)+1;aperta(bs,t);des()};
  im.onload=des;new ResizeObserver(des).observe(cv);tudo()},
 classes(e){e.innerHTML=`<div class="seg" role="group" aria-label="Classe">${D.skills.classes.map((c,i)=>`<button type="button" data-k="${c.id}" aria-pressed="${!i}">${icon(c.r.i,24)}${SKN[c.id]}</button>`).join("")}</div><div class="ficha"></div>`;

@@ -1,15 +1,45 @@
 {
- "versao": "1.83.0",
- "data": "2026-12-23",
- "arquivo": "Distant-Horizons-Arturo-1.83.0.mrpack",
- "tamanho": 10701036,
- "mods": 242,
+ "versao": "1.86.0",
+ "data": "2026-12-24",
+ "arquivo": "Distant-Horizons-Arturo-1.86.0.mrpack",
+ "tamanho": 12510342,
+ "mods": 245,
  "mb": 654,
  "mudancas": [
-  "feat: botão direito na moldura presa num baú abre o baú, e Shift + botão direito gira o item",
-  "feat: arco, vara e livro da pesca vêm com encantamento mais fraco, às vezes sem nenhum no arco e na vara, e os fortes ficaram mais raros"
+  "feat: mouse em cima de um efeito no inventário mostra o que ele faz e quanto muda nos status",
+  "fix: escalada sobe também parede de 1 bloco e meio e outras alturas quebradas até 2 (bloco com laje, cama, mesa ou baú em cima)",
+  "feat: cartas do cassino redesenhadas, bem mais nítidas e fáceis de ler no blackjack e no truco",
+  "feat: truco mostra de quem é a vez, com contorno dourado na pessoa, luz na mesa e aviso no placar",
+  "chore: sai o botão da Chronicle do inventário, e os livros e páginas dela não aparecem mais em baús nem em estruturas novas",
+  "feat: loja em /loja, um mercado de dois andares com vendedores, pago com esmeralda: a loja vende o que a galera vende pra ela, com estoque de verdade e preço que muda com a prateleira",
+  "feat: encomendas na loja, 3 por dia no quadro Procura-se, que pagam em dobro",
+  "feat: vitrine da loja só com raridade cara, uma de cada por semana pro server todo, com Mending semana sim, semana não",
+  "feat: villagers pagam sempre 1 esmeralda por troca, não vendem mais Mending e dão desconto de até 30%",
+  "fix: estilo do chat volta pro Normal pra todo mundo, uma vez só; o que você escolher depois fica",
+  "fix: atualização não troca mais as suas opções pelas do Arturo (estilo do chat, classe aberta na árvore, lista do JEI, qualidade gráfica)",
+  "feat: gladiador em teste: /gladiador põe a galera contra guerreiros que usam classe, habilidade, poção e rolada, no coliseu",
+  "feat: Magic Protection agora segura também poção de dano, veneno, raio, bruxa, efeito e caveira do Wither, sopro do dragão, Farseer e a magia d'O Olho e da Sombra do Vazio (explosão continua com Blast Protection)",
+  "fix: altar do Golem de Pedra-negra só funciona com 20 blocos sem bedrock em cima, pra ele não nascer preso no teto do Nether",
+  "feat: Golem de Pedra-negra mais difícil: mais vida (e mais ainda em grupo), bate mais forte e joga mais pedras, até em quem sobe num pilar",
+  "fix: Águia-rainha e Wither não focam mais a mesma pessoa até matar, trocam de alvo a cada 6 segundos",
+  "feat: aviso discreto quando ferramenta, arma ou armadura está quase quebrando",
+  "fix: torreta do Engenheiro acerta mob que só aparece por meio bloco, como em mobtrap, mesmo colada na parede",
+  "feat: a tecla do lado do 1 chama sua águia pra perto: ela desce, pousa do seu lado e espera 10 segundos você montar (sem águia, traz a montaria que está com você)",
+  "fix: águia chamada em cima do mar não pousa mais no fundo e se afoga, espera pairando em cima da água",
+  "feat: Torreta do Engenheiro com 3 cargas: monte as 3 de saída, e cada carga volta em 20 segundos pra você reposicionar",
+  "feat: Arsenal Completo no lugar do Par de Vasos: monta todas as cargas da Torreta de uma vez, com 50% mais vida",
+  "feat: cinco danças novas nos emotes: passe em Dançar na roda do X e um leque abre com passinho, robô, floss, breakdance e rebolado",
+  "fix: botões e fichas de aposta do cassino só aparecem pra quem está na cadeira, e não pra quem assiste",
+  "feat: caiu do alto? Aperte a tecla do lado do 1 e sua águia mergulha, passa por baixo e pega você no ar, sem dano de queda"
  ],
  "anteriores": [
+  {
+   "versao": "1.83.0",
+   "mudancas": [
+    "feat: botão direito na moldura presa num baú abre o baú, e Shift + botão direito gira o item",
+    "feat: arco, vara e livro da pesca vêm com encantamento mais fraco, às vezes sem nenhum no arco e na vara, e os fortes ficaram mais raros"
+   ]
+  },
   {
    "versao": "1.82.1",
    "mudancas": [
@@ -51,12 +81,6 @@
    "versao": "1.80.2",
    "mudancas": [
     "fix: o jogo não fecha mais sozinho com a foice ou outra arma de magia numa mão e escudo, comida ou arco na outra"
-   ]
-  },
-  {
-   "versao": "1.80.1",
-   "mudancas": [
-    "fix: Florete, bastões e lâmina de pulso agora aparecem na lista do JEI, com a receita"
    ]
   }
  ]
