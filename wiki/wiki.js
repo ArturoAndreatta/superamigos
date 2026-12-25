@@ -24,7 +24,7 @@ let D=null,X=null,W=null,IX=new Map(),BX=new Map();
 /* ---------------------------------------------------------------- nomes, ícones e links */
 const CATN={tool:"Ferramenta ou arma",arm:"Armadura",food:"Comida",item:"Item",block:"Bloco"};
 const CATP={tool:"Ferramentas e armas",arm:"Armaduras",food:"Comida",item:"Itens",block:"Blocos"};
-const DIMN={overworld:"Mundo normal",nether:"Nether",end:"End"};
+const DIMN={overworld:"Mundo normal",nether:"Nether",end:"End",abismo:"Abismo"};
 const CATC={monster:"Monstro",creature:"Animal",water_creature:"Aquático",water_ambient:"Peixe",underground_water_creature:"Aquático de caverna",ambient:"Ambiente",axolotls:"Aquático de caverna",misc:"Outro"};
 const MODN={minecraft:"Minecraft"};
 const modDe=ns=>MODN[ns]||(X&&X.mods[ns])||ns;
@@ -119,7 +119,7 @@ function reverso(){if(REV)return REV;REV={cai:{},bau:{},posto:{},outros:{},solta
  const ent=(x,f)=>{if(typeof x==="string"){if(x.startsWith("#"))listaTag(x).forEach(f);else f(x)}else if(x&&x.any)x.any.forEach(y=>ent(y,f))};
  D.recipes.forEach((r,k)=>{const vez={};for(const e of entradas(r)){const viu=new Set();ent(e,i=>{if(!viu.has(i)){viu.add(i);vez[i]=(vez[i]||0)+1}})}
   for(const i in vez){const m=REV.usa[i]||=new Map(),a=m.get(r.o[0]);if(!a)m.set(r.o[0],{r,n:vez[i]})}});
- for(const t of W.tr){(REV.vende[t[3][0]]||=[]).push(t);for(const w of t[2])if(w[0]!=="minecraft:emerald")(REV.compra[w[0]]||=[]).push(t)}
+ for(const t of W.tr){(REV.vende[t[3][0]]||=[]).push(t);for(const w of t[2])if(!/^minecraft:emerald(_block)?$/.test(w[0]))(REV.compra[w[0]]||=[]).push(t)}
  for(const[k,v]of Object.entries(W.cj))for(const i of v)if(i)REV.conj[i]=k;
  return REV}
 
@@ -414,7 +414,7 @@ function pCriatura(id){
  if(id==="minecraft:villager"||id==="minecraft:wandering_trader")corpo+=secao("Trocas",`<div class="chips">${id==="minecraft:villager"?chip("cat","villagers","Todas as profissões e trocas"):`<a class="chip" href="${urlVila("Vendedor ambulante")}">${ic("minecraft:emerald",22)}Tudo que ele vende e compra</a>`}</div>`);
  corpo+=placar([v[0]&&["Vida",fmt(v[0]),`${n1(v[0]/2)} corações`],v[1]&&["Dano por golpe",n1(v[1])],v[2]&&["Armadura",n1(v[2])],xp&&["XP ao morrer",xp]]);
  const fatos=[j&&[j[0],j[1]+"."],b.d&&["Domar","Dá pra domar e ter um seu."],b.c&&b.co&&["Criar","Dá filhote: ofereça a comida dele a dois adultos."],b.m&&["Montar","Dá pra subir e guiar. Alguns só com sela ou depois de domar."],b.f&&["Fogo","Fogo e lava não machucam."],b.r&&["Água","Respira debaixo d'água."]].filter(Boolean);
- corpo+=secao("Como ele é",fatos.length?`<dl class="poderes">${fatos.map(([a,t])=>`<dt>${a}</dt><dd>${t}</dd>`).join("")}</dl>${bicho(id).i&&(v[0]||v[1])?`<p class="nota-r">Os números são os de perto do spawn. Longe dele, ficam maiores: ${chip("mecanica","perigo-0")}</p>`:""}`:"");
+ corpo+=secao("Como ele é",fatos.length?`<dl class="poderes">${fatos.map(([a,t])=>`<dt>${a}</dt><dd>${t}</dd>`).join("")}</dl>${bicho(id).i&&!bicho(id).s&&(v[0]||v[1])?`<p class="nota-r">Os números são os de perto do spawn. Longe dele, ficam maiores: ${chip("mecanica","perigo-0")}</p>`:""}`:"");
  corpo+=secao("O que come",b.co&&b.co.length?grade(b.co.map(i=>chip("item",i)),12,"chips"):"");
  if(chefe&&chefe[1]&&MEC[chefe[1]])corpo+=secao("Como enfrentar",`<div class="chips">${chip("mecanica",chefe[1])}${BT_CHEFES.includes(id)?`<a class="chip" href="${BASE}batalhas?chefe=${encodeURIComponent(id)}">${ic("minecraft:netherite_sword",22)}Batalhas contra ele</a>`:""}</div>`);
  if(BT_PREMIO[id])corpo+=secao("Prêmio em esmeraldas",`<p>Vencendo em grupo, os três primeiros do placar ganham ${btPaga(id)} ${chip("item","minecraft:emerald","esmeraldas")}. Conta o dano, a cura nos amigos e o que cada um segurou dos golpes.</p>`);
@@ -434,7 +434,7 @@ function pEstrutura(id){
  const e=X.estruturas[id];if(!e)return pNada();const ns=id.split(":")[0],n=nomeE(id);
  const r=raro(id),on=ondeE(id),t=TIPOE.find(t=>t[0]===tipoE(id)),fam=familiaDe(id).filter(x=>x!==id),ms=melhorSaque(id);
  const linhas=[["Tipo",`<a href="${url.cat("estruturas")}?aba=${t[0]}">${t[1]}</a>`],["Onde",e.d.map(d=>DIMN[d]).join(", ")],["Altura",on],["Raridade",r&&r.n],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["Na bússola",`<span lang="en">${esc(e.e)}</span>`],["ID",`<code>${esc(id)}</code>`]];
- let corpo=`<p class="lead">${esc(n)} é uma estrutura ${e.d.includes("overworld")?"do mundo normal":e.d.includes("nether")?"do Nether":"do End"}${ns!=="minecraft"?`, do ${esc(modDe(ns))}`:""}. Pra achar, a ${chip("item","explorerscompass:explorerscompass")} aponta a mais próxima: procure por <b lang="en">${esc(e.e)}</b> na lista dela.</p>`;
+ let corpo=`<p class="lead">${esc(n)} é uma estrutura ${e.d.includes("overworld")?"do mundo normal":e.d.includes("nether")?"do Nether":e.d.includes("abismo")?"do Abismo":"do End"}${ns!=="minecraft"?`, do ${esc(modDe(ns))}`:""}. Pra achar, a ${chip("item","explorerscompass:explorerscompass")} aponta a mais próxima: procure por <b lang="en">${esc(e.e)}</b> na lista dela.</p>`;
  if(r)corpo+=secao("É difícil de achar?",`<p>${esc(r.x)}</p>`);
  corpo+=secao("O melhor do saque",ms.length?`<ul class="g-saque longo">${ms.slice(0,8).map(([i,c,b])=>`<li>${linkSaque(i,28)}<small>${pct(c)}, ${esc(b)}</small></li>`).join("")}</ul>`:"");
  corpo+=secao("Onde aparece",`<p class="nota-r">Em ${e.b.length} ${e.b.length>1?"biomas":"bioma"}.</p>${grade(e.b.map(b=>chip("bioma",b)),18)}`);
@@ -451,7 +451,7 @@ function pBioma(id){
  const b=X.biomas[id];if(!b)return pNada();const ns=id.split(":")[0];
  const clima=b.d==="overworld"?climaB(b):"",chuva=!b.c?"Não chove":b.t<.15?"Neva":"Chove";
  const linhas=[["Onde",DIMN[b.d]],["Clima",clima],["Tempo",b.d==="overworld"?chuva:""],["Minério",(b.esp||[]).map(x=>x==="ouro"?"Mais ouro que o normal":"Tem esmeralda").join("<br>")],["Mod",`<a href="${url.mod(ns)}">${esc(modDe(ns))}</a>`],["ID",`<code>${esc(id)}</code>`]];
- let corpo=`<p class="lead">${esc(b.n)} é um bioma ${b.d==="overworld"?"do mundo normal":b.d==="nether"?"do Nether":"do End"}${ns!=="minecraft"?`, do ${esc(modDe(ns))}`:""}. A ${chip("item","naturescompass:naturescompass")} aponta o mais próximo.</p>`;
+ let corpo=`<p class="lead">${esc(b.n)} é um bioma ${b.d==="overworld"?"do mundo normal":b.d==="nether"?"do Nether":b.d==="abismo"?"do Abismo":"do End"}${ns!=="minecraft"?`, do ${esc(modDe(ns))}`:""}. A ${chip("item","naturescompass:naturescompass")} aponta o mais próximo.</p>`;
  const [sc,se]=soAqui(id);
  corpo+=secao("Só existe aqui",sc.length+se.length?`<div class="chips">${sc.map(c=>chip("criatura",c)).join("")}${se.map(x=>chip("estrutura",x)).join("")}</div>`:"");
  const CATB={monster:"Monstros",creature:"Animais",water_creature:"Aquáticos",water_ambient:"Peixes",underground_water_creature:"Aquáticos de caverna",axolotls:"Aquáticos de caverna",ambient:"Ambiente",misc:"Outros"},tab=new Set();
@@ -480,16 +480,16 @@ function pMecanica(id){
  const itens=[...new Set([...(m.x+m.como+m.aviso).matchAll(/\[\[([^\]|]+)/g)].map(x=>x[1]))].filter(i=>!/^(c|e|b|n|m|cat):/.test(i));
  const irmas=Object.values(MEC).filter(o=>o.cap===m.cap&&o.id!==id);
  const chefes=CHEFES.filter(c=>c[1]===id&&X.criaturas[c[0]]);
- let corpo=`<p class="lead">${texto(m.x)}</p>`;
- if(m.como)corpo+=`<div class="caixa como">${sv("como")}<div><b>Como faz</b><p>${texto(m.como)}</p></div></div>`;
- if(m.aviso)corpo+=`<div class="caixa cuida">${sv("cuida")}<div><b>Cuidado</b><p>${texto(m.aviso)}</p></div></div>`;
+ const E=EXTRA_MEC[id];let corpo=`<p class="lead">${E?E.abre:texto(m.x)}</p>`;
+ if(m.como&&!E)corpo+=`<div class="caixa como">${sv("como")}<div><b>Como faz</b><p>${texto(m.como)}</p></div></div>`;
+ if(m.aviso&&!E)corpo+=`<div class="caixa cuida">${sv("cuida")}<div><b>Cuidado</b><p>${texto(m.aviso)}</p></div></div>`;
  corpo+=secAltar(altarDe(id));
- corpo+=secTabela(id);
+ corpo+=secTabela(id)+(E?E.corpo():"");
  corpo+=secao(chefes.length>1?"Criaturas":"Criatura",chefes.length?`<div class="chips">${chefes.map(c=>chip("criatura",c[0])).join("")}</div>`:"");
  corpo+=secao("Itens citados",grade(itens.map(i=>slot(i)),30));
  corpo+=secao("Mais sobre "+m.capN.toLowerCase(),`<div class="chips">${irmas.map(o=>chip("mecanica",o.id)).join("")}</div>`);
  const todas=Object.values(MEC),mk=todas.findIndex(o=>o.id===id),viz=o=>o&&[url.mecanica(o.id),o.t];corpo+=vizinhas(viz(todas[mk-1]),viz(todas[mk+1]));
- const linhas=[["Assunto",`<a href="${url.cat("cap-"+m.cap)}">${esc(m.capT)}</a>`],["No Manual",`<a href="${SITE}#${m.cap}">Capítulo ${esc(m.capN)} ${sv("fora")}</a>`]];
+ const linhas=[...(E?E.ficha:[]),["Assunto",`<a href="${url.cat("cap-"+m.cap)}">${esc(m.capT)}</a>`],["No Manual",`<a href="${SITE}#${m.cap}">Capítulo ${esc(m.capN)} ${sv("fora")}</a>`]];
  return cabeca(m.t,"",[[url.cat("mecanicas"),"Mecânicas"],[url.cat("cap-"+m.cap),m.capN],[null,m.t]],ic(m.ic,56))+`<div class="artigo" style="--c:${m.cor}">${infobox(m.t,`<span class="grande">${ic(m.ic,64)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("mecanicas"),"Mecânicas"],[url.cat("cap-"+m.cap),m.capT]])}
 
 function pMod(ns){
@@ -528,7 +528,7 @@ function pInicio(){
  return`<section class="capa"><div class="capa-b" aria-hidden="true">${CAPA.map(c=>foto(c,170)).join("")}</div><div class="capa-in"><p class="sobre">Wiki do modpack</p><h1>Tudo que tem em Netheria</h1><p class="sub">Como fazer cada item, onde fica cada estrutura, o que cada chefe deixa e o que mudou do Minecraft normal.</p>
  <form class="busca grandona" id="busca-capa" role="search"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV.lupa}</svg><input type="search" name="q" placeholder="Ex.: mochila, golem de pedra-negra, wildfire, panela" aria-label="Buscar na wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug-capa"><div class="sug" id="sug-capa" role="listbox"></div></form></div></section>
  <section class="guias"><div class="cabecalho"><h2>O que você quer ver?</h2></div><div class="guias-g">${guias.map(([k,n,d,r])=>`<a class="guia-c" href="${url.cat(k)}">${ic(CATS[k].ic,44)}<span><b>${esc(CATS[k].t)}</b><small>${esc(d)}</small></span><em>${fmt(n)}${r?` ${r}`:""}</em></a>`).join("")}</div></section>
- <section class="atalhos" aria-label="Ajuda rápida">${Object.entries(AJUDA_P).reverse().map(([k,p])=>`<a href="${BASE}${k}">${ic(p[2],34)}<span><b>${p[0]}</b><small>${{entrar:"Instalar e jogar com a galera",teclas:"O que cada uma faz",comandos:"O que dá pra digitar no chat"}[k]}</small></span></a>`).join("")}</section>
+ <section class="atalhos" aria-label="Ajuda rápida">${Object.entries(AJUDA_P).reverse().map(([k,p])=>`<a href="${BASE}${k}">${ic(p[2],34)}<span><b>${p[0]}</b><small>${{entrar:"Instalar e jogar com a galera",teclas:"O que cada uma faz",comandos:"O que dá pra digitar no chat",loja:"Vender, comprar e o leilão"}[k]}</small></span></a>`).join("")}</section>
  <section class="passos"><div class="cabecalho"><h2>Primeiros passos pra quem só jogou o Minecraft normal</h2><p>As dez coisas que mais mudam. Leia antes de sair explorando.</p></div><ol>${PASSOS.map((p,k)=>`<li><span class="n">${k+1}</span><div><h3>${esc(p[0])}</h3><p>${texto(p[1])}</p><div class="chips">${p[2].map(lk).join("")}</div></div></li>`).join("")}</ol></section>
  <section class="portais"><h2>Por assunto</h2><div class="grade-p">${PORTAIS.map(p=>`<article class="portal"><header>${ic(p[2],40)}<div><h3>${esc(p[1])}</h3><p>${esc(p[3])}</p></div></header><div class="chips">${p[4].map(lk).join("")}</div></article>`).join("")}</div></section>
  <section class="faixa">${destC?`<article class="destaque"><p class="sobre">Chefe do dia</p><a href="${url.criatura(dest)}" class="dest-l">${icC(dest,72)}<span><b>${esc(nomeC(dest))}</b><small>${esc(modDe(dest.split(":")[0]))}</small></span></a>${CRI[dest]?`<p>${puro(CRI[dest][0])}</p>`:destC.x?`<p>${esc(destC.x[0])}</p>`:""}</article>`:""}
@@ -726,7 +726,7 @@ const BLOCOL="p,dd,li,td,th,h3,.estacao,.g-jt,.nota,.passo";
 const paginaDe=i=>!i?"":i.startsWith("c:")?X.criaturas[i.slice(2)]?url.criatura(i.slice(2)):"":temItem(i)?url.item(i):"";
 const poeA=(el,href,rot)=>{const a=document.createElement("a");a.href=href;if(rot){a.className="ic-a";a.setAttribute("aria-label",rot);el.replaceWith(a);a.append(el)}else{a.className="auto";a.append(...el.childNodes);el.append(a)}};
 function ligaTudo(raiz,eu){
- for(const i of $$(".ic[data-i]",raiz)){const id=i.dataset.i,h=paginaDe(id);if(!h||id===eu||i.closest("a,button,summary,label,select,h1,.ic-topo,.quadro,.atual,.grande"))continue;
+ for(const i of $$(".ic[data-i]",raiz)){const id=i.dataset.i,h=paginaDe(id);if(!h||id===eu||i.closest("a,button,summary,label,select,h1,.ic-topo,.quadro,.atual,.grande,.loja-g"))continue;
   const li=i.closest(".destinos li,.estacao"),r=li&&$(li.matches("li")?"b":"span",li);
   if(r&&!$("a",r)&&(li.matches("li")||chaveL(r.textContent).includes(chaveL(nomeItem(id)))))poeA(r,h);
   poeA(i,h,id.startsWith("c:")?nomeC(id.slice(2)):nomeItem(id))}
@@ -739,7 +739,7 @@ const LISTA=".nota-r,li.item";
 function ligaNomes(raiz,eu){
  const solto=(ps,i,q,t)=>lista&&/^\p{Lu}/u.test(ps[i][0])&&/(^|[,.:])\s*$/.test(t.slice(0,ps[i].index))&&/^\s*($|[,.])/.test(t.slice(ps[i+q-1].index+ps[i+q-1][0].length));let lista=false;
  const N=nomesLink(),it=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),nos=[];
- while(it.nextNode()){const n=it.currentNode,p=n.parentElement;if(n.data.trim().length>2&&p.closest(BLOCOL)&&!p.closest("h1,h2,a,button,summary,code,select,label,nav,.chip,.obs,.externo,[lang=en]"))nos.push(n)}
+ while(it.nextNode()){const n=it.currentNode,p=n.parentElement;if(n.data.trim().length>2&&p.closest(BLOCOL)&&!p.closest("h1,h2,a,button,summary,code,select,label,nav,.chip,.obs,.externo,.loja-g,[lang=en]"))nos.push(n)}
  for(const n of nos){
   const t=n.data,ps=[...t.matchAll(/[\p{L}\p{N}]+/gu)],fr=[];let fim=0,mudou=false;
   lista=!!n.parentElement.closest(LISTA);const bloco=n.parentElement.closest(BLOCOL),tem=new Set($$("a:not(.ic-a)",bloco).map(a=>a.getAttribute("href")));
@@ -757,7 +757,7 @@ function ligaPagina(){
  ligaTudo(main,euAgora());
  for(const f of $$("form.busca",main))ligaBusca(f);
  const fi=$("#filtro");if(fi){const cards=$$("#cards .card"),conta=$("#conta");const f=()=>{const q=palavras(norm(fi.value));let n=0;for(const c of cards){const ok=q.every(t=>c.dataset.f.includes(t));c.hidden=!ok;if(ok)n++}conta.textContent=q.length?`${n} de ${cards.length}`:""};fi.addEventListener("input",f)}
- ligaArmaduras();ligaQualidades();ligaBatalhas();ligaAltares();ligaCopia();
+ ligaArmaduras();ligaQualidades();ligaBatalhas();ligaAltares();ligaCopia();ligaLoja();
  clearInterval(giro);let k=0;giro=setInterval(()=>{k++;for(const s of $$(".slot[data-v]",main)){if(s.matches(":hover,:focus-visible"))continue;const v=JSON.parse(s.dataset.v),id=v[k%v.length],q=$(".qt",s);s.href=url.item(id);s.dataset.dica=id;s.innerHTML=ic(id,s.classList.contains("grande")?44:34)+(q?q.outerHTML:"")}},1400);
  for(const d of $$("details.bau",main)){const s=$("summary",d);s.addEventListener("click",e=>{if(calmo)return;e.preventDefault();if(d.open){d.classList.add("fechando");setTimeout(()=>{d.open=false;d.classList.remove("fechando")},180)}else{d.open=true}})}}
 
@@ -791,7 +791,7 @@ function junta(k){
  const nao=new Set(W.nao);for(const i of nao)delete X.itensExtra[i];for(const l in X.baus)X.baus[l]=X.baus[l].filter(d=>!nao.has(d[0]));for(const c of Object.values(X.criaturas))if(c.dr)c.dr=c.dr.filter(d=>!nao.has(d[0]));for(const e of Object.values(X.encantos))e.it=e.it.filter(i=>!nao.has(i));
  for(const t in W.tags)D.tags[t]=W.tags[t];D.recipes=D.recipes.concat(W.rec,NA_MAO,W.us.rec);
  for(const[c,d]of CAI)if(X.criaturas[c])(X.criaturas[c].dr||=[]).push(d);
- X.mods.zz_montanha="Montanha da Tormenta";X.mods.zz_selva="Selva do Rei";
+ X.mods.zz_montanha="Montanha da Tormenta";X.mods.zz_selva="Selva do Rei";X.mods.zz_abismo="Abismo";
  for(const[i,n]of[...Object.entries(APELIDO),...Object.entries(W.nomes).map(([i,v])=>[i,v[0]])])if(D.names[i]||i in APELIDO)D.names[i]=n;
  nomesDoPack()}
 

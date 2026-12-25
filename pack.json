@@ -1,16 +1,70 @@
 {
- "versao": "1.86.1",
- "data": "2026-12-24",
- "arquivo": "Distant-Horizons-Arturo-1.86.1.mrpack",
- "tamanho": 12510346,
- "mods": 245,
+ "versao": "1.91.0",
+ "data": "2026-12-25",
+ "arquivo": "Distant-Horizons-Arturo-1.91.0.mrpack",
+ "tamanho": 17549842,
+ "mods": 248,
  "mb": 654,
  "mudancas": [
-  "fix: Ender Pearl e Bottle o' Enchanting custam bem mais na loja",
-  "fix: a lista de Vender da loja mostra 64 no ícone, porque o preço dela é de 64 itens",
-  "fix: Diamantes custam menos na loja"
+  "fix: revisão de todos os preços da loja: raridade como Blaze Rod, Ghast Tear, Slimeball, Obsidian e Sea Lantern custa mais, e a loja paga mais por Ender Pearl, Blaze Rod, Ghast Tear e peixe raro",
+  "fix: villager cobra o preço justo pelo que é bom: acima de 64 esmeraldas ele pede bloco de esmeralda (Fortune III por 24 blocos), e gema, arma e armadura de diamante, Ender Pearl e frasco de XP também subiram",
+  "feat: preços da loja podem mudar com o server aberto, sem reiniciar",
+  "fix: o jogo não fecha mais ao entrar no server com a opção Hovered da barra de vida (tecla H) ligada",
+  "fix: gladiador com fácil, médio e difícil de verdade: no fácil vem um guerreiro por pessoa, eles batem mais fraco e um de cada vez, e acabou a rajada sem fim da torreta",
+  "feat: mergulho da águia refeito: caindo do alto, ela despenca de asa fechada bem na sua frente, gira e abre as asas embaixo de você, sem travar nem cortar",
+  "feat: toda invocação de classe nasce onde você olha, até 16 blocos: lobos, hidra, elemental, emissores arcanos, poço de luz, torreta e exército de sombras (a Sombra Viva, até 7)",
+  "feat: Arqueiro marca o alvo na hora, sem gastar flecha, e as 2 flechas seguintes nele deixam a marca mais forte",
+  "feat: Raízes Enredantes do Arqueiro viram armadilha no chão, até 3 ao mesmo tempo",
+  "feat: com o Rolamento Ofensivo, o Arqueiro atira no alvo marcado ao rolar, e a árvore ganhou Tiro Atordoante e Marca da Morte",
+  "feat: Flecha Mágica carrega 30% mais rápido e aproxima a mira",
+  "fix: a marca do Arqueiro aparece no Rei Musgo, na Águia da Tormenta e nos outros mobs grandes",
+  "fix: Ritmo, passiva do Arqueiro, volta a dar velocidade de disparo quando o server roda sem o host jogando",
+  "feat: Carona do Enxofre pega a até 10 blocos, e com amigo são dois toques: o primeiro agarra, uma marca roxa mostra o destino e o segundo leva",
+  "fix: habilidades do Enxofre não machucam nem envenenam mais amigo fora da Arena",
+  "fix: no gladiador dá pra escapar do feixe correndo de lado, e ele não empurra mais",
+  "feat: X1 contra um guerreiro do gladiador, com o nível e a classe que quiser: /gladiador x1",
+  "feat: Mending agora vai a leilão na loja, a partir de 640 esmeraldas: você põe o máximo que pagaria e a loja cobre os outros por você, até offline",
+  "feat: 3 promoções na loja, com 30% de desconto, que trocam junto com as encomendas",
+  "feat: a loja renova a cada 7 dias de Minecraft jogados (2h20) em vez de à meia-noite, com contagem na tela, e a vitrine a cada 9h20",
+  "feat: Swift Sneak III, Soul Speed III e Efficiency V entram no rodízio do cofre da loja",
+  "feat: dá pra correr com o gorila montaria (Ctrl ou dois toques no W), com galope próprio",
+  "feat: o gorila vai pra cima de todo mob que mirar em você, a pé ou montado, com dois murros e um golpe com os dois punhos",
+  "fix: gorila desce e sobe bloco sem escorregar no ar e segue você em morro sem trancos",
+  "feat: a loja ganhou pesquisa, colunas Nome e Valor que ordenam no clique e barra de rolagem que dá pra segurar e arrastar",
+  "feat: na loja cada um tem o próprio limite de venda: 20 esmeraldas a cada 2h20 jogadas, mesmo offline, juntando até 200. Ninguém mais gasta o do outro",
+  "feat: a loja não fica mais sem dinheiro nem recusa item de prateleira cheia, só paga menos por ele",
+  "fix: o que os villagers pagam sai do mesmo limite da loja, no lugar de 100 por dia",
+  "feat: Gancho do Engenheiro: segurando o botão você fica pendurado nele, e o Espaço no fim dá um pulo",
+  "fix: usar a Carona do Enxofre com escudo, comida ou arco na outra mão não derruba mais o jogo",
+  "feat: águia que morre não vira mais ovo: fica caída no painel de montarias, e a Etheric Gem usada no ar ou o botão Reviver traz ela de volta, com nome e fase",
+  "feat: gorila não desmaia mais: se morrer, volta com a Etheric Gem, igual à águia",
+  "feat: o gladiador agora luta numa arena de quatro biomas (neve, deserto, selva e vulcão), e /gladiador tamanho 50, 100 ou 200 escolhe o tamanho",
+  "fix: flecha presa no corpo não tapa mais a visão em primeira pessoa",
+  "feat: tela de carregamento e tela inicial do Netheria, só com Conectar no servidor, Options e Quit Game",
+  "feat: Conectar no servidor entra direto, ou espera e entra sozinho quando o server abrir",
+  "feat: o jogo usa o ícone do Netheria e divide um botão só com o launcher na barra de tarefas",
+  "fix: abrir Options na tela inicial não derruba mais o jogo",
+  "feat: o painel de montarias agora tem todos os seus bichos: lobo, gato e outros pets entram ao domar, e o happy ghast fica de quem pilotar primeiro",
+  "feat: painel de montarias com abas (Chefes, Montarias, Lobos, Outros e Caídos), busca por nome ou espécie e lixeira pra tirar da lista",
+  "feat: qualquer bicho domado que morrer pode voltar com a Etheric Gem, pelo botão Reviver ou usando a gema no ar",
+  "feat: crossbow se conserta com linha na bigorna, igual ao arco e à vara de pesca: cada linha devolve um quarto da durabilidade",
+  "feat: Abismo: a moldura gigante da Ancient City vira portal com a Chave do Abismo, pra uma dimensão nova, aberta e infinita, com cinco regiões, bichos próprios e ruínas com guardas",
+  "feat: Warden Primordial, chefe de 2.400 de vida no santuário do Abismo: sempre deixa uma peça da armadura mais resistente do pack, já com reforja",
+  "feat: Espada do Warden: com o conjunto dele, o dano que você toma carrega a espada, e o botão direito solta tudo num grito",
+  "feat: Colosso, um bicho gigante que dá pra escalar: nas costas dele fica a Ressonita, que faz cinco armas com habilidades próprias",
+  "feat: armadura viva: gaste Ressonita pra mudar o visual de qualquer armadura, sem mexer nos números",
+  "feat: Mercador do Abismo e o Grimpo, montaria que corre na parede",
+  "fix: bichos da montanha e da selva voltam a brilhar com shader ligado"
  ],
  "anteriores": [
+  {
+   "versao": "1.86.1",
+   "mudancas": [
+    "fix: Ender Pearl e Bottle o' Enchanting custam bem mais na loja",
+    "fix: a lista de Vender da loja mostra 64 no ícone, porque o preço dela é de 64 itens",
+    "fix: Diamantes custam menos na loja"
+   ]
+  },
   {
    "versao": "1.86.0",
    "mudancas": [
@@ -74,15 +128,6 @@
     "fix: Torreta do Engenheiro acerta alvo até o fim do alcance, sem virote atravessando quem está parado",
     "fix: Corações acima de 10 não aparecem mais gastos ao entrar no server",
     "fix: Corações acima de 10 não se perdem mais ao sair do End pelo portal"
-   ]
-  },
-  {
-   "versao": "1.81.0",
-   "mudancas": [
-    "fix: Florete com a guarda do Noturno: corpo baixo com uma lâmina na frente e outra erguida atrás, e as lâminas pra trás ao andar",
-    "fix: Ninja corre inclinado com os braços pra trás, e ganhou pose própria andando, parado e pulando",
-    "feat: Escolha em qual botão fica cada habilidade da sua classe: tecla K, na faixa Sua barra embaixo do livro, clique na habilidade e depois no lugar dela",
-    "fix: Cliques voltam a funcionar no AFK, na roda de emotes, nos sinais do truco, nas partículas, nas montarias e na reforja da mochila"
    ]
   }
  ]

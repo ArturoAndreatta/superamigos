@@ -35,6 +35,7 @@ const CHEFES=[
 ["adventurez:desert_rhino","chefes-12"],["adventurez:terracotta_golem","chefes-12"],["adventurez:shaman","chefes-12"],
 ["zz_montanha:roc","chefes-18",900],
 ["zz_selva:rei","chefes-24",1200],
+["zz_abismo:warden","chefes-31",2400],
 ["mutantmonsters:mutant_zombie","perigo-5"],["mutantmonsters:mutant_skeleton","perigo-5"],["mutantmonsters:mutant_creeper","perigo-5"],["mutantmonsters:mutant_enderman","perigo-5"]
 ];
 
@@ -44,16 +45,32 @@ const CRI={
 "mutantmonsters:creeper_minion":["Nasce do ovo que o [[c:mutantmonsters:mutant_creeper]] deixa. O próprio Creeper Mutante também solta alguns no meio da luta.","Domado, obedece pelo [[mutantmonsters:creeper_minion_tracker]]."],
 "mutantmonsters:mutant_snow_golem":["Só aparece se você fizer: jogue [[mutantmonsters:chemical_x]] num golem de neve."],
 "mutantmonsters:spider_pig":["Mistura de porco com aranha: sobe parede. Pra ter um, dê [[minecraft:fermented_spider_eye]] a um porco e jogue [[mutantmonsters:chemical_x]] nele. Come cenoura, batata, beterraba, costeleta crua e olho de aranha."],
-"zz_montanha:aguia":["Nasce do [[zz_montanha:ovo_aguia]], do lado de uma fogueira acesa, e é de quem estiver mais perto.","Cresce enquanto está perto de você: filhote, jovem (com 5 dias de jogo, já dá pra montar) e adulta (com 20 dias, aceita baú nas costas e solta raio no fim do mergulho).","A tecla do lado do 1 chama ela pra perto: ela desce, pousa e espera 10 segundos por você."],
+"zz_montanha:aguia":["Nasce do [[zz_montanha:ovo_aguia]], do lado de uma fogueira acesa, e é de quem estiver mais perto.","Cresce enquanto está perto de você: filhote, jovem (com 5 dias de jogo, já dá pra montar) e adulta (com 20 dias, aceita baú nas costas e solta raio no fim do mergulho).","A tecla do lado do 1 chama ela pra perto: ela desce, pousa e espera 10 segundos por você.","Se morrer, fica caída no painel de montarias até você usar uma [[respawnable_pets:etheric_gem]]."],
 "alexsmobs:underminer":["Fantasma de mineiro que fica nas [[e:minecraft:mineshaft|minas abandonadas]]. Só toma dano de magia.","Quebre o bloco que ele estiver minerando: pode ter um minério escondido ali."],
 "naturalist:caterpillar":["É o filhote da [[c:naturalist:butterfly|borboleta]]: nasce quando duas cruzam, e depois faz o casulo pra virar uma."],
 "takesapillage:clay_golem":["Golem que você monta com argila e uma abóbora esculpida em cima."],
 "takesapillage:skirmisher":["Entra nas raids, junto dos outros illagers."],
 "zz_montanha:roc":["Dona do cume da [[m:chefes-14]]. Só desce quando todo mundo que está na montanha se junta no platô lá em cima. Passa quase a luta toda voando: mergulha, sopra vento, chama raio e gira com a asa aberta.","Quebre um cristal de tormenta e ela despenca por uns 8 segundos: é a hora de bater de perto. Vida e golpe crescem com quantos estão lutando, e com mais gente ela troca de alvo a cada 6 segundos. Derrotada, deixa a [[zz_montanha:pena_tormenta]] e um [[zz_montanha:ovo_aguia]] no ninho, e volta depois de 7 dias de jogo."],
 "zz_selva:rei":["Dono da arena no meio da [[m:chefes-21]]. Despenca da copa quando todo mundo que está na selva fica junto na arena, com os três santuários acesos. Soca o chão, varre, arremessa pedregulho e pula por cima das árvores.","Pule as ondas e espere ele cansar: caído, o golpe nas costas vale mais que o dobro. Derrotado, deixa o [[zz_selva:punho_rei]] e um filhote de gorila solto, e volta depois de 7 dias de jogo."],
+"zz_abismo:warden":["O dono do santuário do [[m:chefes-29]]. Não enxerga: vai atrás de quem faz mais barulho. Sai do chão quando os [[m:chefes-30|três corações]] pararam e todo mundo que está na caverna se junta na ilha.","Fique quieto quando ele mergulhar: sem barulho ele se perde, sobe tonto e leva 60% a mais. Vencido, deixa sempre uma peça da [[m:chefes-32]] e placas do Abismo."],
+"zz_abismo:ouvinte":["Dorme em pé na Cidade Muda e pelos caminhos do santuário do [[m:chefes-29]]. Acorda com barulho e pula em quem fez.","Ande agachado. Dormindo, ele leva o dobro no primeiro golpe."],
+"zz_abismo:lamento":["Flutua pelo santuário do [[m:chefes-29]] e solta uma bolha de som em quem chega perto."],
+"zz_abismo:colosso":["Anda devagar pela Planície Muda e pelo Campo dos Ossos, com cristais de [[zz_abismo:ressonita]] nas costas. Não ataca.","Suba pela cauda. Quando ele rugir, agache."],
+"zz_abismo:carrapato":["Vive no musgo das costas do [[c:zz_abismo:colosso|Colosso]] e sai quando alguém mexe nos cristais."],
+"zz_abismo:mercador":["Aparece de vez em quando no mundo aberto do [[m:chefes-29]] e só aceita [[zz_abismo:ressonita]]. Ver [[m:chefes-35]]."],
+"zz_abismo:cascudo":["Carrega as coisas do [[c:zz_abismo:mercador|Mercador do Abismo]]. Se mexerem com ele, dá cabeçada."],
+"zz_abismo:cascudo_solto":["Manso, do Campo dos Ossos e do Cânion dos Cristais. Só revida."],
+"zz_abismo:galhudo":["Anda em rebanho na Planície Muda e na Mata dos Frutos. Foge de quem chega correndo."],
+"zz_abismo:lumeiro":["Voa na Mata dos Frutos e no Cânion dos Cristais, e segue quem segura um Fruto Aceso."],
+"zz_abismo:arraia":["Plana em grupo sobre a Planície Muda, o Campo dos Ossos e o Lago Negro. Não ataca."],
+"zz_abismo:farejador":["Caça em matilha na Planície Muda e no Campo dos Ossos: um acha você e uiva pros outros. Guarda a torre e a cripta."],
+"zz_abismo:toco":["Parece um toco qualquer da Mata dos Frutos, até você chegar perto. Guarda o templo.","Agachado, dá pra chegar mais perto antes dele acordar."],
+"zz_abismo:estilhaco":["Do Cânion dos Cristais. Atira de longe e, de perto, estoura depois de avisar. Às vezes deixa uma [[zz_abismo:ressonita]]."],
+"zz_abismo:bocarra":["Fica na beira do Lago Negro, puxa você com a língua e morde. Guarda a capela."],
+"zz_abismo:grimpo":["Montaria que corre na parede. Sai do [[zz_abismo:ovo_grimpo]]. Ver [[m:chefes-36]]."],
 "zz_selva:guarda":["Gorila de pedra e musgo que dorme nos [[m:chefes-22|santuários]] da [[m:chefes-21]]. Acorda quando alguém toca na joia apagada e pula em quem foge."],
 "zz_selva:macaco":["Anda em bando na copa da [[m:chefes-21]] e despenca em cima de quem passa. De noite vem mais. O [[c:zz_selva:rei|Rei Musgo]] também chama.","Deixa [[alexsmobs:banana]] de vez em quando."],
-"zz_selva:gorila":["O filhote aparece na arena quando o [[c:zz_selva:rei|Rei Musgo]] cai. Dome com [[alexsmobs:banana]] (1 chance em 4) e ele cresce até virar uma montaria de 9 blocos, com um pulo enorme.","Segue e defende o dono desde filhote. Não morre: desaba por 10 minutos, e banana ajuda ele a levantar."],
+"zz_selva:gorila":["O filhote aparece na arena quando o [[c:zz_selva:rei|Rei Musgo]] cai. Dome com [[alexsmobs:banana]] (1 chance em 4) e ele cresce até virar uma montaria de 9 blocos, com um pulo enorme.","Segue o dono desde filhote e bate em todo mob que mirar nele. Montado, corre com a tecla de correr e continua batendo em quem chega perto. Se morrer, fica caído no painel de montarias até você usar uma [[respawnable_pets:etheric_gem]]."],
 "zz_montanha:lobo_gelo":["Anda em matilha no pinheiral e na encosta da [[m:chefes-14]], maior de noite. Um uiva e os outros vêm, e a mordida deixa lento.","O [[zz_montanha:pelo_gelo|pelo]] dele forra a armadura contra o [[m:chefes-16]]."],
 "zz_montanha:espreitador":["Fica enterrado na neve do glaciar e do paredão da [[m:chefes-14]], do lado da trilha, só com a crista de fora. Passou perto, ele pula e arrasta você morro abaixo.","Dê 6 de dano nele e ele solta você."],
 "adventurez:blackstone_golem":["O bicho mais perigoso do pack. Só aparece se você chamar, no altar de [[minecraft:blackstone|pedra-negra]] montado no Nether, com um [[adventurez:gilded_blackstone_shard]] em cada um dos 4 [[adventurez:chiseled_polished_blackstone_holder|suportes]]. A plataforma do altar pode ser de qualquer tipo de pedra-negra.","O altar precisa de 20 blocos sem bedrock em cima. Perto do teto do Nether ele não funciona, e os fragmentos continuam nos suportes.","Tem 900 de vida, e mais 60% por amigo na luta. Nenhum golpe tira mais de 30 dele. Joga pedra em quem está longe ou em cima de um pilar, e com metade da vida joga mais rápido.","Destrói tudo em volta enquanto luta, então lute longe da base. Quando morre, se parte em dois [[c:adventurez:mini_blackstone_golem|mini golens]].","O [[adventurez:blackstone_golem_heart|coração]] que às vezes cai dele faz o [[adventurez:blackstone_golem_arm|braço de pedra-negra]], dá um bônus se você usar em você mesmo e fortalece um golem de ferro."],
@@ -155,11 +172,13 @@ const PROPRIOS=[
 ["Classes novas","Sete classes a mais na árvore de habilidades: Tritão (tridente), Guardião (escudo), Engenheiro (crossbow), Mutante (mão vazia, vira a Abominação), Ninja (lâmina de pulso, luta com a própria sombra), Enxofre (florete, luta se teleportando) e Monge (bastão, luta de longe e salta com ele), cada uma com livro, habilidades e passivas.",["m:classes-12","m:classes-13","m:classes-14","m:classes-15","m:classes-16","m:classes-17","m:classes-18","m:arvore-0"],"superamigos:spell_book/tritao"],
 ["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
 ["Selva do Rei","Jungle com ruínas, três santuários com guardas e o Rei Musgo, um gorila de 12 blocos. Quem vence pode domar o próprio gorila.",["m:chefes-21","m:chefes-22","m:chefes-24","m:chefes-26"],"c:zz_selva:rei"],
+["Abismo","A moldura gigante da Ancient City virou portal pra um mundo aberto com cinco regiões, ruínas, bichos e um Colosso pra escalar. No santuário, o Warden Primordial deixa a armadura mais resistente do pack.",["m:chefes-29","m:chefes-30","m:chefes-31","m:chefes-32","m:chefes-33","m:chefes-34","m:chefes-35","m:chefes-36","m:chefes-37"],"c:zz_abismo:warden"],
 ["Covil do Wither","Arena própria no Nether, o único lugar onde ele pode ser invocado, com uma luta bem mais difícil.",["m:chefes-13"],"minecraft:wither_skeleton_skull"],
 ["Montarias Ancestrais","Uma em cada dez águias e gorilas nasce numa versão rara, com outra cor.",["m:chefes-19","m:chefes-26"],"zz_montanha:ovo_aguia"],
 ["Painel de montarias","Aba com uma sela no inventário, que chama e guarda todas as suas montarias.",["m:chefes-20"],"minecraft:saddle"],
 ["Árvore por Classe","A árvore mostra uma classe por vez, com o livro dela do lado.",["m:arvore-9","cat:classes"],"wizards:spell_book/arcane"],
 ["Partículas","Efeitos que saem de você e reagem ao que você faz. Comando /particulas.",["m:explorar-31"],"minecraft:firework_rocket"],
+["Loja","Mercado com vendedores: venda o que sobra, compre o que falta e dispute o Mending num leilão. Comando /loja.",["m:explorar-35"],"minecraft:emerald"],
 ["AFK","Pausa protegida: os bichos ignoram você até voltar. Comando /afk.",["m:explorar-29"],"minecraft:clock"],
 ["Achar","Acende os baús perto que têm o item que você procura. Comando /achar.",["m:mochila-13"],"minecraft:spyglass"],
 ["Escalada","Pule de frente pra uma parede de até 2 blocos e o personagem sobe.",["m:explorar-33"],"minecraft:ladder"],
@@ -168,7 +187,7 @@ const PROPRIOS=[
 ["Perfis Gráficos","Acha o meio-termo entre bonito e leve pro seu PC.",["m:mundo-10"],"minecraft:painting"],
 ["Câmera no Ombro","Quatro câmeras no F5, e câmera mais longe em montaria grande.",["m:tela-4"],"minecraft:ender_eye"],
 ["Pesca Firme","A pesca automática não para sozinha nem quebra a vara, e com Lure alto alguns peixes escapam.",["m:pesca-0"],"fishofthieves:splashtail"],
-["Conserto com Linha","Arco e vara de pesca se consertam com linha na bigorna.",["m:encantar-6"],"minecraft:string"],
+["Conserto com Linha","Arco, crossbow e vara de pesca se consertam com linha na bigorna.",["m:encantar-6"],"minecraft:string"],
 ["Aviso de Quebra","Avisa quando ferramenta, arma ou armadura está quase quebrando.",["m:encantar-8"],"minecraft:iron_pickaxe"],
 ["Dicas no Chat","Uma dica do pack a cada 10 minutos.",["m:explorar-30"],"minecraft:paper"],
 ["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco, roleta e dardos, valendo esmeralda. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32","m:explorar-34"],"minecraft:emerald"],
@@ -295,7 +314,7 @@ const FAZ={
 "baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
 };
 /* Queda que o jogo faz por código, fora da tabela de saque: [criatura, [item, mínimo, máximo, chance]] */
-const CAI=[["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]]];
+const CAI=[["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]],["zz_abismo:warden",["zz_abismo:placa",2,4,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_abismo:warden",["zz_abismo:"+x,1,1,.25]]),["zz_abismo:warden",["zz_abismo:garganta",1,1,.47]]];
 /* Nome que o jogo repete em itens diferentes */
 const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistro (ponta)","graveyard:middle_bone_staff":"Fragmento de cajado de osso sinistro (meio)","graveyard:lower_bone_staff":"Fragmento de cajado de osso sinistro (cabo)"};
 
@@ -306,7 +325,7 @@ const ICM={
 "explorar-11":"minecraft:clock","explorar-14":"minecraft:skeleton_skull","explorar-18":"minecraft:diamond_sword","explorar-19":"minecraft:shield","explorar-20":"minecraft:compass","explorar-21":"minecraft:soul_lantern","explorar-22":"minecraft:oak_sign","explorar-23":"minecraft:name_tag",
 "explorar-25":"minecraft:creeper_head","explorar-26":"minecraft:gold_nugget","explorar-27":"minecraft:note_block","explorar-28":"minecraft:recovery_compass",
 "perigo-0":"minecraft:compass","perigo-1":"minecraft:zombie_head","perigo-2":"c:alexsmobs:crocodile","perigo-3":"c:alexsmobs:skreecher","perigo-4":"c:takesapillage:legioner","perigo-5":"c:mutantmonsters:mutant_zombie","perigo-6":"c:graveyard:ghoul","perigo-8":"minecraft:end_stone","perigo-9":"minecraft:spawner",
-"chefes-27":"minecraft:experience_bottle","chefes-28":"minecraft:netherite_sword","chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
+"chefes-27":"minecraft:experience_bottle","chefes-29":"zz_abismo:chave","chefes-30":"zz_abismo:lacre","chefes-31":"c:zz_abismo:warden","chefes-32":"zz_abismo:peitoral","chefes-33":"zz_abismo:ressonita","chefes-34":"zz_abismo:lamina_estilhacada","chefes-35":"c:zz_abismo:mercador","chefes-36":"zz_abismo:ovo_grimpo","chefes-37":"c:zz_abismo:farejador","chefes-28":"minecraft:netherite_sword","chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
 "chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle","chefes-21":"minecraft:mossy_cobblestone","chefes-22":"c:zz_selva:guarda","chefes-23":"c:zz_selva:macaco","chefes-24":"c:zz_selva:rei","chefes-25":"zz_selva:punho_rei","chefes-26":"c:zz_selva:gorila",
 "combate-0":"minecraft:iron_sword","combate-1":"rogues:iron_dagger","combate-2":"minecraft:feather","combate-3":"minecraft:netherite_sword","classes-5":"wizards:staff_fire","classes-6":"paladins:crusader_armor_chest","classes-9":"minecraft:bell",
 "runas-5":"runes:fire_stone","arvore-0":"minecraft:experience_bottle","arvore-1":"minecraft:writable_book","arvore-2":"minecraft:ladder","arvore-3":"minecraft:gold_ingot","arvore-5":"minecraft:diamond_sword","arvore-7":"minecraft:paper","arvore-8":"minecraft:book",
@@ -317,7 +336,7 @@ const ICM={
 
 /* Item (ou c:criatura) que representa o mod nas listas. Sem linha aqui, vale o primeiro item do mod. */
 const ICMOD={"adventurez":"c:adventurez:blackstone_golem","alexsmobs":"alexsmobs:animal_dictionary","graveyard":"c:graveyard:lich","naturalist":"c:naturalist:bear","friendsandfoes":"c:friendsandfoes:wildfire","mutantmonsters":"c:mutantmonsters:mutant_zombie",
-"takesapillage":"c:takesapillage:legioner","variantsandventures":"c:variantsandventures:gelid","fishofthieves":"c:fishofthieves:splashtail","zz_montanha":"c:zz_montanha:roc","baseado":"baseado:baseado","cadeira":"cadeira:cadeira_de_praia_red","farmersdelight":"farmersdelight:cooking_pot",
+"takesapillage":"c:takesapillage:legioner","variantsandventures":"c:variantsandventures:gelid","fishofthieves":"c:fishofthieves:splashtail","zz_montanha":"c:zz_montanha:roc","zz_abismo":"c:zz_abismo:warden","baseado":"baseado:baseado","cadeira":"cadeira:cadeira_de_praia_red","farmersdelight":"farmersdelight:cooking_pot",
 "travelersbackpack":"travelersbackpack:standard","waystones":"waystones:andesite_waystone","advancednetherite":"advancednetherite:netherite_diamond_chestplate","armory_rpgs":"armory_rpgs:destroyer_armor_chest","arsenal":"arsenal:unique_claymore_1","wizards":"wizards:staff_arcane","paladins":"paladins:paladin_armor_chest","rogues":"rogues:iron_dagger","archers":"archers:archer_armor_head"};
 
 /* Comparador de armaduras: [nome do conjunto, classe, efeitos]. Efeito: [quando vale, o que faz]. Número, proteção e durabilidade
@@ -326,6 +345,7 @@ const ARMADURAS={
 "minecraft:leather":["Couro","",[["Qualquer peça","não congela na neve fofa."],["Botas","andam em cima da neve fofa."]]],
 "minecraft:copper":["Cobre","",[]],"minecraft:golden":["Ouro","",[["Qualquer peça","piglins não atacam você."]]],"minecraft:chainmail":["Malha de ferro","",[]],
 "minecraft:iron":["Ferro","",[]],"minecraft:diamond":["Diamante","",[]],"minecraft:netherite":["Netherite","",[]],
+"zz_abismo:warden":["Warden","",[["Conjunto","o dano que você toma de inimigo carrega a Espada do Warden."],["No santuário do Abismo","faz metade do barulho."]]],
 "minecraft:turtle_helmet":["Casco de tartaruga","",[["Vestindo","10 segundos a mais de fôlego debaixo d'água."]]],
 "minecraft:elytra":["Elytra","",[["Vestindo","planam: pule do alto e aperte pular de novo."]]],
 "advancednetherite:netherite_iron":["Netherite-Ferro","",[["Qualquer peça","phantoms não atacam você."]]],

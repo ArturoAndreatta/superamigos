@@ -7,9 +7,9 @@ let CL={classes:{},efeitos:{}};
 /* página da mecânica e arma de cada uma: [mecânica, arma pra mostrar, com o que luta, jeito] */
 const CLASSE={
 arcane:["classes-0","wizards:staff_arcane","Cajado ou varinha arcana","longe","Dano de longe que atravessa e persegue, e um teleporte curto pra fugir."],
-fire:["classes-0","wizards:staff_fire","Cajado ou varinha de fogo","longe","Dano em área: meteoro, parede de fogo e uma hidra que ataca sozinha."],
-frost:["classes-0","wizards:staff_frost","Cajado ou varinha de gelo","longe","Congela, deixa lento e chama um elemental pra lutar junto."],
-archer:["classes-0","minecraft:bow","Arco ou crossbow","longe","Flecha que marca o alvo, chuva de flechas e uma matilha de lobos."],
+fire:["classes-0","wizards:staff_fire","Cajado ou varinha de fogo","longe","Dano em área: meteoro, parede de fogo e uma hidra que nasce onde você olha e ataca sozinha."],
+frost:["classes-0","wizards:staff_frost","Cajado ou varinha de gelo","longe","Congela, deixa lento e chama um elemental onde você olha, pra lutar junto."],
+archer:["classes-0","minecraft:bow","Arco ou crossbow","longe","Marca o alvo pra ele levar mais dano, arma raízes no chão, chuva de flechas e uma matilha de lobos que nasce onde você olha."],
 paladin:["classes-0","paladins:diamond_claymore","Claymore, martelo, maça ou escudo","perto","Bate de perto, cura a galera e segura golpe com proteção."],
 priest:["classes-0","paladins:holy_staff","Cajado ou varinha sagrada","grupo","O curandeiro: cura em volta, dá escudo e ergue uma barreira."],
 rogue:["classes-0","rogues:diamond_dagger","Adaga ou foice, uma em cada mão","perto","Some, aparece nas costas do alvo e atordoa."],
@@ -119,7 +119,8 @@ const TECLAS_X=[["O","Mostra e esconde a lista de itens, com o inventário abert
 const COMANDOS=[
 ["/achar <item>","Acende por 30 segundos os baús, barris e caixas de shulker a até 32 blocos que têm o item. Em português ou inglês.","mochila-13"],
 ["/afk","Os bichos ignoram você e nada causa dano até você voltar. Pule pra sair.","explorar-29"],
-["/loja","Leva ao mercado: compra e vende com esmeralda, com estoque de verdade e encomendas em dobro.","explorar-35"],
+["/loja","Leva ao mercado: venda o que sobra e compre com esmeralda. /loja sair traz de volta.","explorar-35"],
+["/loja rapida","Abre só a tela da loja, de onde você estiver.","explorar-35"],
 ["/afk opcoes","Troca o jeito de sair do AFK: outra tecla, um botão do mouse ou mexer o mouse.","explorar-29"],
 ["/arrumar","Liga e desliga, só pra você, os baús que se arrumam sozinhos ao fechar.","mochila-6"],
 ["/particulas","Abre a lista de efeitos que saem de você, com as cores.","explorar-31"],
@@ -147,7 +148,7 @@ function pEntrar(){return`${migalha([[null,"Entrar no server"]])}<header class="
  ${secao("Quando dá problema",`<ul class="lista-n"><li>O jogo está pesado: ${chip("mecanica","mundo-10")} ${chip("mecanica","mundo-6")}</li><li>Caiu do server: ${chip("mecanica","explorar-28")}</li><li>A primeira abertura demora: ${chip("mecanica","explorar-11")}</li></ul>`)}
  ${secao("Entrei, e agora?",`<div class="chips">${chip("cat","classes")}<a class="chip" href="${BASE}teclas">${ic("minecraft:lever",22)}Teclas</a><a class="chip" href="${BASE}comandos">${ic("minecraft:writable_book",22)}Comandos</a>${chip("cat","mecanicas")}</div><p class="nota-r">Na capa da wiki tem as dez coisas que mais mudam do Minecraft normal.</p>`)}</div></div>`}
 /* páginas soltas: caminho -> [título, desenha, ícone, palavras da busca] */
-const AJUDA_P={teclas:["Teclas",pTeclas,"minecraft:lever","tecla atalho atalhos botao controles teclado keybind qual aperta"],comandos:["Comandos",pComandos,"minecraft:writable_book","comando chat barra digitar /afk /achar /cassino /particulas"],entrar:["Entrar no server",pEntrar,"waystones:warp_stone","instalar baixar launcher jogar servidor server ip endereco modrinth mrpack download"]};
+const AJUDA_P={loja:["Como funciona a loja",()=>pMecanica(LOJA),"minecraft:emerald","loja mercado vender venda comprar compra esmeralda dinheiro preco limite atingido encomenda promocao vitrine cofre leilao lance mending villager"],teclas:["Teclas",pTeclas,"minecraft:lever","tecla atalho atalhos botao controles teclado keybind qual aperta"],comandos:["Comandos",pComandos,"minecraft:writable_book","comando chat barra digitar /afk /achar /cassino /particulas"],entrar:["Entrar no server",pEntrar,"waystones:warp_stone","instalar baixar launcher jogar servidor server ip endereco modrinth mrpack download"]};
 function ligaCopia(){for(const b of $$("[data-copia]",main))b.onclick=async()=>{const s=$("span",b);try{await navigator.clipboard.writeText(b.dataset.copia);s.textContent="Copiado"}catch{s.textContent="Não deu"}b.classList.add("ok");setTimeout(()=>{s.textContent="Copiar";b.classList.remove("ok")},1500)}}
 
 /* ---------------------------------------------------------------- tabelas que só o Manual tinha */
@@ -158,3 +159,66 @@ const tabDoma=()=>tabela(["Bicho","Com o quê","Detalhe"],DOMAR.map(([b,i,o])=>[
 const TAB_MEC={"runas-1":["Quanto rende cada material",tabRuna],"runas-3":["Quanto rende cada material",tabRuna],"pesca-0":["Onde pescar cada peixe",tabPeixe],"pesca-1":["Onde pescar cada peixe",tabPeixe],"bichos-2":["Comida de cada um",tabDoma]};
 const secTabela=id=>TAB_MEC[id]?secao(TAB_MEC[id][0],TAB_MEC[id][1](),"tabela"):"";
 const secPeixe=id=>{const f=FISH.find(x=>"fishofthieves:"+x[0]===id);return f?secao("Onde pescar",`<p>${esc(f[1])}. ${f[2]?`Vem muito mais com ${chip("item","fishofthieves:"+f[2])} no anzol.`:"Não tem isca preferida."}</p><div class="chips">${chip("mecanica","pesca-1")}${chip("mecanica","pesca-0")}</div>`):""};
+/* ---------------------------------------------------------------- a loja explicada do zero (mod-loja, docs/64): entra na página da mecânica dela.
+   Todo número daqui sai do Precos.java e do loja_catalogo.json; mudou lá, muda aqui */
+const LOJA="explorar-35",tela=t=>`<span class="lj-tela">${t}</span>`,listaL=(l,t="ul")=>`<${t} class="lista-n">${l.map(x=>`<li>${x}</li>`).join("")}</${t}>`;
+/* loja de treino: a mesma conta do mod, com preços de exemplo. [item, preço normal do pack, quantos cabem na prateleira] */
+const LJ=[["minecraft:coal",4,1024],["minecraft:iron_ingot",12,512],["minecraft:slime_ball",24,256]],LJ_SOBE=20,LJ_JUNTA=200;
+const ljPaga=(p,s,t)=>p*(1.3-.9*Math.min(1,s/t)),ljN=v=>(Math.round(v*10)/10).toLocaleString("pt-BR");
+let LT=null;
+const ljNova=()=>({limite:60,ganhou:0,s:LJ.map(x=>x[2]/4)});
+/* item por item, porque cada um baixa o preço do seguinte: quantos couberam no limite e quanto valeram */
+function ljVende(k){const[,p,t]=LJ[k];let n=0,v=0;for(;n<64;n++){const x=ljPaga(p,LT.s[k]+n,t)/64;if(v+x>LT.limite+1e-9)break;v+=x}
+ LT.s[k]=Math.min(t,LT.s[k]+n);LT.limite=Math.max(0,LT.limite-v);LT.ganhou+=v;return[n,v]}
+function ljPassa(){LT.limite=Math.min(LJ_JUNTA,LT.limite+LJ_SOBE);LT.s=LT.s.map((s,k)=>{const m=LJ[k][2]/2;return s>m?s-Math.ceil((s-m)/2):s})}
+const ljTreino=()=>`<div class="lj" id="lj"><div class="lj-topo"><div><small>Esmeraldas que você ganhou</small><b id="lj-b"></b></div><div><small>Você ainda pode vender</small><b id="lj-l"></b><span class="barrinha" id="lj-lb"><i></i></span></div></div>
+ <ul>${LJ.map(([i],k)=>`<li>${ic(i,36)}<div><b>${esc(nomeItem(i))}</b><small id="lj-p${k}"></small><span class="barrinha" id="lj-s${k}"><i></i></span></div><button type="button" class="botao" data-lj="${k}">Vender 1 pack</button></li>`).join("")}</ul>
+ <p id="lj-d" aria-live="polite"></p><div class="lj-pe"><button type="button" class="botao" data-lj="passa">Passar 2h20 de jogo</button><button type="button" class="lj-zera" data-lj="zera">Começar de novo</button></div></div>`;
+function ligaLoja(){const cx=$("#lj");if(!cx)return;LT=ljNova();
+ const mostra=t=>{$("#lj-b").textContent=Math.floor(LT.ganhou+1e-9);$("#lj-l").textContent=Math.floor(LT.limite+1e-9);$("#lj-lb").style.setProperty("--v",LT.limite/LJ_JUNTA);
+  LJ.forEach(([,p,t],k)=>{const c=LT.s[k]/t;$("#lj-p"+k).textContent=`paga ${ljN(ljPaga(p,LT.s[k],t))} por pack, prateleira ${Math.round(c*100)}% cheia`;$("#lj-s"+k).style.setProperty("--v",c)});
+  const d=$("#lj-d");d.textContent=t;if(!calmo){d.classList.remove("novo");void d.offsetWidth;d.classList.add("novo")}};
+ cx.onclick=e=>{const b=e.target.closest("[data-lj]");if(!b)return;const a=b.dataset.lj;
+  if(a==="zera"){LT=ljNova();return mostra("Tudo como no começo. Venda alguma coisa.")}
+  if(a==="passa"){const cheio=LT.limite>=LJ_JUNTA,sobra=LT.s.some((s,k)=>s>LJ[k][2]/2);ljPassa();return mostra((cheio?"Passaram 2h20, mas você já está em 200, o máximo que junta.":"Passaram 2h20 com gente jogando. O seu limite subiu 20.")+(sobra?" A prateleira cheia demais esvaziou um pouco, e o preço subiu.":""))}
+  const k=+a,[i,p,t]=LJ[k],[n,v]=ljVende(k),N=nomeItem(i);
+  mostra(!n?"Limite atingido. O item continua com você. Passe 2h20 pra poder vender de novo.":n<64?`Só couberam ${n}: com isso o seu limite acabou. O resto continua com você.`:`Vendeu 64 de ${N} por ${ljN(v)}. `+(LT.s[k]<t?`Seu limite desceu, a prateleira encheu mais e o próximo pack paga ${ljN(ljPaga(p,LT.s[k],t))}.`:"A prateleira está cheia: a loja paga o mínimo, mas não recusa."))};
+ mostra("Venda alguma coisa e veja o que muda.")}
+const LJ_P=[
+[`Apareceu ${tela("Limite atingido")}. E agora?`,`Você já vendeu o que podia por enquanto, e o item continua com você. No canto da tela, ${tela("Mais 20 em 1h12")} diz quanto falta de jogo pra você poder vender de novo.`],
+["Fiquei dias sem entrar. Perdi alguma coisa?","Não. Com alguém jogando, o seu limite sobe do mesmo jeito, até 200."],
+["Outra pessoa vendeu um monte. Isso me atrapalha?","O seu limite não muda. Só o preço daquele item cai, porque a prateleira encheu. Venda outra coisa, ou espere a loja renovar."],
+["Vendi e não recebi nenhuma esmeralda.",`O que você vendeu valia menos de 1 esmeralda. A loja guarda esse pedaço e soma na próxima venda: é o ${tela("Troco guardado")}.`],
+["Comprar na loja aumenta o meu limite?","Não. Ele só sobe com o tempo de jogo. Comprar também não gasta."],
+["Esmeralda de baú, do cassino ou de um amigo gasta o limite?","Não. Só conta o que a loja e os villagers pagam pra você."],
+["Por que existe esse limite?","Sem ele, uma farm ligada o dia todo encheria o server de esmeralda, e ela não valeria nada. Com ele, cada um tem a sua parte e ninguém acaba com a vez do outro."],
+[`Tenho o item, mas a loja diz ${tela("Você não tem")}.`,"Ele está na mochila, num baú ou na segunda mão. A loja só olha o seu inventário. Vale pra esmeralda também."],
+["Cliquei num vendedor e o meu item não aparece.","Cada vendedor abre só com a parte dele: a peixaria mostra só peixe. Clique na aba <b>Vender</b> pra ver tudo."],
+["Passaram o meu lance no leilão. Perdi as esmeraldas?",`Não. Elas voltam inteiras: aba <b>Vitrine</b>, ${tela("Guardado pra você")}, botão <b>Retirar</b>. Deixe espaço no inventário, porque elas vêm em bloco.`],
+["Não consegui entrar no mercado.","Não dá pra ir no meio de um combate, de uma luta na arena ou de dentro do cassino. <kbd>/loja rapida</kbd> abre só a tela, de onde você estiver."]];
+const LJ_S=[
+["lj-ideia","Entenda em 1 minuto","minecraft:emerald",()=>`<ol class="lj-ideia">${[["minecraft:chest","1. Junte","Peixe, colheita, minério, drop de mob, bloco. A loja compra mais de 100 itens."],["minecraft:emerald","2. Venda","Ela paga em esmeralda, na hora. O item vai pra prateleira."],["minecraft:clock","3. Espere","Cada jogador tem um limite de venda. Acabou o seu? Ele sobe de novo com o tempo."],["minecraft:bricks","4. Compre","Leve bloco, material ou raridade. O que outro jogador vendeu também está lá."]].map(([i,t,x])=>`<li>${ic(i,36)}<b>${t}</b><p>${x}</p></li>`).join("")}</ol>`],
+["lj-vender","Como vender","minecraft:iron_ingot",()=>listaL(["Digite <kbd>/loja</kbd> no chat. Você aparece dentro do mercado.","Clique em qualquer vendedor e depois na aba <b>Vender</b>. Ela mostra tudo que a loja compra, com o que você tem no inventário primeiro.","Clique no item. O preço da lista é sempre por 64.","Escolha quantos com <b>-</b> e <b>+</b>. Clique no número entre eles pra pôr o máximo.","Clique em <b>Vender</b>. As esmeraldas caem no seu inventário."],"ol")+`<p class="nota-r">A loja só olha o seu inventário. O que está na mochila ou no baú não conta: tire antes.</p>`],
+["lj-limite","Quanto dá pra vender","minecraft:clock",()=>`<p>Cada jogador tem o <b>seu</b> limite de venda. Se um amigo vender muito, o seu continua igual.</p>
+ <div class="q-como"><div><b>Começa em 60</b><p>Na primeira vez que entra no server, você já pode vender 60 esmeraldas em itens.</p></div><div><b>Sobe 20 por vez</b><p>A cada 2h20 de jogo ele sobe 20. Vale até com você offline, desde que alguém esteja jogando.</p></div><div><b>Junta até 200</b><p>Não vendeu? Vai acumulando. Em 200 ele para de subir, até você vender de novo.</p></div></div>
+ <p>O limite conta <b>esmeralda</b>, não item. Com preço bom, você ganha a mesma coisa entregando menos.</p>
+ <h3>Exemplo: o limite do João</h3>${tabela(["O que aconteceu","Ainda pode vender"],[["João entra no server pela primeira vez","60"],["Vende ferro e recebe 45 esmeraldas","15"],["Passam 2h20 de jogo","35"],["João viaja, e a galera joga mais 21 horas","200, o máximo"]])}
+ <p>Onde ver: aba <b>Vender</b>, no canto de cima. ${tela("Pode vender: 35 esmeraldas")} é o que você ainda tem, e ${tela("Mais 20 em 1h12")} é quanto falta de jogo pra subir.</p>
+ <div class="caixa cuida">${sv("cuida")}<div><b>Villager gasta o mesmo limite</b><p>Vender pra villager desconta dele também. Comprar deles não desconta.</p></div></div>`],
+["lj-treino","Treine aqui","minecraft:slime_ball",()=>`<p>Uma loja de mentira, com a mesma conta da loja do server. Venda algumas vezes seguidas e veja o limite descer e o preço cair.</p>${ljTreino()}`],
+["lj-preco","Por que o preço muda","minecraft:chest",()=>`<p>Depende de quanto daquele item tem na prateleira. Vazia: a loja está precisando e paga bem. Cheia: ela já tem de sobra e paga pouco, mas nunca recusa.</p>
+ ${tabela(["Ferro na prateleira","A loja paga por 64","A loja cobra por 64"],[["Vazia","15,6","não tem pra vender"],["Pela metade","10,2","48"],["Cheia","4,8","34"]])}<p class="nota-r">Preços de exemplo. O de agora aparece na tela da loja.</p>
+ ${listaL(["<b>Venda um pouco de cada coisa.</b> Do mesmo item, cada pack paga menos que o anterior.","<b>O preço se recupera.</b> A cada 2h20 de jogo a loja esvazia um pouco o que está cheio demais.","<b>Olhe a setinha do lado do preço.</b> Verde é bom pra você, vermelha é ruim.","<b>A loja cobra bem mais do que paga.</b> É de propósito: comprar dela pra vender de volta sempre dá prejuízo."])}`],
+["lj-comprar","Como comprar","minecraft:bricks",()=>listaL(["Clique em qualquer vendedor e depois na aba <b>Comprar</b>.",`Escreva o nome do item em ${tela("Pesquisar")}. Escrever peixe ou minério mostra todos eles.`,`Clique no item. O número no desenho é quantos vêm por aquele preço, e ${tela("Restam")} é quanto tem na loja.`,"Escolha a quantidade e clique em <b>Comprar</b>."],"ol")+`<p class="nota-r">Paga com esmeralda solta ou em bloco, direto do inventário, e a loja devolve o troco. Peixe, colheita, minério e drop só existem na loja quando algum jogador vende. Blocos e materiais chegam sozinhos, um pouco a cada 2h20.</p>`],
+["lj-tempo","O que muda sozinho","minecraft:compass",()=>`<div class="lj-t">${tabela(["A cada","O que acontece"],[["2h20 de jogo","O limite de todo mundo sobe 20. Chegam blocos e materiais. Trocam as encomendas e as promoções."],["9h20 de jogo","A vitrine troca: 3 raridades e 1 livro encantado no cofre."],["37h20 de jogo","O livro do cofre é Mending, e vai a leilão."]])}</div>
+ <p><b>Tempo de jogo</b> é tempo de verdade, com pelo menos uma pessoa jogando. Se a galera jogar 7 horas hoje, a loja renova 3 vezes.</p><p>Dormir não adianta o relógio. Com o server vazio, ou com todo mundo em AFK, ele para.</p><p>Quanto falta aparece no alto da tela da loja: ${tela("Renova em 1h12")} e, na vitrine, ${tela("Troca em 5h52")}.</p>`],
+["lj-mais","Encomenda, promoção e vitrine","minecraft:enchanted_book",()=>`<div class="q-como"><div><b>Encomenda</b><p>Aba Vender, nome em amarelo. A loja está precisando daquilo e paga <strong>o dobro</strong>. São 3 por vez, até a prateleira ficar quase cheia.</p></div><div><b>Promoção</b><p>Aba Comprar, nome em amarelo. São 3 itens com <strong>30% de desconto</strong>, com o preço antigo riscado.</p></div><div><b>Vitrine</b><p>Raridades caras, <strong>uma de cada</strong> pro server todo. Quem comprar primeiro leva, e na próxima troca vêm outras.</p></div></div>`],
+["lj-leilao","O leilão do Mending","minecraft:experience_bottle",()=>`<p>O livro de Mending não tem preço fixo: quem aceita pagar mais, leva. Começa em 640 esmeraldas e dura 9h20 de jogo. O chat avisa quando ele abre e quando faltam 30 minutos.</p>
+ ${listaL(["Na loja, abra a aba <b>Vitrine</b> e clique no livro.","Escolha o <b>máximo</b> que você aceita pagar e clique em <b>Dar lance</b>. Essas esmeraldas ficam guardadas com a loja.","Outra pessoa deu lance? A loja aumenta o seu sozinha, só o necessário, até o seu máximo. Você nem precisa estar online.","Passaram do seu máximo? As suas esmeraldas voltam inteiras. Pegue na aba <b>Vitrine</b>, botão <b>Retirar</b>.","Acabou o tempo com você na frente? O livro é seu, e o que sobrou do seu máximo volta junto."],"ol")}
+ <h3>Exemplo: Ana contra João</h3>${tabela(["O que aconteceu","Na frente","Lance"],[["Ana aceita pagar até 800","Ana","640"],["João tenta com até 700","Ana","720"],["João volta com até 900","João","820"],["O tempo acaba","João leva","paga 820"]])}
+ <p>João tinha deixado 900 com a loja e pagou 820: as outras 80 voltam pra ele. As 800 da Ana voltam inteiras.</p>
+ ${listaL(["Lance nos últimos 5 minutos estica o fim, pra dar tempo de responder.","Quem leva um Mending fica de fora do leilão seguinte.","Só vendendo, não dá pra juntar 640 entre um leilão e o outro. Explore, negocie com os amigos ou junte com alguém."])}<div class="chips">${chip("mecanica","encantar-2")}${chip("item","minecraft:emerald","Onde achar esmeralda")}</div>`],
+["lj-duvidas","Perguntas","minecraft:writable_book",()=>LJ_P.map(([q,r])=>`<details class="bau lj-q"><summary><span>${q}</span>${sv("baixo")}</summary><div class="dentro"><div><p>${r}</p></div></div></details>`).join("")]];
+const secLoja=()=>`<div class="loja-g"><nav class="indice" aria-label="Nesta página">${LJ_S.map(([id,t,i])=>`<a href="#${id}" data-ir="${id}">${ic(i,22)}${t}</a>`).join("")}</nav>${LJ_S.map(([id,t,,f])=>secao(t,f(),id)).join("")}</div>`;
+/* página de mecânica com explicação própria, no lugar do texto do conteudo.js (que segue valendo no capítulo, na busca e no chat) */
+const EXTRA_MEC={[LOJA]:{abre:"A loja é um mercado do server. Você vende o que está sobrando, ganha esmeralda e compra o que falta. É só digitar <kbd>/loja</kbd> no chat.",corpo:secLoja,ficha:[["Abrir","<kbd>/loja</kbd>"],["Só a tela","<kbd>/loja rapida</kbd>"],["Voltar","<kbd>/loja sair</kbd> ou o portão"],["Seu limite","começa em 60, sobe 20 por vez, junta 200"],["Renova","a cada 2h20 de jogo"],["Vitrine","troca a cada 9h20 de jogo"],["Mending","leilão a cada 37h20 de jogo, a partir de 640"]]}};

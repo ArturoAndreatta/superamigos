@@ -30,10 +30,10 @@ kbd{display:inline-block;font:600 .84em/1 var(--texto);border:1px solid var(--sl
 .pula{position:fixed;left:12px;top:-60px;z-index:60;background:var(--madeira);color:var(--letreiro);padding:10px 16px;border-radius:8px}.pula:focus{top:12px}
 
 /* ícones: o atlas do Manual (48 colunas) e os ovos de spawn (24 colunas) */
-.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=89a8be19b3) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
-.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=89a8be19b3);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
-.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=89a8be19b3);background-size:calc(var(--z)*32) auto}
-.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=89a8be19b3);background-size:calc(var(--z)*20) auto}
+.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=881cfdfe8e) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
+.ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=881cfdfe8e);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
+.ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=881cfdfe8e);background-size:calc(var(--z)*32) auto}
+.ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=881cfdfe8e);background-size:calc(var(--z)*20) auto}
 .ic.none{background:repeating-conic-gradient(var(--slot-b) 0 25%,var(--slot) 0 50%) 0 0/50% 50%;border-radius:3px;opacity:.6}
 .ic.letra{background:hsl(var(--h) 38% 42%);color:#fff;border-radius:22%;display:inline-grid;place-items:center;font:800 calc(var(--z)*.55)/1 var(--titulo)}
 .ic.sim{background:var(--campo);color:var(--verde);border-radius:22%;display:inline-grid;place-items:center}.ic.sim .sv{width:62%;height:62%}
@@ -406,7 +406,7 @@ html{overflow-x:clip}
 .links{display:flex;order:5;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -9px}
 .links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;padding:6px 9px}
 
-/* ---------- guias: as listas com a informação no próprio cartão (guias.js?v=89a8be19b3) ---------- */
+/* ---------- guias: as listas com a informação no próprio cartão (guias.js?v=881cfdfe8e) ---------- */
 .g-abas{margin-bottom:12px;border-radius:12px}
 .g-abas button{display:inline-flex;align-items:center;gap:7px}.g-abas small{font-weight:500;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .g-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 0;margin-bottom:14px;position:sticky;top:96px;z-index:6;background:var(--bg)}
@@ -430,7 +430,7 @@ html{overflow-x:clip}
 .etiq li{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:7px;background:var(--campo);font-size:13.5px;line-height:1.5}
 .etiq .item{padding-left:5px}.etiq .bom{background:color-mix(in oklab,var(--verde) 15%,var(--papel))}.etiq .ruim{background:color-mix(in oklab,var(--alerta) 13%,var(--papel))}
 .etiq .raro{background:color-mix(in oklab,#a23fc4 15%,var(--papel))}.etiq .ouro{background:var(--madeira);color:var(--letreiro)}
-.etiq .d-nether{background:color-mix(in oklab,#b3311d 16%,var(--papel))}.etiq .d-end{background:color-mix(in oklab,#8a63b8 18%,var(--papel))}
+.etiq .d-nether{background:color-mix(in oklab,#b3311d 16%,var(--papel))}.etiq .d-end{background:color-mix(in oklab,#8a63b8 18%,var(--papel))}.etiq .d-abismo{background:color-mix(in oklab,#1f8f96 18%,var(--papel))}
 .etiq+.grade{margin-top:12px}
 .g-l{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:start;font-size:14.5px;line-height:1.45}.g-l>span{color:var(--mute);font-size:13.5px}
 .g-l .chip{font-size:14px;padding:1px 8px 1px 3px}
@@ -492,7 +492,7 @@ details.sorteio summary{cursor:pointer;display:inline-flex;align-items:center;ga
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ícone solto que vira link (ligaTudo) */
 .ic-a{display:inline-flex;flex:none;border-radius:6px;transition:transform .18s var(--sai)}.ic-a:hover{transform:scale(1.1)}@media (prefers-reduced-motion:reduce){.ic-a{transition:none}.ic-a:hover{transform:none}}
-/* batalhas com chefe (batalhas.js?v=89a8be19b3) */
+/* batalhas com chefe (batalhas.js?v=881cfdfe8e) */
 .bts{display:grid;gap:10px}.bt-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px 18px 12px 12px;border:1px solid var(--linha);border-radius:14px;background:var(--papel);transition:border-color .15s}.bt-c:hover{border-color:var(--slot-b)}
 .bt-f{display:grid;place-items:center;width:92px;height:84px;border-radius:10px;background:var(--campo)}.bt-f>*{transition:transform .25s var(--sai)}.bt-c:hover .bt-f>*{transform:scale(1.05)}
 .bt-m h3{font-size:20px}.bt-m h3 a{color:var(--ink);text-decoration:none}.bt-m h3 a:hover{color:var(--link)}.bt-m small,.bt-x small{color:var(--mute);font-size:14.5px}
@@ -517,7 +517,7 @@ details.sorteio summary{cursor:pointer;display:inline-flex;align-items:center;ga
 @media(hover:hover){.passo:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--papel) 55%,transparent)}}
 @media(max-width:620px){.altar{grid-template-columns:minmax(0,1fr);padding:14px}}
 
-/* ---------- páginas de consulta (ajuda.js?v=89a8be19b3): classes, efeitos, villagers, teclas e comandos */
+/* ---------- páginas de consulta (ajuda.js?v=881cfdfe8e): classes, efeitos, villagers, teclas e comandos */
 .g-p{font-size:15px;line-height:1.45}
 .hab-l{display:flex;gap:6px;flex-wrap:wrap}.hab-l a{display:grid;padding:3px;border-radius:8px;background:var(--campo);transition:transform .18s var(--sai),background-color .15s}.hab-l a:hover{transform:translateY(-2px);background:var(--slot)}
 .hab-n{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px}.hab-n small,.nv{font:500 14px/1.3 var(--texto);color:var(--mute)}
@@ -545,9 +545,28 @@ details.sorteio summary{cursor:pointer;display:inline-flex;align-items:center;ga
 .card.cmd{flex-direction:column;align-items:flex-start;gap:9px;padding:14px}.cmd p{font-size:15px;line-height:1.45}
 .copia{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 12px;border:1px solid var(--linha);border-radius:9px;background:var(--campo);color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s var(--sai)}
 .copia:hover{border-color:var(--slot-b)}.copia:active{transform:scale(.985)}.copia code{font-size:15px;font-weight:700}.copia span{display:inline;color:var(--mute);font-size:13.5px}.copia.ok span{color:var(--verde)}
-.atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .atalhos a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;background:var(--papel);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .18s var(--sai)}
 .atalhos a:hover{border-color:var(--slot-b);transform:translateY(-1px)}.atalhos a:active{transform:scale(.985)}
 .atalhos b{display:block;font:800 18px/1.2 var(--titulo)}.atalhos small{color:var(--mute);font-size:13.5px}
 @media(max-width:760px){.atalhos{grid-template-columns:minmax(0,1fr)}.habs,.arv-2,.cmds,.tk-g>div{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.hab:target{animation:none}.hab-l a:hover,.atalhos a:hover{transform:none}}
+
+/* a loja explicada do zero (secLoja, ajuda.js?v=881cfdfe8e) e a loja de treino */
+.loja-g>.indice{margin:26px 0 0}.loja-g .sec{scroll-margin-top:120px}.loja-g .sec>p{margin-bottom:12px}.loja-g .sec>p:last-child{margin-bottom:0}.loja-g .saque{margin-bottom:12px}.loja-g .sec>.q-como{margin-bottom:14px}.loja-g .sec>.lista-n+.chips{margin-top:14px}
+.lj-t td:first-child{white-space:nowrap;font-weight:600}.lj-t td:nth-child(2){white-space:normal}
+.lj-ideia{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lj-ideia li{padding:14px;border-radius:12px;background:var(--campo)}.lj-ideia b{display:block;font:800 18px/1.2 var(--titulo);margin:8px 0 4px}.lj-ideia p{font-size:15px;line-height:1.45}
+.lj-tela{padding:2px 8px;border-radius:5px;background:#1b2620;color:#e6eee4;font-size:.9em;font-weight:600;white-space:nowrap;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:root[data-theme=dark] .lj-tela{background:#33463f;color:#f1f6ee}
+.lj{border:1px solid var(--linha);border-radius:14px;background:var(--papel);box-shadow:var(--sombra);overflow:hidden}
+.lj small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.lj .barrinha{display:block;height:8px;border-radius:4px;margin-top:6px}.lj .barrinha i{transition:transform .35s var(--sai)}
+.lj-topo{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;padding:16px 18px;background:var(--campo)}.lj-topo b{display:block;font:800 30px/1.1 var(--titulo);font-variant-numeric:tabular-nums;margin-top:3px}
+.lj ul{list-style:none;margin:0;padding:0 18px}.lj li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}.lj li b{font-weight:700}
+.lj li .barrinha i{background:#c08a2e}.lj .botao{border:0;cursor:pointer;font-size:15px;padding:9px 14px;white-space:nowrap}
+#lj-d{padding:14px 18px 0;min-height:62px;font-size:15.5px}#lj-d.novo{animation:entra .28s var(--sai)}
+.lj-pe{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 18px 18px}.lj-zera{border:0;background:none;padding:6px 2px;color:var(--mute);font-weight:600;font-size:15px;cursor:pointer;transition:color .15s}.lj-zera:hover{color:var(--ink)}
+.lj-q summary{justify-content:space-between}.lj-q .dentro p{font-size:15.5px;line-height:1.55}
+@media(max-width:1000px){.atalhos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.lj-ideia{grid-template-columns:repeat(2,minmax(0,1fr))}.lj li{grid-template-columns:36px minmax(0,1fr)}.lj li .botao{grid-column:1/-1;justify-content:center}.lj-topo{grid-template-columns:1fr}.lj-tela{white-space:normal}.loja-g .sec>table.saque{display:table}.loja-g .saque td:nth-child(2),.loja-g .saque td:nth-child(3){white-space:normal}.atalhos{grid-template-columns:minmax(0,1fr)}}

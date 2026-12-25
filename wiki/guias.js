@@ -24,7 +24,7 @@ const vidaChefe=c=>{const m=c&&c[1]&&MEC[c[1]]&&c[1]!=="chefes-12"&&c[1]!=="peri
 function numBicho(id){const c=CHEFES.find(x=>x[0]===id),v=W.vida[id]||[0,0,0],refeito=id==="minecraft:ender_dragon"||id==="minecraft:wither";
  return[c&&vidaChefe(c)||(refeito?0:v[0]),c?0:v[1],refeito?0:v[2]]}
 const resumoOnde=id=>{const c=X.criaturas[id],bs=c.b||[],es=c.s||[],p=[];
- if(bs.length){const d=[...new Set(bs.map(b=>(X.biomas[b]||{}).d||"overworld"))];p.push(bs.length===1?chip("bioma",bs[0]):`${bs.length} biomas ${d.map(x=>x==="overworld"?"do mundo normal":x==="nether"?"do Nether":"do End").join(" e ")}`)}
+ if(bs.length){const d=[...new Set(bs.map(b=>(X.biomas[b]||{}).d||"overworld"))];p.push(bs.length===1?chip("bioma",bs[0]):`${bs.length} biomas ${d.map(x=>x==="overworld"?"do mundo normal":x==="nether"?"do Nether":x==="abismo"?"do Abismo":"do End").join(" e ")}`)}
  if(es.length)p.push(es.length===1?chip("estrutura",es[0]):`${es.length} estruturas`);
  return p.join(", ")||"Não nasce sozinho: veja na página"};
 
@@ -89,7 +89,7 @@ const GUIAS={
  criaturas:()=>({ic:"alexsmobs:animal_dictionary",t:"Criaturas",sub:"Todo bicho e monstro do pack: vida, dano, o que deixa, onde nasce e se dá pra domar, criar ou montar.",ph:"Nome do bicho ou do que ele deixa",
   como:[["Longe é mais perigoso",`Os números daqui são os de perto do spawn. A cada 300 blocos os mobs ganham <strong>10% de vida, dano e proteção</strong>, e dão até o dobro de XP. ${chip("mecanica","perigo-0","Como funciona")}`],["O que deixa",`A chance é por bicho morto. ${chip("encanto","minecraft:looting")} aumenta a maioria. Bicho de spawner rende <strong>metade</strong>.`],["Domar, criar e montar",`Use os filtros abaixo. Na página de cada um tem a comida que ele aceita. Alguns têm um texto do ${chip("item","alexsmobs:animal_dictionary","Livro dos bichos")}.`]],
   abas:[["","Todas","alexsmobs:animal_dictionary"],["monstro","Monstros","minecraft:zombie_head"],["animal","Animais","minecraft:beef"],["agua","Aquáticos","minecraft:cod"],["chefe","Chefes","minecraft:wither_skeleton_skull"]],
-  filtros:[["dim","Onde",[["","Qualquer lugar"],["overworld","Mundo normal"],["nether","Nether"],["end","End"]]],["da","Dá pra",[["","Tudo"],["d","Domar"],["c","Criar"],["m","Montar"]]]],
+  filtros:[["dim","Onde",[["","Qualquer lugar"],["overworld","Mundo normal"],["nether","Nether"],["end","End"],["abismo","Abismo"]]],["da","Dá pra",[["","Tudo"],["d","Domar"],["c","Criar"],["m","Montar"]]]],
   ordens:{nome:["Nome",(a,b)=>gCor(a.n,b.n)],vida:["Vida",(a,b)=>b.v[0]-a.v[0]],dano:["Dano",(a,b)=>b.v[1]-a.v[1]],xp:["XP",(a,b)=>b.xp-a.xp]},
   itens:()=>CRIS().map(id=>{const c=X.criaturas[id],b=bicho(id),v=numBicho(id),dims=new Set([...(c.b||[]).map(x=>(X.biomas[x]||{}).d),...(c.s||[]).flatMap(s=>X.estruturas[s].d)]),dr=[...(c.dr||[])].sort((a,b)=>valeItem(b[0])-valeItem(a[0])||b[3]-a[3]);
    return{id,n:nomeC(id),v,xp:(b.x||[0,0])[1],abas:[abaBicho(id),ehChefe(id)&&"chefe"],f:{dim:dims,da:new Set(["d","c","m"].filter(k=>b[k]))},x:nomeC(id)+" "+c.e+" "+c.n+" "+modDe(id.split(":")[0])+" "+dr.map(d=>nomeItem(d[0])).join(" "),h:()=>cartaoBicho(id,v,dr)}})}),
@@ -97,7 +97,7 @@ const GUIAS={
  estruturas:()=>({ic:"minecraft:filled_map",t:"Estruturas",sub:"Vilas, castelos, masmorras, navios: onde fica cada uma, se é difícil de achar, quem mora lá e o melhor do saque.",ph:"Nome, ou item que você quer achar no baú",cl:"g-largo",
   como:[["Como achar",`A ${chip("item","explorerscompass:explorerscompass")} aponta a mais próxima. Clique direito abre a lista, <strong>em inglês</strong>: procure pelo nome que está embaixo do título de cada cartão.`],["Raridade",`O mundo sorteia um lugar de tempos em tempos, e só vale se cair no bioma certo. A distância é a média entre duas iguais: <strong>pode dar sorte ou azar</strong>.`],["Saque",`Cada estrutura mostra o que tem de melhor e a chance <strong>por baú</strong>. Dá pra procurar pelo item: escreva "totem" ou "netherite" aí embaixo.`]],
   abas:[["","Todas","minecraft:filled_map"],...TIPOE.map(t=>t.slice(0,3))],
-  filtros:[["dim","Onde",[["","Qualquer lugar"],["overworld","Mundo normal"],["nether","Nether"],["end","End"]]],["tem","Com",[["","Tudo"],["bau","Baú"],["bicho","Criaturas"]]]],
+  filtros:[["dim","Onde",[["","Qualquer lugar"],["overworld","Mundo normal"],["nether","Nether"],["end","End"],["abismo","Abismo"]]],["tem","Com",[["","Tudo"],["bau","Baú"],["bicho","Criaturas"]]]],
   ordens:{nome:["Nome",(a,b)=>gCor(a.n,b.n)],saque:["Melhor saque",(a,b)=>b.s-a.s],perto:["Mais fácil de achar",(a,b)=>a.d-b.d],longe:["Mais rara",(a,b)=>(b.d<1e8?b.d:0)-(a.d<1e8?a.d:0)]},
   itens:()=>familias().map(l=>{const id=l[0],n=baseE(nomeE(id))||nomeE(id),r=l.map(raro).filter(Boolean).sort((a,b)=>a.d-b.d)[0],ms=[...new Map(l.flatMap(melhorSaque).sort((a,b)=>valeItem(b[0])-valeItem(a[0])||b[1]-a[1]).map(x=>[x[0],x])).values()];
    return{id,n:l.length>1?n:nomeE(id),d:r?r.d:1e9,s:ms.slice(0,6).reduce((a,x)=>a+valeItem(x[0])*Math.sqrt(x[1]),0),abas:[tipoE(id)],f:{dim:new Set(l.flatMap(i=>X.estruturas[i].d)),tem:new Set([l.some(i=>baus(i).length)&&"bau",l.some(i=>X.estruturas[i].m.length)&&"bicho"])},
@@ -105,7 +105,7 @@ const GUIAS={
 
  biomas:()=>({ic:"minecraft:grass_block",t:"Biomas",sub:"As cores são as do jogo: céu, folha, grama e água de cada um. Com o clima, os bichos e as estruturas que aparecem.",ph:"Nome do bioma, bicho ou estrutura",
   como:[["Como achar",`A ${chip("item","naturescompass:naturescompass")} aponta o bioma mais próximo: clique direito com ela na mão abre a lista.`],["Bicho de cada lugar","Cada bioma tem a própria lista de bichos. Na página dele aparece a chance de cada um nascer ali e o tamanho do bando."],["Só aqui","Quando um bicho ou uma estrutura só existe em um bioma, o cartão avisa: é o lugar certo pra procurar."]],
-  abas:[["","Todos","minecraft:grass_block"],["overworld","Mundo normal","minecraft:oak_sapling"],["nether","Nether","minecraft:netherrack"],["end","End","minecraft:end_stone"]],
+  abas:[["","Todos","minecraft:grass_block"],["overworld","Mundo normal","minecraft:oak_sapling"],["nether","Nether","minecraft:netherrack"],["end","End","minecraft:end_stone"],["abismo","Abismo","zz_abismo:chave"]],
   filtros:[["cl","Clima",[["","Qualquer clima"],["Frio","Frio"],["Ameno","Ameno"],["Quente","Quente"],["Muito quente","Muito quente"]]]],
   ordens:{nome:["Nome",(a,b)=>gCor(a.n,b.n)],bichos:["Mais criaturas",(a,b)=>b.c-a.c],est:["Mais estruturas",(a,b)=>b.e-a.e],frio:["Do mais frio pro mais quente",(a,b)=>a.t-b.t]},
   itens:()=>Object.keys(X.biomas).map(id=>{const b=X.biomas[id],cs=bichosDe(id),es=estruturasDe(id);return{id,n:nomeB(id),t:b.t??9,c:cs.length,e:es.length,abas:[b.d],f:{cl:new Set([climaB(b)])},x:nomeB(id)+" "+b.e+" "+modDe(id.split(":")[0])+" "+cs.map(nomeC).join(" ")+" "+es.map(nomeE).join(" "),h:()=>cartaoBioma(id,cs,es)}})}),
@@ -218,6 +218,7 @@ const MODX={
 "wither":["bicho","A luta refeita contra o Wither, e dois encantamentos."],
 "zz_montanha":["bicho","Feito pro pack: a Montanha da Tormenta, a Águia-rainha e a águia de montaria."],
 "zz_selva":["bicho","Feito pro pack: a Selva do Rei, o Rei Musgo e o gorila de montaria."],
+"zz_abismo":["bicho","Feito pro pack: o Abismo, com ruínas, Colosso e armas de Ressonita, e o Warden Primordial."],
 "terralith":["mundo","Quase cem biomas novos no mundo normal, feitos só com blocos do Minecraft."],
 "nullscape":["mundo","Um End novo, com relevo alto e biomas próprios."],
 "climaterivers":["mundo","Rios que mudam com o clima: frio, morno e quente."],
@@ -268,7 +269,7 @@ function conteudoMod(ns){const q=o=>Object.keys(o).filter(i=>i.startsWith(ns+":"
 function cartaoMod(ns,c,m){return`<article class="g-card"><a class="g-topo" href="${url.mod(ns)}">${icDe({t:"mod",id:ns},40)}<span><b>${esc(modDe(ns))}</b></span></a>${m[1]?`<p class="g-p">${esc(m[1])}</p>`:""}${gEtiqs(c.map(x=>gEtiq(plural(...x))))}</article>`}
 
 /* ---------------------------------------------------------------- chefes: página própria, separados por como aparecem */
-const GCH=[["ritual","Chefes que você chama ou procura","Os maiores do pack. A maioria só vem com altar, ritual ou se você for até a casa dele.",["zz_selva:rei","zz_montanha:roc","minecraft:wither","adventurez:void_shadow","adventurez:the_eye","adventurez:blackstone_golem","minecraft:ender_dragon","minecraft:warden","graveyard:lich","alexsmobs:void_worm","alexsmobs:farseer","alexsmobs:warped_mosco","friendsandfoes:wildfire","minecraft:elder_guardian"]],
+const GCH=[["ritual","Chefes que você chama ou procura","Os maiores do pack. A maioria só vem com altar, ritual ou se você for até a casa dele.",["zz_abismo:warden","zz_selva:rei","zz_montanha:roc","minecraft:wither","adventurez:void_shadow","adventurez:the_eye","adventurez:blackstone_golem","minecraft:ender_dragon","minecraft:warden","graveyard:lich","alexsmobs:void_worm","alexsmobs:farseer","alexsmobs:warped_mosco","friendsandfoes:wildfire","minecraft:elder_guardian"]],
 ["mutante","Mutantes","Versões gigantes de zumbi, esqueleto, creeper e enderman. Fuja se estiver sem armadura boa.",["mutantmonsters:mutant_zombie","mutantmonsters:mutant_skeleton","mutantmonsters:mutant_creeper","mutantmonsters:mutant_enderman"]],
 ["mini","Chefes menores","Não precisam de altar nem de ritual: cada um aparece no seu canto do mundo.",["adventurez:piglin_beast","adventurez:summoner","adventurez:blaze_guardian","adventurez:necromancer","adventurez:soul_reaper","adventurez:amethyst_golem","adventurez:desert_rhino","adventurez:terracotta_golem","adventurez:shaman"]]];
 function pChefes(){
