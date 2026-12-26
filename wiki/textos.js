@@ -36,12 +36,23 @@ const CHEFES=[
 ["zz_montanha:roc","chefes-18",900],
 ["zz_selva:rei","chefes-24",1200],
 ["zz_abismo:warden","chefes-31",2400],
+["navios:kraken","pesca-19",900],["navios:capitao_pirata","pesca-18",300],["navios:megalodonte","pesca-20",260],
 ["mutantmonsters:mutant_zombie","perigo-5"],["mutantmonsters:mutant_skeleton","perigo-5"],["mutantmonsters:mutant_creeper","perigo-5"],["mutantmonsters:mutant_enderman","perigo-5"]
 ];
 
 /* Texto de criatura que não tem livro dentro do jogo. Fonte: livro do AdventureZ (dentro do jar), wiki do Friends&Foes,
    página do The Graveyard pra 26.3, página do Variants&Ventures e o Manual. */
 const CRI={
+"navios:kraken":["Segura o barco com os tentáculos e bate no convés. Só aparece em oceano fundo, pra quem navega de Saveiro ou de Galeão, ou chamado com a [[navios:isca_do_kraken]].","Corte todos os tentáculos: ele fica tonto por 10 segundos e leva 50% a mais. Ver [[m:pesca-19]]."],
+"navios:tentaculo":["Parte do [[c:navios:kraken]]. Sai da água em volta do barco, bate no convés e pega gente.","Se ele estiver segurando alguém, bata nele até largar."],
+"navios:capitao_pirata":["Comanda o navio pirata. Avança com o sabre, atira de pistola e, vivo, deixa o porão trancado.","Ganha 100 de vida por pessoa a mais no seu barco. Ver [[m:pesca-18]]."],
+"navios:pirata":["Tripulação do navio pirata: uns lutam de sabre, outros atiram, e outros cuidam dos canhões. Os de Porto Caveira só atacam se alguém provocar: ver [[m:pesca-22]].","Empurrado pra fora do convés, ele nada e sobe de volta."],
+"navios:megalodonte":["Tubarão gigante que ronda o barco, bate no casco e salta por cima do convés. Morde quem estiver nadando.","Depois da batida ele fica tonto do lado do casco: é a hora de bater. Ver [[m:pesca-20]]."],
+"navios:sereia":["Vem em três, de noite. O canto puxa pro mar quem está solto no convés, e na água ela ataca com as garras.","Segure num posto do barco, ou acerte um golpe: ela fica calada por 5 segundos."],
+"navios:tubarao_baleia":["Gigante manso do oceano. Dê um peixe pra ele e ele leva você até um cardume."],
+"navios:narval":["Anda em grupo no mar gelado, e às vezes dois cruzam as presas. Perto dele você nada mais rápido."],
+"navios:peixe_lua":["Sobe à tona pra tomar sol deitado de lado. Não ataca."],
+"navios:marlim":["Anda em grupo e salta fora d'água. Dá peixe."],
 "mutantmonsters:creeper_minion":["Nasce do ovo que o [[c:mutantmonsters:mutant_creeper]] deixa. O próprio Creeper Mutante também solta alguns no meio da luta.","Domado, obedece pelo [[mutantmonsters:creeper_minion_tracker]]."],
 "mutantmonsters:mutant_snow_golem":["Só aparece se você fizer: jogue [[mutantmonsters:chemical_x]] num golem de neve."],
 "mutantmonsters:spider_pig":["Mistura de porco com aranha: sobe parede. Pra ter um, dê [[minecraft:fermented_spider_eye]] a um porco e jogue [[mutantmonsters:chemical_x]] nele. Come cenoura, batata, beterraba, costeleta crua e olho de aranha."],
@@ -186,12 +197,17 @@ const PROPRIOS=[
 ["Armadura sem teto","Armadura acima de 30 continua ajudando, cada vez menos.",["m:mochila-11"],"minecraft:netherite_chestplate"],
 ["Perfis Gráficos","Acha o meio-termo entre bonito e leve pro seu PC.",["m:mundo-10"],"minecraft:painting"],
 ["Câmera no Ombro","Quatro câmeras no F5, e câmera mais longe em montaria grande.",["m:tela-4"],"minecraft:ender_eye"],
+["Navios","Jangada, saveiro e galeão pra até 10 pessoas andarem soltas no convés, com vela, âncora, porão, canhão e cardume pra pescar junto.",["m:pesca-12","m:pesca-13","m:pesca-14","m:pesca-15","m:pesca-16"],"navios:galeao"],
+["Perigos do mar","Navio pirata que aborda, Navio Fantasma, Kraken, Megalodonte e sereias, além de bichos mansos e caixotes boiando.",["m:pesca-17","m:pesca-18","m:pesca-19","m:pesca-20","m:pesca-21"],"c:navios:kraken"],
+["Porto Caveira","Ilha pirata com taverna, contrabandista, forte, tesouro e um navio no cais pra roubar.",["m:pesca-22","m:pesca-23","m:pesca-24"],"navios:dobrao"],
 ["Pesca Firme","A pesca automática não para sozinha nem quebra a vara, e com Lure alto alguns peixes escapam.",["m:pesca-0"],"fishofthieves:splashtail"],
 ["Conserto com Linha","Arco, crossbow e vara de pesca se consertam com linha na bigorna.",["m:encantar-6"],"minecraft:string"],
+["Digitar Parado","O personagem não anda enquanto você digita num campo de texto.",["m:mochila-5"],"minecraft:writable_book"],
 ["Aviso de Quebra","Avisa quando ferramenta, arma ou armadura está quase quebrando.",["m:encantar-8"],"minecraft:iron_pickaxe"],
 ["Dicas no Chat","Uma dica do pack a cada 10 minutos.",["m:explorar-30"],"minecraft:paper"],
-["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco, roleta e dardos, valendo esmeralda. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32","m:explorar-34"],"minecraft:emerald"],
+["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco, roleta e dardos, valendo esmeralda, e o bar do Juarez. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32","m:explorar-34","m:explorar-37"],"minecraft:emerald"],
 ["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-18","m:explorar-19"],"minecraft:diamond_sword"],
+["Boteco","Cerveja, chope, vinho, hidromel, cachaça, uísque, caipirinha e o Drink Netheria, com barril e alambique pra fazer em casa, brinde entre amigos, porre e ressaca.",["m:cozinha-11","m:cozinha-12","m:cozinha-13","m:cozinha-14"],"boteco:chope"],
 ["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
 ["Cadeira de Praia","Cadeira listrada em 16 cores pra deitar, beber e relaxar.",["m:cozinha-10"],"cadeira:cadeira_de_praia_red"],
 ["Emotes","Roda com 8 animações, de acenar a sentar, e mais 5 danças num leque. Tecla X.",["m:explorar-27"],"minecraft:note_block"],
@@ -301,7 +317,7 @@ const USO={
 "alexsmobs:pigshoes":[["c:alexsmobs:tusklin","Ferrar o tusklin","Com a ferradura, ele carrega você por mais tempo."]],
 "alexsmobs:mimicream":[["minecraft:diamond_sword","Copiar um item","8 em volta de uma ferramenta, arma ou armadura na bancada: sai uma cópia quase sem durabilidade, com quase todos os encantamentos."]],
 "alexsmobs:bison_fur_block":[["minecraft:leather_boots","Forrar uma bota","Na bancada, junto com qualquer bota: ela anda por cima da neve fofa sem afundar nem congelar."]],
-"zz_montanha:pelo_gelo":[["minecraft:iron_chestplate","Forrar armadura","2 pelos e uma peça de armadura na bancada: ela segura o frio da montanha, sem perder encantamento nem durabilidade."]],
+"zz_montanha:pelo_gelo":[["minecraft:iron_chestplate","Forrar armadura","2 pelos e uma peça de armadura na bancada: ela segura o frio da montanha, sem perder encantamento nem durabilidade."],["minecraft:emerald","Vender na loja","A /loja compra e vende."]],
 "mutantmonsters:chemical_x":[["c:mutantmonsters:mutant_zombie","Virar mutante","Jogue num mob normal: ele vira a versão mutante, se tiver uma."]],
 "archers:auto_fire_hook":[["minecraft:anvil","Pôr numa arma","Na bigorna, com um arco ou crossbow: ela atira sozinha quando termina de carregar."]],
 "jewelry:socket_mount":[["minecraft:anvil","Abrir um engaste","Na bigorna, com uma peça de armadura. Depois, encaixe nela uma gema lapidada: [[jewelry:ruby]], [[jewelry:sapphire]], [[jewelry:jade]], [[jewelry:topaz]], [[jewelry:citrine]] ou [[jewelry:tanzanite]]."]],
@@ -314,7 +330,7 @@ const FAZ={
 "baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
 };
 /* Queda que o jogo faz por código, fora da tabela de saque: [criatura, [item, mínimo, máximo, chance]] */
-const CAI=[["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]],["zz_abismo:warden",["zz_abismo:placa",2,4,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_abismo:warden",["zz_abismo:"+x,1,1,.25]]),["zz_abismo:warden",["zz_abismo:garganta",1,1,.47]]];
+const CAI=[["navios:kraken",["navios:olho_do_kraken",1,1,100]],["navios:kraken",["minecraft:heart_of_the_sea",1,1,100]],["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]],["zz_abismo:warden",["zz_abismo:placa",2,4,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_abismo:warden",["zz_abismo:"+x,1,1,.25]]),["zz_abismo:warden",["zz_abismo:garganta",1,1,.47]]];
 /* Nome que o jogo repete em itens diferentes */
 const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistro (ponta)","graveyard:middle_bone_staff":"Fragmento de cajado de osso sinistro (meio)","graveyard:lower_bone_staff":"Fragmento de cajado de osso sinistro (cabo)"};
 
@@ -329,14 +345,14 @@ const ICM={
 "chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle","chefes-21":"minecraft:mossy_cobblestone","chefes-22":"c:zz_selva:guarda","chefes-23":"c:zz_selva:macaco","chefes-24":"c:zz_selva:rei","chefes-25":"zz_selva:punho_rei","chefes-26":"c:zz_selva:gorila",
 "combate-0":"minecraft:iron_sword","combate-1":"rogues:iron_dagger","combate-2":"minecraft:feather","combate-3":"minecraft:netherite_sword","classes-5":"wizards:staff_fire","classes-6":"paladins:crusader_armor_chest","classes-9":"minecraft:bell",
 "runas-5":"runes:fire_stone","arvore-0":"minecraft:experience_bottle","arvore-1":"minecraft:writable_book","arvore-2":"minecraft:ladder","arvore-3":"minecraft:gold_ingot","arvore-5":"minecraft:diamond_sword","arvore-7":"minecraft:paper","arvore-8":"minecraft:book",
-"encantar-3":"minecraft:enchanted_book","encantar-6":"minecraft:anvil","coletar-2":"minecraft:wheat","coletar-3":"minecraft:cobblestone","pesca-3":"fishofthieves:splashtail","pesca-4":"c:fishofthieves:ancientscale","bichos-0":"c:naturalist:capybara","bichos-2":"c:alexsmobs:capuchin_monkey","bichos-4":"c:alexsmobs:bald_eagle","bichos-5":"c:alexsmobs:crow","bichos-6":"c:alexsmobs:cosmaw","bichos-8":"c:friendsandfoes:penguin",
+"encantar-3":"minecraft:enchanted_book","encantar-6":"minecraft:anvil","coletar-2":"minecraft:wheat","coletar-3":"minecraft:cobblestone","pesca-3":"fishofthieves:splashtail","pesca-13":"navios:saveiro","pesca-14":"minecraft:cod","pesca-16":"navios:vela","pesca-17":"navios:carta_de_corso","pesca-18":"c:navios:capitao_pirata","pesca-19":"c:navios:kraken","pesca-20":"c:navios:megalodonte","pesca-21":"navios:carranca_megalodonte","pesca-22":"navios:chapeu_de_capitao","pesca-23":"navios:dobrao","pesca-24":"navios:navio_pirata","pesca-4":"c:fishofthieves:ancientscale","bichos-0":"c:naturalist:capybara","bichos-2":"c:alexsmobs:capuchin_monkey","bichos-4":"c:alexsmobs:bald_eagle","bichos-5":"c:alexsmobs:crow","bichos-6":"c:alexsmobs:cosmaw","bichos-8":"c:friendsandfoes:penguin",
 "cozinha-10":"cadeira:cadeira_de_praia_red","casa-1":"minecraft:oak_door","casa-6":"minecraft:blue_stained_glass","mochila-4":"minecraft:crafting_table","mochila-5":"minecraft:leather_boots","mochila-7":"minecraft:hopper","mochila-8":"minecraft:item_frame",
 "tela-1":"minecraft:glistering_melon_slice","tela-2":"minecraft:ender_eye","tela-3":"minecraft:armor_stand","tela-4":"minecraft:glass","som-0":"minecraft:bell","som-2":"minecraft:note_block","som-5":"minecraft:music_disc_cat"
 };
 
 /* Item (ou c:criatura) que representa o mod nas listas. Sem linha aqui, vale o primeiro item do mod. */
 const ICMOD={"adventurez":"c:adventurez:blackstone_golem","alexsmobs":"alexsmobs:animal_dictionary","graveyard":"c:graveyard:lich","naturalist":"c:naturalist:bear","friendsandfoes":"c:friendsandfoes:wildfire","mutantmonsters":"c:mutantmonsters:mutant_zombie",
-"takesapillage":"c:takesapillage:legioner","variantsandventures":"c:variantsandventures:gelid","fishofthieves":"c:fishofthieves:splashtail","zz_montanha":"c:zz_montanha:roc","zz_abismo":"c:zz_abismo:warden","baseado":"baseado:baseado","cadeira":"cadeira:cadeira_de_praia_red","farmersdelight":"farmersdelight:cooking_pot",
+"takesapillage":"c:takesapillage:legioner","variantsandventures":"c:variantsandventures:gelid","fishofthieves":"c:fishofthieves:splashtail","zz_montanha":"c:zz_montanha:roc","zz_abismo":"c:zz_abismo:warden","navios":"navios:galeao","baseado":"baseado:baseado","cadeira":"cadeira:cadeira_de_praia_red","farmersdelight":"farmersdelight:cooking_pot",
 "travelersbackpack":"travelersbackpack:standard","waystones":"waystones:andesite_waystone","advancednetherite":"advancednetherite:netherite_diamond_chestplate","armory_rpgs":"armory_rpgs:destroyer_armor_chest","arsenal":"arsenal:unique_claymore_1","wizards":"wizards:staff_arcane","paladins":"paladins:paladin_armor_chest","rogues":"rogues:iron_dagger","archers":"archers:archer_armor_head"};
 
 /* Comparador de armaduras: [nome do conjunto, classe, efeitos]. Efeito: [quando vale, o que faz]. Número, proteção e durabilidade

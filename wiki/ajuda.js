@@ -132,7 +132,8 @@ const COMANDOS=[
 ["/creeper","Vai direto pro Creeper Crash.","explorar-25"],
 ["/truco","Vai direto pra mesa de truco. Lugar vazio vira bot.","explorar-26"],
 ["/roleta","Vai direto pra roleta.","explorar-32"],
-["/dardos","Vai direto pro alvo de dardos.","explorar-34"]];
+["/dardos","Vai direto pro alvo de dardos.","explorar-34"],
+["/bar","Vai pro bar do cassino e já senta. Sentado, abre o cardápio do Juarez.","explorar-37"]];
 const filtraC=(ph)=>`<div class="g-barra"><input type="search" id="filtro" placeholder="${ph}" aria-label="${ph}" autocomplete="off"><span id="conta" role="status"></span></div>`;
 function pTeclas(){const usadas=new Set(TECLAS_G.flatMap(g=>g[1])),K=[...KEYS.filter(k=>k[0][0]!=="/"),...TECLAS_X],resto=K.filter(k=>!usadas.has(k[0]));
  const linha=k=>`<div class="card tecla" data-f="${esc(norm(k[0]+" "+k[1]))}"><kbd>${esc(k[0])}</kbd><span>${esc(k[1])}</span></div>`;

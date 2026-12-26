@@ -3,7 +3,7 @@
    Tudo que vem do banco passa pelo esc ou vira número. */
 const BT_URL="https://modpack-superamigos-default-rtdb.firebaseio.com/batalhas",BT_MAX=300;
 /* os chefes que têm placar e quantas esmeraldas pagam aos três primeiros: igual ao mod-placar-chefes/res/placar_chefes.json */
-const BT_PREMIO={"zz_abismo:warden":[20,12,8],"zz_selva:rei":[20,12,8],"zz_montanha:roc":[20,12,8],"minecraft:wither":[20,12,8],"minecraft:ender_dragon":[14,8,5],"minecraft:warden":[8,5,3],"adventurez:void_shadow":[20,12,8],"adventurez:the_eye":[20,12,8],"adventurez:blackstone_golem":[14,8,5],"graveyard:lich":[14,8,5],"alexsmobs:void_worm":[8,5,3],"alexsmobs:farseer":[8,5,3],"alexsmobs:warped_mosco":[8,5,3]},BT_CHEFES=Object.keys(BT_PREMIO);
+const BT_PREMIO={"zz_abismo:warden":[20,12,8],"zz_selva:rei":[20,12,8],"zz_montanha:roc":[20,12,8],"navios:kraken":[20,12,8],"navios:capitao_pirata":[8,5,3],"minecraft:wither":[20,12,8],"minecraft:ender_dragon":[14,8,5],"minecraft:warden":[8,5,3],"adventurez:void_shadow":[20,12,8],"adventurez:the_eye":[20,12,8],"adventurez:blackstone_golem":[14,8,5],"graveyard:lich":[14,8,5],"alexsmobs:void_worm":[8,5,3],"alexsmobs:farseer":[8,5,3],"alexsmobs:warped_mosco":[8,5,3]},BT_CHEFES=Object.keys(BT_PREMIO);
 const btPaga=id=>BT_PREMIO[id]&&BT_PREMIO[id].join(", ").replace(/, (\d+)$/," e $1");
 let BT={l:null,f:{chefe:"",quem:"",r:""},n:20};
 const btTempo=s=>s<60?s+"s":s<3600?`${Math.floor(s/60)}min ${s%60}s`:`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}min`;

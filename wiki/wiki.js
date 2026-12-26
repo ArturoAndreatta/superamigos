@@ -791,7 +791,7 @@ function junta(k){
  const nao=new Set(W.nao);for(const i of nao)delete X.itensExtra[i];for(const l in X.baus)X.baus[l]=X.baus[l].filter(d=>!nao.has(d[0]));for(const c of Object.values(X.criaturas))if(c.dr)c.dr=c.dr.filter(d=>!nao.has(d[0]));for(const e of Object.values(X.encantos))e.it=e.it.filter(i=>!nao.has(i));
  for(const t in W.tags)D.tags[t]=W.tags[t];D.recipes=D.recipes.concat(W.rec,NA_MAO,W.us.rec);
  for(const[c,d]of CAI)if(X.criaturas[c])(X.criaturas[c].dr||=[]).push(d);
- X.mods.zz_montanha="Montanha da Tormenta";X.mods.zz_selva="Selva do Rei";X.mods.zz_abismo="Abismo";
+ X.mods.zz_montanha="Montanha da Tormenta";X.mods.zz_selva="Selva do Rei";X.mods.zz_abismo="Abismo";X.mods.navios="Navios";X.mods.boteco="Boteco";
  for(const[i,n]of[...Object.entries(APELIDO),...Object.entries(W.nomes).map(([i,v])=>[i,v[0]])])if(D.names[i]||i in APELIDO)D.names[i]=n;
  nomesDoPack()}
 
