@@ -119,7 +119,7 @@ const TECLAS_X=[["O","Mostra e esconde a lista de itens, com o inventário abert
 const COMANDOS=[
 ["/achar <item>","Acende por 30 segundos os baús, barris e caixas de shulker a até 32 blocos que têm o item. Em português ou inglês.","mochila-13"],
 ["/afk","Os bichos ignoram você e nada causa dano até você voltar. Pule pra sair.","explorar-29"],
-["/loja","Leva ao mercado: venda o que sobra e compre com esmeralda. /loja sair traz de volta.","explorar-35"],
+["/loja","Leva ao mercado: venda o que sobra, compre com esmeralda e beba na taverna. /loja sair traz de volta.","explorar-35"],
 ["/ferreiro","Leva ao ferreiro do mercado: derreta armadura, arma e ferramenta e receba parte do material. /loja sair traz de volta.","explorar-41"],
 ["/selaria","Leva à selaria do mercado: prove e compre skin, chapéu, roupa, olhos e rastro pra suas montarias. As 3 raras trocam junto com a vitrine da loja. /loja sair traz de volta.","explorar-42"],
 ["/coroa","Abre a disputa pela coroa do server: dê seu lance, veja quem usa agora e escolha seu título.","explorar-44"],

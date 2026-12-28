@@ -44,6 +44,7 @@ explorar:[
  [27,"naturalist:plush_bear","Emotes","Acenar, rir, sentar e 6 danças, do passinho ao breakdance.","Segure <kbd>X</kbd>, aponte e solte."],
  [31,"minecraft:fire_charge","Partículas","18 efeitos que acompanham você, em 4 cores.","<kbd>/particulas</kbd>"],
  [[35,36],"minecraft:emerald","Loja","Venda o que está sobrando, ganhe esmeralda e compre o que falta. Cada um vende até 20 esmeraldas a cada 2h20 de jogo, e o que não usar junta até 200.","<kbd>/loja</kbd>, paga com esmeralda."],
+ [51,"boteco:vinho","Taverna","No andar de cima da loja, a Vó Zilda serve bebidas de 1 a 12 esmeraldas. Dá pra sentar em qualquer sofá, cadeira e banqueta.","Clique nela, escolha e pegue o copo no balcão."],
  [46,"minecraft:emerald_block","Banco","Guarde suas esmeraldas no cofre e saque quando quiser, em blocos ou em barras.","<kbd>/banco</kbd>"],
  [41,"minecraft:anvil","Ferreiro","Derrete armadura, arma e ferramenta que sobraram e devolve até metade do material.","<kbd>/ferreiro</kbd> e clique nele."],
  [42,"minecraft:saddle","Selaria","Skin, chapéu, roupa, olhos e rastro pra sua montaria. Tem peça de graça, e 3 raras que trocam com a vitrine.","<kbd>/selaria</kbd>, paga com esmeralda."],
