@@ -85,7 +85,7 @@ horizonte(e){e.className="seg";e.setAttribute("role","group");e.setAttribute("ar
 zoom(e){e.innerHTML='<button type="button" class="bt">Segure pra dar zoom</button>';const b=$("button",e),v=x=>Mundo.zoom(x?2.6:1);b.onpointerdown=ev=>{b.setPointerCapture(ev.pointerId);v(1)};b.onpointerup=b.onpointercancel=()=>v(0);b.oncontextmenu=ev=>ev.preventDefault();b.onkeydown=ev=>{if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();v(1)}};b.onkeyup=b.onblur=()=>v(0)},
 altares(e){
  e.innerHTML=`<div class="seg" role="group" aria-label="Altar">${ALTARES.map((a,i)=>`<button type="button" aria-pressed="${!i}">${a.t}</button>`).join("")}</div><div class="altar"><canvas role="img"></canvas><div><h3></h3><p class="sub">Clique num passo pra ver como fica até ali.</p><ol></ol></div></div>`;
- const cv=$("canvas",e),im=new Image();im.src="atlas.webp";let a=ALTARES[0],ate=a.passos.length;
+ const cv=$("canvas",e),im=new Image();im.src="atlas.webp?v=4a91a3b490";let a=ALTARES[0],ate=a.passos.length;
  const des=()=>desenhaAltar(cv,im,D.icons,D.cols,a,ate);
  const tudo=()=>{$("h3",e).textContent=a.onde;cv.setAttribute("aria-label",a.t+" montado");$("ol",e).innerHTML=a.passos.map((p,i)=>`<li><button type="button" class="passo" aria-pressed="${i===ate-1}">${icon(p[1],40)}<span><b>${p[0]} ${esc(nm(p[1]))}</b><br>${p[2]}</span></button></li>`).join("");des()};
  $(".seg",e).onclick=ev=>{const t=ev.target.closest("button");if(!t)return;const bs=$$(".seg button",e);aperta(bs,t);a=ALTARES[bs.indexOf(t)];ate=a.passos.length;tudo()};
@@ -319,15 +319,18 @@ function mostraPack(){const p=pack;if(!p||!$("#pkt"))return;put($("#pkt"),"Modpa
 // "fix: texto" vira a etiqueta colorida do tipo + o texto (tipos do Conventional Commits, ver docs/10)
 function nota(x){const m=/^(feat|fix|perf|style|refactor|docs|chore|revert)(?:\([^)]*\))?!?:\s*/.exec(x);return m?`<li class="nota"><span class="tipo t-${m[1]}">${m[1]}</span> ${esc(x.slice(m[0].length))}</li>`:`<li>${esc(x)}</li>`}
 function ligaServer(){mostraServer();mostraPack();const ip=$("#ip");let back;ip.onclick=async()=>{const l=ip.lastElementChild,ok=await copia(ip.firstElementChild.textContent);l.textContent=ok?"Copiado":"Não deu";ip.classList.toggle("ok",ok);clearTimeout(back);back=setTimeout(()=>{l.textContent="Copiar";ip.classList.remove("ok")},1800)}}
-try{const es=new EventSource("https://modpack-superamigos-default-rtdb.firebaseio.com/status.json");
- const got=e=>{const m=JSON.parse(e.data),first=st===undefined;if(m.path==="/")st=e.type==="put"?m.data:{...st,...m.data};else st={...st,[m.path.slice(1)]:m.data};seen=first?(st&&st.visto||0):Date.now();mostraServer()};
- es.addEventListener("put",got);es.addEventListener("patch",got);setTimeout(()=>{if(st===undefined){perdido=true;mostraServer()}},8000)}catch{perdido=true}
+try{let es,novo,sumiu=0;
+ const got=e=>{const m=JSON.parse(e.data),first=novo;novo=false;if(m.path==="/")st=e.type==="put"?m.data:{...st,...m.data};else st={...st,[m.path.slice(1)]:m.data};seen=first?(st&&st.visto||0):Date.now();mostraServer()};
+ const escuta=()=>{es?.close();novo=true;es=new EventSource("https://modpack-superamigos-default-rtdb.firebaseio.com/status.json");es.addEventListener("put",got);es.addEventListener("patch",got)};escuta();
+ /* dentro do jogo a página fica parada enquanto está escondida: na volta escuta de novo, sem dizer que o server fechou */
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)sumiu=Date.now();else if(sumiu&&Date.now()-sumiu>3e4){seen=Date.now();escuta()}});
+ setTimeout(()=>{if(st===undefined){perdido=true;mostraServer()}},8000)}catch{perdido=true}
 setInterval(()=>{if(st!==undefined)mostraServer()},15e3);
 fetch("pack.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{pack=p;mostraPack()}).catch(()=>{});
 
 /* ---------- começo ---------- */
-fetch("data.json").then(r=>r.json()).then(d=>{
+fetch("/superamigos/data.json?v=1077eb36c0").then(r=>r.json()).then(d=>{
  D=termosNoPack(d);$$("[data-i]").forEach(e=>e.outerHTML=icon(e.dataset.i,+e.dataset.z||24));fazPinos();poeDia(true);rota();mostraServer();
- return Mundo.iniciar({aoQuadro:poePinos}).then(()=>{raiz.dataset.mundo="on";aoRolar();Mundo.adianta(proximo)}).catch(e=>{raiz.dataset.mundo="off";console.info("Sem a foto do vale:",e.message)});
+ return Mundo.iniciar({aoQuadro:poePinos}).then(()=>{raiz.dataset.mundo="on";window.chrome?.webview?.postMessage("pronta");aoRolar();Mundo.adianta(proximo)}).catch(e=>{raiz.dataset.mundo="off";console.info("Sem a foto do vale:",e.message)});
 }).catch(e=>{console.error(e);pag.innerHTML='<div class="folha" style="margin-top:40vh"><div class="col" style="padding-block:60px"><h1>O manual não carregou</h1><p style="margin:12px 0">Confira a internet e recarregue a página.</p><p><a href="classico.html">Abrir o manual clássico</a></p></div></div>'});
 }

@@ -36,6 +36,7 @@ const CHEFES=[
 ["zz_montanha:roc","chefes-18",900],
 ["zz_selva:rei","chefes-24",1200],
 ["zz_abismo:warden","chefes-31",2400],
+["zz_ignar:ignar","chefes-38",1200],
 ["navios:kraken","pesca-19",900],["navios:capitao_pirata","pesca-18",300],["navios:megalodonte","pesca-20",260],
 ["mutantmonsters:mutant_zombie","perigo-5"],["mutantmonsters:mutant_skeleton","perigo-5"],["mutantmonsters:mutant_creeper","perigo-5"],["mutantmonsters:mutant_enderman","perigo-5"]
 ];
@@ -79,6 +80,7 @@ const CRI={
 "zz_abismo:estilhaco":["Do Cânion dos Cristais. Atira de longe e, de perto, estoura depois de avisar. Às vezes deixa uma [[zz_abismo:ressonita]]."],
 "zz_abismo:bocarra":["Fica na beira do Lago Negro, puxa você com a língua e morde. Guarda a capela."],
 "zz_abismo:grimpo":["Montaria que corre na parede. Sai do [[zz_abismo:ovo_grimpo]]. Ver [[m:chefes-36]]."],
+"zz_ignar:ignar":["Fica ajoelhado e coberto de pedra na forja dele, no Nether. Acorda com o [[zz_ignar:coracao]]. Ver [[m:chefes-38]].","Quando ele crava a espada no chão, ela fica presa uns 4 segundos. Vencido, deixa sempre uma peça da [[m:chefes-39]]."],
 "zz_selva:guarda":["Gorila de pedra e musgo que dorme nos [[m:chefes-22|santuários]] da [[m:chefes-21]]. Acorda quando alguém toca na joia apagada e pula em quem foge."],
 "zz_selva:macaco":["Anda em bando na copa da [[m:chefes-21]] e despenca em cima de quem passa. De noite vem mais. O [[c:zz_selva:rei|Rei Musgo]] também chama.","Deixa [[alexsmobs:banana]] de vez em quando."],
 "zz_selva:gorila":["O filhote aparece na arena quando o [[c:zz_selva:rei|Rei Musgo]] cai. Dome com [[alexsmobs:banana]] (1 chance em 4) e ele cresce até virar uma montaria de 9 blocos, com um pulo enorme.","Segue o dono desde filhote e bate em todo mob que mirar nele. Montado, corre com a tecla de correr e continua batendo em quem chega perto. Se morrer, fica caído no painel de montarias até você usar uma [[respawnable_pets:etheric_gem]]."],
@@ -184,19 +186,28 @@ const PROPRIOS=[
 ["Montanha da Tormenta","Montanha de neve enorme, com trilha, frio, bichos próprios e a Águia-rainha no cume. Quem vence pode criar a própria águia.",["m:chefes-14","m:chefes-18","m:chefes-19","m:chefes-20"],"c:zz_montanha:roc"],
 ["Selva do Rei","Jungle com ruínas, três santuários com guardas e o Rei Musgo, um gorila de 12 blocos. Quem vence pode domar o próprio gorila.",["m:chefes-21","m:chefes-22","m:chefes-24","m:chefes-26"],"c:zz_selva:rei"],
 ["Abismo","A moldura gigante da Ancient City virou portal pra um mundo aberto com cinco regiões, ruínas, bichos e um Colosso pra escalar. No santuário, o Warden Primordial deixa a armadura mais resistente do pack.",["m:chefes-29","m:chefes-30","m:chefes-31","m:chefes-32","m:chefes-33","m:chefes-34","m:chefes-35","m:chefes-36","m:chefes-37"],"c:zz_abismo:warden"],
+["Ignar, o Forjador do Fim","Um gigante de pedra e fogo numa forja no Nether, que acorda quando alguém põe o Coração da Forja. Deixa a armadura que segura golpe com uma casca de pedra e a espada que abre portal.",["m:chefes-38","m:chefes-39","m:chefes-40"],"c:zz_ignar:ignar"],
+["Golem de Pedra-negra","Luta mais difícil, com mais vida por amigo e pedra em quem fica longe ou em cima de um pilar. O altar avisa quando está perto demais do teto do Nether.",["m:chefes-0"],"adventurez:blackstone_golem_heart"],
 ["Covil do Wither","Arena própria no Nether, o único lugar onde ele pode ser invocado, com uma luta bem mais difícil.",["m:chefes-13"],"minecraft:wither_skeleton_skull"],
 ["Montarias Ancestrais","Uma em cada dez águias e gorilas nasce numa versão rara, com outra cor.",["m:chefes-19","m:chefes-26"],"zz_montanha:ovo_aguia"],
-["Painel de montarias","Aba com uma sela no inventário, que chama e guarda todas as suas montarias e troca a cor dos olhos da águia.",["m:chefes-20"],"minecraft:saddle"],
+["Painel de montarias","Aba com uma sela no inventário, que chama e guarda todas as suas montarias e muda a aparência delas.",["m:chefes-20"],"minecraft:saddle"],
+["Arqueiro mudado","A marca sai na hora e sem gastar flecha, as raízes viram armadilha e rolar também atira no alvo marcado.",["m:classes-20"],"minecraft:bow"],
 ["Árvore por Classe","A árvore mostra uma classe por vez, com o livro dela do lado.",["m:arvore-9","cat:classes"],"wizards:spell_book/arcane"],
 ["Partículas","Efeitos que saem de você e reagem ao que você faz. Comando /particulas.",["m:explorar-31"],"minecraft:firework_rocket"],
 ["Loja","Mercado com vendedores: venda o que sobra, compre o que falta e dispute o Mending num leilão. Comando /loja.",["m:explorar-35"],"minecraft:emerald"],
 ["Ferreiro","Derrete armadura, arma e ferramenta que sobraram e devolve até metade do material. Comando /ferreiro.",["m:explorar-41"],"minecraft:anvil"],
+["Coroa do Netheria","Uma coroa pro server inteiro, que vai a leilão a cada 9h20 de jogo. Quem vence ganha nome dourado e uma estátua no mercado. Comando /coroa.",["m:explorar-44"],"minecraft:golden_helmet"],
+["Banco","Cofre pra guardar suas esmeraldas e sacar de qualquer lugar, sem taxa. Comando /banco.",["m:explorar-46"],"minecraft:emerald_block"],
+["Terreno","Protege uma área sua no Overworld e outra no Nether, e você escolhe o que cada pessoa pode fazer nela. Comando /terreno.",["m:explorar-45"],"minecraft:grass_block"],
+["Selaria","Olhos, skin, chapéu, roupa e rastro pra qualquer montaria ou pet, com prévia. Comando /selaria.",["m:explorar-42"],"minecraft:saddle"],
 ["AFK","Pausa protegida: os bichos ignoram você até voltar. Comando /afk.",["m:explorar-29"],"minecraft:clock"],
 ["Achar","Acende os baús perto que têm o item que você procura. Comando /achar.",["m:mochila-13"],"minecraft:spyglass"],
 ["Escalada","Pule de frente pra uma parede de até 2 blocos e o personagem sobe.",["m:explorar-33"],"minecraft:ladder"],
 ["Rolada na Queda","Rolar logo antes do chão corta o dano da queda.",["m:combate-2"],"minecraft:feather"],
 ["Armadura sem teto","Armadura acima de 30 continua ajudando, cada vez menos.",["m:mochila-11"],"minecraft:netherite_chestplate"],
 ["Perfis Gráficos","Acha o meio-termo entre bonito e leve pro seu PC.",["m:mundo-10"],"minecraft:painting"],
+["Cara do Netheria","Telas próprias no jogo todo: portal no carregamento, opções com busca, temas de cor, e o Manual e a Wiki sem sair do jogo.",["m:tela-7","m:mundo-11","m:mundo-12","m:mundo-13"],"minecraft:amethyst_shard"],
+["Texturas do Netheria","Desenho próprio pra todos os blocos do Minecraft, ferramentas, lingotes e gemas.",["m:tela-8"],"minecraft:deepslate_bricks"],
 ["Câmera no Ombro","Quatro câmeras no F5, e câmera mais longe em montaria grande.",["m:tela-4"],"minecraft:ender_eye"],
 ["Navios","Jangada, saveiro e galeão pra até 10 pessoas andarem soltas no convés, com vela, âncora, porão, canhão e cardume pra pescar junto.",["m:pesca-12","m:pesca-13","m:pesca-14","m:pesca-15","m:pesca-16"],"navios:galeao"],
 ["Perigos do mar","Navio pirata que aborda, Navio Fantasma, Kraken, Megalodonte e sereias, além de bichos mansos e caixotes boiando.",["m:pesca-17","m:pesca-18","m:pesca-19","m:pesca-20","m:pesca-21"],"c:navios:kraken"],
@@ -208,6 +219,8 @@ const PROPRIOS=[
 ["Dicas no Chat","Uma dica do pack a cada 10 minutos.",["m:explorar-30"],"minecraft:paper"],
 ["Cassino","Salão fora do mundo com blackjack, Creeper Crash, truco, roleta e dardos, valendo esmeralda, e o bar do Juarez. Comando /cassino.",["m:explorar-24","m:explorar-25","m:explorar-26","m:explorar-32","m:explorar-34","m:explorar-37","m:explorar-38","m:explorar-39"],"minecraft:emerald"],
 ["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-18","m:explorar-19"],"minecraft:diamond_sword"],
+["Gladiador","Ainda em teste: você e os amigos lutam juntos contra guerreiros controlados pelo jogo, cada um com a sua classe. Comando /gladiador.",["m:explorar-18"],"minecraft:iron_sword"],
+["Balada Obsidian","Balada fora do mundo, com fila, DJ, pista, bar e camarote, e a mesma música pra todo mundo. Comando /balada.",["m:explorar-47","m:explorar-48","m:explorar-49"],"minecraft:jukebox"],
 ["Boteco","Cerveja, chope, vinho, hidromel, cachaça, uísque, caipirinha e o Drink Netheria, com barril e alambique pra fazer em casa, brinde entre amigos, porre e ressaca.",["m:cozinha-11","m:cozinha-12","m:cozinha-13","m:cozinha-14"],"boteco:chope"],
 ["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
 ["Cadeira de Praia","Cadeira listrada em 16 cores pra deitar, beber e relaxar.",["m:cozinha-10"],"cadeira:cadeira_de_praia_red"],
@@ -216,9 +229,10 @@ const PROPRIOS=[
 ["Status","Botão no inventário com todos os seus números somados e de onde vem cada parte.",["m:mochila-11"],"minecraft:writable_book"],
 ["Eco","Fantasma que repete os últimos 10 segundos de quem morreu ali.",["m:explorar-21"],"minecraft:soul_lantern"],
 ["Volta Sozinho","Caiu do server? O jogo entra de novo e retoma a pesca ou a cama.",["m:explorar-28"],"minecraft:recovery_compass"],
-["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido, GIF e @nome pra marcar alguém.",["m:explorar-22","m:explorar-23","m:explorar-40"],"minecraft:oak_sign"],
+["Chat Bonito","Chat em cartões, com cabeça de quem falou, emoji colorido, imagem, GIF e @nome pra marcar alguém.",["m:explorar-22","m:explorar-23","m:explorar-40","m:explorar-50"],"minecraft:oak_sign"],
 ["Mapa Junto","Pontos do mapa públicos ou privados, e a cabeça de cada amigo no mapa.",["m:explorar-16","m:explorar-20"],"minecraft:filled_map"],
 ["Baú Arrumado","Baú, barril e caixa de shulker se arrumam por categoria quando você fecha, e têm um campo pra procurar item, que a mochila e o inventário também têm.",["m:mochila-6"],"minecraft:chest"],
+["Mochila Arrumada","Os aprimoramentos da mochila ficam em abas fixas, com painéis da mesma largura.",["m:mochila-1"],"travelersbackpack:standard"],
 ["Moldura no Baú","Botão direito na moldura presa num baú abre o baú. Com Shift, gira o item.",["m:mochila-14"],"minecraft:item_frame"],
 ["Segunda Mão","Mending funciona com arma de duas mãos, e dá pra pescar com arma de magia na outra mão.",["m:mochila-9"],"minecraft:fishing_rod"],
 ["Reforja na Bolsa","Melhora a qualidade do item dentro da mochila, com a melhoria de bigorna.",["m:combate-4"],"travelersbackpack:anvil_upgrade"],
@@ -331,7 +345,7 @@ const FAZ={
 "baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
 };
 /* Queda que o jogo faz por código, fora da tabela de saque: [criatura, [item, mínimo, máximo, chance]] */
-const CAI=[["navios:kraken",["navios:olho_do_kraken",1,1,100]],["navios:kraken",["minecraft:heart_of_the_sea",1,1,100]],["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]],["zz_abismo:warden",["zz_abismo:placa",2,4,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_abismo:warden",["zz_abismo:"+x,1,1,.25]]),["zz_abismo:warden",["zz_abismo:garganta",1,1,.47]]];
+const CAI=[["navios:kraken",["navios:olho_do_kraken",1,1,100]],["navios:kraken",["minecraft:heart_of_the_sea",1,1,100]],["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_ignar:ignar",["zz_ignar:"+x,1,1,.25]]),["zz_ignar:ignar",["zz_ignar:lamina_inacabada",1,1,.47]],["zz_abismo:warden",["zz_abismo:placa",2,4,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_abismo:warden",["zz_abismo:"+x,1,1,.25]]),["zz_abismo:warden",["zz_abismo:garganta",1,1,.47]]];
 /* Nome que o jogo repete em itens diferentes */
 const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistro (ponta)","graveyard:middle_bone_staff":"Fragmento de cajado de osso sinistro (meio)","graveyard:lower_bone_staff":"Fragmento de cajado de osso sinistro (cabo)"};
 
@@ -342,7 +356,7 @@ const ICM={
 "explorar-11":"minecraft:clock","explorar-14":"minecraft:skeleton_skull","explorar-18":"minecraft:diamond_sword","explorar-19":"minecraft:shield","explorar-20":"minecraft:compass","explorar-21":"minecraft:soul_lantern","explorar-22":"minecraft:oak_sign","explorar-23":"minecraft:name_tag",
 "explorar-25":"minecraft:creeper_head","explorar-26":"minecraft:gold_nugget","explorar-27":"minecraft:note_block","explorar-28":"minecraft:recovery_compass",
 "perigo-0":"minecraft:compass","perigo-1":"minecraft:zombie_head","perigo-2":"c:alexsmobs:crocodile","perigo-3":"c:alexsmobs:skreecher","perigo-4":"c:takesapillage:legioner","perigo-5":"c:mutantmonsters:mutant_zombie","perigo-6":"c:graveyard:ghoul","perigo-8":"minecraft:end_stone","perigo-9":"minecraft:spawner",
-"chefes-27":"minecraft:experience_bottle","chefes-29":"zz_abismo:chave","chefes-30":"zz_abismo:lacre","chefes-31":"c:zz_abismo:warden","chefes-32":"zz_abismo:peitoral","chefes-33":"zz_abismo:ressonita","chefes-34":"zz_abismo:lamina_estilhacada","chefes-35":"c:zz_abismo:mercador","chefes-36":"zz_abismo:ovo_grimpo","chefes-37":"c:zz_abismo:farejador","chefes-28":"minecraft:netherite_sword","chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
+"chefes-27":"minecraft:experience_bottle","chefes-29":"zz_abismo:chave","chefes-30":"zz_abismo:lacre","chefes-31":"c:zz_abismo:warden","chefes-32":"zz_abismo:peitoral","chefes-33":"zz_abismo:ressonita","chefes-34":"zz_abismo:lamina_estilhacada","chefes-35":"c:zz_abismo:mercador","chefes-36":"zz_abismo:ovo_grimpo","chefes-37":"c:zz_abismo:farejador","chefes-38":"c:zz_ignar:ignar","chefes-39":"zz_ignar:peitoral","chefes-40":"zz_ignar:ultima_brasa","chefes-28":"minecraft:netherite_sword","chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
 "chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle","chefes-21":"minecraft:mossy_cobblestone","chefes-22":"c:zz_selva:guarda","chefes-23":"c:zz_selva:macaco","chefes-24":"c:zz_selva:rei","chefes-25":"zz_selva:punho_rei","chefes-26":"c:zz_selva:gorila",
 "combate-0":"minecraft:iron_sword","combate-1":"rogues:iron_dagger","combate-2":"minecraft:feather","combate-3":"minecraft:netherite_sword","classes-5":"wizards:staff_fire","classes-6":"paladins:crusader_armor_chest","classes-9":"minecraft:bell",
 "runas-5":"runes:fire_stone","arvore-0":"minecraft:experience_bottle","arvore-1":"minecraft:writable_book","arvore-2":"minecraft:ladder","arvore-3":"minecraft:gold_ingot","arvore-5":"minecraft:diamond_sword","arvore-7":"minecraft:paper","arvore-8":"minecraft:book",
@@ -353,7 +367,7 @@ const ICM={
 
 /* Item (ou c:criatura) que representa o mod nas listas. Sem linha aqui, vale o primeiro item do mod. */
 const ICMOD={"adventurez":"c:adventurez:blackstone_golem","alexsmobs":"alexsmobs:animal_dictionary","graveyard":"c:graveyard:lich","naturalist":"c:naturalist:bear","friendsandfoes":"c:friendsandfoes:wildfire","mutantmonsters":"c:mutantmonsters:mutant_zombie",
-"takesapillage":"c:takesapillage:legioner","variantsandventures":"c:variantsandventures:gelid","fishofthieves":"c:fishofthieves:splashtail","zz_montanha":"c:zz_montanha:roc","zz_abismo":"c:zz_abismo:warden","navios":"navios:galeao","baseado":"baseado:baseado","cadeira":"cadeira:cadeira_de_praia_red","farmersdelight":"farmersdelight:cooking_pot",
+"takesapillage":"c:takesapillage:legioner","variantsandventures":"c:variantsandventures:gelid","fishofthieves":"c:fishofthieves:splashtail","zz_montanha":"c:zz_montanha:roc","zz_abismo":"c:zz_abismo:warden","zz_ignar":"c:zz_ignar:ignar","navios":"navios:galeao","baseado":"baseado:baseado","cadeira":"cadeira:cadeira_de_praia_red","farmersdelight":"farmersdelight:cooking_pot",
 "travelersbackpack":"travelersbackpack:standard","waystones":"waystones:andesite_waystone","advancednetherite":"advancednetherite:netherite_diamond_chestplate","armory_rpgs":"armory_rpgs:destroyer_armor_chest","arsenal":"arsenal:unique_claymore_1","wizards":"wizards:staff_arcane","paladins":"paladins:paladin_armor_chest","rogues":"rogues:iron_dagger","archers":"archers:archer_armor_head"};
 
 /* Comparador de armaduras: [nome do conjunto, classe, efeitos]. Efeito: [quando vale, o que faz]. Número, proteção e durabilidade
@@ -363,6 +377,7 @@ const ARMADURAS={
 "minecraft:copper":["Cobre","",[]],"minecraft:golden":["Ouro","",[["Qualquer peça","piglins não atacam você."]]],"minecraft:chainmail":["Malha de ferro","",[]],
 "minecraft:iron":["Ferro","",[]],"minecraft:diamond":["Diamante","",[]],"minecraft:netherite":["Netherite","",[]],
 "zz_abismo:warden":["Warden","",[["Conjunto","o dano que você toma de inimigo carrega a Espada do Warden."],["No santuário do Abismo","faz metade do barulho."]]],
+"zz_ignar:forjador":["Forjador","",[["Duas peças","fogo e lava não machucam."],["Conjunto","a Casca de Pedra tira metade do próximo golpe e volta em 15 segundos."],["Cada peça","3% de dano corpo a corpo."]]],
 "minecraft:turtle_helmet":["Casco de tartaruga","",[["Vestindo","10 segundos a mais de fôlego debaixo d'água."]]],
 "minecraft:elytra":["Elytra","",[["Vestindo","planam: pule do alto e aperte pular de novo."]]],
 "advancednetherite:netherite_iron":["Netherite-Ferro","",[["Qualquer peça","phantoms não atacam você."]]],

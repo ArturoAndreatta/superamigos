@@ -9,12 +9,12 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const raiz=document.documentElement,main=$("#conteudo"),calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const fmt=n=>Number(n).toLocaleString("pt-BR");
+const NUM=new Intl.NumberFormat("pt-BR"),fmt=n=>NUM.format(Number(n));
 const ROMANO=["","I","II","III","IV","V","VI","VII","VIII","IX","X"];
 /* WIKI_OFF: a wiki num arquivo só (tools/make_wiki_offline.py), com os dados embutidos e a rota no # (#/wiki/item/ns/id) */
 /* RAIZ: onde o site mora. No GitHub Pages é /superamigos/; sai do endereço do próprio wiki.js (RAIZ/wiki/wiki.js) */
 const OFF=!!window.WIKI_OFF,RAIZ=OFF?"":new URL("..",document.currentScript.src).pathname,
- V=OFF?"":new URL(document.currentScript.src).search; /* ?v=... posto pelo make_web.py: página, dados e desenhos sempre da mesma versão */
+ V=f=>window.WIKI_V&&WIKI_V[f]?"?v="+WIKI_V[f]:""; /* WIKI_V: resumo do conteúdo de cada arquivo, posto pelo make_web.py. Página, dados e desenhos sempre da mesma versão */
 const BASE=OFF?"#/wiki/":RAIZ+"wiki/",SITE=OFF?"https://arturoandreatta.github.io/superamigos/":RAIZ;
 const rel=c=>!OFF&&RAIZ!=="/"&&c.startsWith(RAIZ)?"/"+c.slice(RAIZ.length):c;
 const onde=()=>{if(!OFF)return[rel(location.pathname),location.search];const h=location.hash.startsWith("#/wiki")?location.hash.slice(1):"/wiki/",k=h.indexOf("?");return k<0?[h,""]:[h.slice(0,k),h.slice(k)]};
@@ -40,7 +40,7 @@ const ic=(id,z=32)=>{if(id&&id.startsWith("c:"))return icC(id.slice(2),z);if(id&
 const icC=(id,z=32)=>{const b=BX.get(id);if(b!==undefined)return`<i class="ic bicho" data-i="c:${esc(id)}" style="--z:${z}px;--x:${b%20};--y:${Math.floor(b/20)}" aria-hidden="true"></i>`;
  const k=X.ovos.indexOf(id);if(k<0){const n=nomeC(id);return`<i class="ic letra" data-i="c:${esc(id)}" style="--z:${z}px;--h:${[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%360}" aria-hidden="true">${esc(n.charAt(0))}</i>`}return`<i class="ic ovo" data-i="c:${esc(id)}" style="--z:${z}px;--x:${k%24};--y:${Math.floor(k/24)}" aria-hidden="true"></i>`};
 /* retrato grande (512 px), pra onde o bicho aparece com mais de 100 px. Sem arquivo, cai no desenho pequeno */
-const foto=(id,z)=>{const u=OFF?(WIKI_OFF.r||{})[id]:BX.has(id)&&BASE+"bichos/"+id.replace(":","__")+".webp"+V;return u?`<img class="foto" src="${u}" style="--z:${z}px" width="${z}" height="${z}" alt="" decoding="async">`:icC(id,z)};
+const foto=(id,z)=>{const u=OFF?(WIKI_OFF.r||{})[id]:BX.has(id)&&BASE+"bichos/"+id.replace(":","__")+".webp"+V("bichos");return u?`<img class="foto" src="${u}" style="--z:${z}px" width="${z}" height="${z}" alt="" decoding="async">`:icC(id,z)};
 const listaTag=t=>D.tags[t.slice(1)]||(X.tags[t.slice(1)]||{}).l||[];
 const nomeC=id=>NOMES[id]||(X.criaturas[id]&&X.criaturas[id].n)||bonito(id);
 const nomeE=id=>NOMES_E[id]||(X.estruturas[id]&&X.estruturas[id].n)||bonito(id);
@@ -66,7 +66,7 @@ const PREF={c:"criatura",e:"estrutura",b:"bioma",n:"encanto",m:"mecanica",cat:"c
 function ref(s){const m=s.match(/^(c|e|b|n|m|cat):(.+)$/);return m?[PREF[m[1]],m[2]]:["item",s]}
 const texto=t=>String(t).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(x,id,l)=>{const[tp,i]=ref(id);return chip(tp,i,l)});
 const puro=t=>String(t).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(x,id,l)=>{if(l)return l;const[tp,i]=ref(id);return tp==="item"?nomeItem(i):tp==="criatura"?nomeC(i):tp==="mecanica"?(MEC[i]||{}).t||i:bonito(i)}).replace(/<[^>]+>/g,"");
-const SV={balanca:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/>',mais:'<path d="M12 5v14M5 12h14"/>',certo:'<path d="M5 12.5l4.5 4.5L19 7"/>',xis:'<path d="M7 7l10 10M17 7L7 17"/>',lupa:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',lua:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',casa:'<path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/>',folha:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',como:'<path d="M6 3.5l12 8.2-5.4 1.1 3 5.7-2.6 1.4-3-5.8-4 3.8z"/>',cuida:'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.4M12 17v.1"/>',dado:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/>',baixo:'<path d="M6 9l6 6 6-6"/>',fora:'<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>'};
+const SV={para:'<path d="M9 5.5v13M15 5.5v13"/>',toca:'<path d="M8 5l11 7-11 7z"/>',menos:'<path d="M5 12h14"/>',amplia:'<path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/>',balanca:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/>',mais:'<path d="M12 5v14M5 12h14"/>',certo:'<path d="M5 12.5l4.5 4.5L19 7"/>',xis:'<path d="M7 7l10 10M17 7L7 17"/>',lupa:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',lua:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',casa:'<path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/>',folha:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',como:'<path d="M6 3.5l12 8.2-5.4 1.1 3 5.7-2.6 1.4-3-5.8-4 3.8z"/>',cuida:'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.4M12 17v.1"/>',dado:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/>',baixo:'<path d="M6 9l6 6 6-6"/>',fora:'<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>'};
 const sv=n=>`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${SV[n]}</svg>`;
 const guarda={le:(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch{return p}},poe:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const NOMES_EN=guarda.le("nomes","pt")==="en",PT_DE={},PT_JOGO={};  /* botão PT/EN: ver nomesDoPack */
@@ -126,6 +126,8 @@ function reverso(){if(REV)return REV;REV={cai:{},bau:{},posto:{},outros:{},solta
 const entradas=r=>[...(r.g||[]).flat(),...(r.i||[]),r.c,r.tool].filter(x=>x!=null);
 
 /* ---------------------------------------------------------------- busca */
+/* o índice da busca só é montado depois da primeira página, ou na hora se a pessoa buscar antes */
+const indice=()=>{if(!IDX.length)montaIndice();return IDX};
 function montaIndice(){
  const add=(t,id,n,e,extra,peso)=>IDX.push({t,id,n,e:e||"",a:norm(n),b:norm(e||""),x:norm((extra||"")+" "+(PT_DE[n]||"")),p:peso});
  const vistos=new Set();
@@ -154,7 +156,7 @@ function perto(a,b,max){if(Math.abs(a.length-b.length)>max)return false;let ant2
 const palavras=s=>s.split(/[^a-z0-9]+/).filter(Boolean);
 function busca(q,lim=12){
  q=norm(q).trim();if(!q)return[];const ts=palavras(q);if(!ts.length)return[];const out=[];
- for(const o of IDX){
+ for(const o of indice()){
   o.w||(o.w=[palavras(o.a),palavras(o.b),palavras(o.x)]);let tot=0,ok=true;
   for(const t of ts){let m=0;
    for(const[k,ws]of o.w.entries()){const f=k===2?.35:k===1?.85:1;
@@ -428,7 +430,7 @@ function pCriatura(id){
  if(c.s&&c.s.length)corpo+=secao("Em estruturas",`<p class="nota-r">Aparece dentro dessas estruturas, já na hora em que elas são geradas ou num spawner.</p>${grade(c.s.map(s=>`<a class="linha" href="${url.estrutura(s)}">${sv("casa")}<span>${esc(nomeE(s))}</span></a>`),18)}`);
  if(!bs.length&&!(c.s||[]).length&&!chefe)corpo+=secao("Onde nasce",`<p>Não nasce sozinho em nenhum bioma.${CRI[id]?" Como ele aparece está explicado lá em cima.":""}</p>`);
  if(ns==="minecraft")corpo+=`<p class="externo"><a href="https://minecraft.wiki/w/${encodeURIComponent(c.e.replace(/ /g,"_"))}" target="_blank" rel="noopener">Ver ${esc(c.e)} na Minecraft Wiki ${sv("fora")}</a></p>`;
- return cabeca(n,c.e,[[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[null,n]].filter(Boolean),icC(id,72))+`<div class="artigo">${infobox(n,`<span class="retrato">${foto(id,200)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[url.mod(ns),modDe(ns)]])}
+ return cabeca(n,c.e,[[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[null,n]].filter(Boolean),icC(id,72))+`<div class="artigo${BX.has(id)?" com3d":""}">${infobox(n,BX.has(id)?`<figure class="retrato m3" data-m3="${esc(id)}">${foto(id,200)}</figure>`:`<span class="retrato">${foto(id,200)}</span>`,linhas)}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("criaturas"),"Criaturas"],chefe?[url.cat("chefes"),"Chefes"]:null,[url.mod(ns),modDe(ns)]])}
 
 function pEstrutura(id){
  const e=X.estruturas[id];if(!e)return pNada();const ns=id.split(":")[0],n=nomeE(id);
@@ -684,7 +686,7 @@ function rota(caminho=onde()[0],pergunta=onde()[1]){
   else if(tipo==="villager"){h=pVila(r[0]);t=Object.keys(TRAB).find(n=>slug(n)===r[0])||t}
   else if(AJUDA_P[tipo]){h=AJUDA_P[tipo][1]();t=AJUDA_P[tipo][0]}
   else if(tipo==="busca"){h=pBusca(q.get("q")||"");t="Busca"}
-  else if(tipo==="aleatoria"){const o=IDX.filter(x=>x.p>=2)[Math.floor(Math.random()*IDX.length)%IDX.filter(x=>x.p>=2).length];history.replaceState(null,"",hrefDe(o));return rota(hrefDe(o),"")}
+  else if(tipo==="aleatoria"){const l=indice().filter(x=>x.p>=2),o=l[Math.floor(Math.random()*l.length)];history.replaceState(null,"",hrefDe(o));return rota(hrefDe(o),"")}
   else h=pNada();
  }catch(e){console.error(e);h=pNada()}
  document.title=t===("Wiki de Netheria")?t:t+" · Wiki de Netheria";
@@ -758,6 +760,7 @@ function ligaPagina(){
  for(const f of $$("form.busca",main))ligaBusca(f);
  const fi=$("#filtro");if(fi){const cards=$$("#cards .card"),conta=$("#conta");const f=()=>{const q=palavras(norm(fi.value));let n=0;for(const c of cards){const ok=q.every(t=>c.dataset.f.includes(t));c.hidden=!ok;if(ok)n++}conta.textContent=q.length?`${n} de ${cards.length}`:""};fi.addEventListener("input",f)}
  ligaArmaduras();ligaQualidades();ligaBatalhas();ligaAltares();ligaCopia();ligaLoja();
+ for(const f of $$("[data-m3]",main)){const id=f.dataset.m3;mob3d(f,OFF?WIKI_OFF.m[id]:BASE+"3d/"+id.replace(":","__")+".bin"+V("3d"),nomeC(id),calmo,sv)}
  clearInterval(giro);let k=0;giro=setInterval(()=>{k++;for(const s of $$(".slot[data-v]",main)){if(s.matches(":hover,:focus-visible"))continue;const v=JSON.parse(s.dataset.v),id=v[k%v.length],q=$(".qt",s);s.href=url.item(id);s.dataset.dica=id;s.innerHTML=ic(id,s.classList.contains("grande")?44:34)+(q?q.outerHTML:"")}},1400);
  for(const d of $$("details.bau",main)){const s=$("summary",d);s.addEventListener("click",e=>{if(calmo)return;e.preventDefault();if(d.open){d.classList.add("fechando");setTimeout(()=>{d.open=false;d.classList.remove("fechando")},180)}else{d.open=true}})}}
 
@@ -791,7 +794,7 @@ function junta(k){
  const nao=new Set(W.nao);for(const i of nao)delete X.itensExtra[i];for(const l in X.baus)X.baus[l]=X.baus[l].filter(d=>!nao.has(d[0]));for(const c of Object.values(X.criaturas))if(c.dr)c.dr=c.dr.filter(d=>!nao.has(d[0]));for(const e of Object.values(X.encantos))e.it=e.it.filter(i=>!nao.has(i));
  for(const t in W.tags)D.tags[t]=W.tags[t];D.recipes=D.recipes.concat(W.rec,NA_MAO,W.us.rec);
  for(const[c,d]of CAI)if(X.criaturas[c])(X.criaturas[c].dr||=[]).push(d);
- X.mods.zz_montanha="Montanha da Tormenta";X.mods.zz_selva="Selva do Rei";X.mods.zz_abismo="Abismo";X.mods.navios="Navios";X.mods.boteco="Boteco";
+ X.mods.zz_montanha="Montanha da Tormenta";X.mods.zz_selva="Selva do Rei";X.mods.zz_abismo="Abismo";X.mods.zz_ignar="Ignar";X.mods.navios="Navios";X.mods.boteco="Boteco";
  for(const[i,n]of[...Object.entries(APELIDO),...Object.entries(W.nomes).map(([i,v])=>[i,v[0]])])if(D.names[i]||i in APELIDO)D.names[i]=n;
  nomesDoPack()}
 
@@ -810,9 +813,9 @@ function nomesDoPack(){
 /* ---------------------------------------------------------------- começo */
 (async()=>{
  try{
-  const pega=u=>fetch(u+V).then(r=>{if(!r.ok)throw r.status;return r.json()});
-  const[d,x,w,k,u,cl]=OFF?[WIKI_OFF.d,WIKI_OFF.x,WIKI_OFF.w,WIKI_OFF.k,WIKI_OFF.u,WIKI_OFF.c]:await Promise.all([pega(RAIZ+"data.json"),pega(BASE+"dados.json"),pega(BASE+"itens.json"),pega(BASE+"icones.json"),pega(BASE+"usos.json"),pega(BASE+"classes.json")]);
-  D=d;X=x;W=w;W.us=u;CL=cl;D.en=D.en||{};junta(k);montaMecanicas();montaCategorias();montaIndice();ligaBusca($("#busca-topo"));
+  const pega=(p,f)=>fetch(p+f+V(f)).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  const[d,x,w,k,u,cl]=OFF?[WIKI_OFF.d,WIKI_OFF.x,WIKI_OFF.w,WIKI_OFF.k,WIKI_OFF.u,WIKI_OFF.c]:await Promise.all([pega(RAIZ,"data.json"),pega(BASE,"dados.json"),pega(BASE,"itens.json"),pega(BASE,"icones.json"),pega(BASE,"usos.json"),pega(BASE,"classes.json")]);
+  D=d;X=x;W=w;W.us=u;CL=cl;D.en=D.en||{};junta(k);montaMecanicas();montaCategorias();ligaBusca($("#busca-topo"));
   const r=new URLSearchParams(onde()[1]).get("q");if(onde()[0].startsWith("/wiki/busca")&&r)$("#q-topo").value="";
-  mostra()}
+  mostra();window.chrome?.webview?.postMessage("pronta");(window.requestIdleCallback||setTimeout)(()=>indice())} /* dentro do jogo: já dá pra mostrar (docs/71) */
  catch(e){console.error(e);main.innerHTML=`<div class="nada-pag"><h1>Não deu pra abrir a wiki</h1><p>Confere a internet e recarrega a página.</p></div>`}})();

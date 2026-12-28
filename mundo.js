@@ -6,7 +6,7 @@ const Mundo=(()=>{
  const POS=/*pos*/{"mundo":[-57,43,43],"explorar":[-30,31,42],"perigo":[-2,27,44],"chefes":[28,28,42],"combate":[56,28,41],"classes":[57,43,13],"runas":[31,28,13],"arvore":[3,40,12],"encantar":[-26,28,13],"coletar":[-57,31,7],"pesca":[-53,22,-23],"cozinha":[-24,27,-17],"bichos":[4,26,-20],"casa":[32,30,-18],"mochila":[58,30,-18],"tela":[50,42,-47],"som":[22,30,-47],"inventario":[-7,29,-47],"teclas":[-37,27,-48]}/*fim*/,CAM={l:{a:48,i:.27,d:122,fov:46},p:{a:60,i:.38,d:150,fov:57}},ASP=3840/1746;
  const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
  let cx=document.getElementById("vale"),W=0,H=0,onde="mapa",noite=false,pronto=false,vis=true,anda=0,meio=true,atual=null,aoQuadro=null,vez=0;
- const emPe=()=>W/Math.max(1,H)<.9,foto=(id,n=noite)=>`fotos/${id}-${emPe()?"p":"l"}-${n?"noite":"dia"}.webp`;
+ const emPe=()=>W/Math.max(1,H)<.9,foto=(id,n=noite)=>`fotos/${id}-${emPe()?"p":"l"}-${n?"noite":"dia"}.webp?v=3c3605d3dd`;
  const endereco=f=>window.FOTOS?FOTOS[f]||FOTOS[f.replace("-p-","-l-")]:f;
  /* a foto cobre a tela; s é onde o assunto está nela, e alvo é onde ele deve cair na tela (à direita do texto, ou no meio) */
  function encaixa(im){const id=im.dataset.id,mp=id==="mapa",r=im.naturalWidth/im.naturalHeight||ASP,w=Math.max(W,H*r),h=w/r,s=mp||r<1.5?.5:.65,folga=W-w;
