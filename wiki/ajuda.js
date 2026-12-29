@@ -41,6 +41,9 @@ function pClasse(c){
  corpo+=secao("Árvore de habilidades",`<p>Na tecla K. O primeiro ponto abre a classe, e em cada andar você pega o bônus, uma passiva, um feitiço melhorado e uma melhoria dele. São 13 pontos no total.</p><ul class="arv"><li class="so-t">Pra abrir a classe</li>${noArv(a.r)}<li class="so-t">Bônus de cada andar</li>${noArv(a.b)}</ul>`+a.t.map((t,i)=>`<h3>Andar ${i+1}</h3><ul class="arv"><li class="so-t">Passiva: escolha uma</li>${t.p.map(noArv).join("")}</ul><div class="arv-2">${t.s.map(s=>`<ul class="arv"><li class="so-t">Pra quem usa ${esc(s.b)}</li>${noArv(s.r)}<li class="so-t">Depois, uma das duas</li>${s.m.map(noArv).join("")}</ul>`).join("")}</div>`).join("")+`<div class="chips">${chip("mecanica","arvore-0")}${chip("mecanica","arvore-2")}${chip("cat","armasarv")}</div>`,"arvore");
  const viz=x=>x&&[urlClasse(x),SKN[x]];corpo+=vizinhas(viz(ids[n-1]),viz(ids[n+1]));
  return cabeca(SKN[c],"",[[url.cat("classes"),"Classes"],[null,SKN[c]]],ic(L.l,56))+`<div class="artigo">${infobox(SKN[c],`<span class="grande">${ic(L.l,64)}</span>`,[["Luta",JEITO[k[3]]],["Usa",temItem(k[1])?chip("item",k[1],k[2]):esc(k[2])],["Livro",chip("item",L.l)],["Gasta",g?chip("item",g):"Nada"],["De onde vem",nova?"Feita pro pack":esc(modDe(L.l.split(":")[0]))]])}<div class="corpo">${corpo}</div></div>`+rodapeCats([[url.cat("classes"),"Classes"],[url.cat("cap-classes"),"Classes e magia"],[url.cat("cap-arvore"),"Árvore de habilidades"]])}
+/* a árvore de uma ferramenta inteira, de baixo pra cima */
+const cartaoFer=t=>{const N=t.nos,par=(a,q)=>`<div class="arv-2">${[1,2].map(i=>`<ul class="arv"><li class="so-t">${q}</li>${noArv(N[a+i])}<li class="so-t">Depois, uma das duas</li>${noArv(N[a+i+"x"])}${noArv(N[a+i+"y"])}</ul>`).join("")}</div>`;
+ return`<article class="g-card"><div class="g-topo">${ic(t.i,44)}<span><b>${esc(t.n)}</b><small>${esc(t.f[0].toUpperCase()+t.f.slice(1))}</small></span></div><p>${esc(t.d)}</p><p><b>Como sobe:</b> ${esc(t.g)}</p><ul class="arv"><li class="so-t">Pra começar</li>${noArv(N.raiz)}${noArv({...N.poder1,n:N.poder1.n.replace(/ I$/,"")+", 3 vezes"})}${[1,2,3].map(i=>`<li class="so-t">Bônus ${i}: escolha um</li>${noArv(N["p"+i+"a"])}${noArv(N["p"+i+"b"])}`).join("")}</ul>${par("a","Primeira habilidade")}${par("b","Segunda habilidade")}<ul class="arv"><li class="so-t">No topo</li>${noArv(N.mestre)}</ul></article>`};
 /* de quem é o livro ou a arma: pra página do item levar até a classe */
 const classeDoLivro=id=>Object.keys(CL.classes).find(c=>CL.classes[c].l===id);
 const secLivro=id=>{const c=classeDoLivro(id);return c?secao("Habilidades",`<div class="habs">${habs(c).map(h=>`<article class="hab">${ic(icHab(h),40)}<div><b>${esc(h.n)}</b><small>Nível ${NIVEL[h.v]}${h.r?`, recarga de ${seg(h.r)}`:""}</small></div></article>`).join("")}</div><div class="chips"><a class="chip" href="${urlClasse(c)}">${ic(id,22)}Tudo sobre ${esc(SKN[c])}</a></div>`,"habilidades"):""};
@@ -97,6 +100,9 @@ Object.assign(GUIAS,{
  armasarv:()=>({ic:"minecraft:diamond_sword",t:"Árvore das armas",sub:"A segunda árvore da tecla K: vale pra qualquer classe, com pontos só dela.",ph:"Nome da arma ou da melhoria",cl:"g-largo",
   como:[["Pontos separados","Ela enche junto com a árvore das classes, matando mobs, mas os pontos são só dela."],["Seis pontos","Cada arma leva 2: a especialização e uma das melhorias. Dá pra completar <strong>3 armas</strong>."],["Só com ela na mão","O bônus vale enquanto você segura aquele tipo de arma. Sem depender da classe."]],
   filtros:[],itens:()=>D.skills.weapons.map(w=>({id:w.r.n,n:w.r.n,abas:[],f:{},x:[w.b,w.be,w.r.n,w.r.e,...w.m.flatMap(m=>[m.n,m.e,m.d])].join(" "),h:()=>`<article class="g-card">${`<ul class="arv">${noArv(w.r)}<li class="so-t">Depois, ${w.m.length>1?"uma das duas":"a melhoria"}${w.b?`, pro golpe ${esc(w.b)}`:""}</li>${w.m.map(noArv).join("")}</ul>`}</article>`}))}),
+ ferramentasarv:()=>({ic:"minecraft:diamond_pickaxe",t:"Árvore das ferramentas",sub:"Picareta, machado, pá e enxada: cada uma com nível, 12 pontos e duas habilidades. Servem pra trabalhar e não mudam nada na luta.",ph:"Ferramenta, habilidade ou o que você quer fazer",cl:"g-largo",
+  como:[["Sobe trabalhando",`Cada uma ganha XP no serviço dela, e cada nível dá 1 ponto. ${chip("mecanica","arvore-11","Quanto cada coisa dá")}`],["Uma de cada par","São 12 pontos, e enchem <strong>um lado</strong> de cada escolha. Pegou uma, a outra trava."],["Duas habilidades",`Com a ferramenta na mão, <kbd>V</kbd> usa a primeira e <kbd>Shift</kbd> + <kbd>V</kbd> a segunda. ${chip("mecanica","arvore-12","Como usar")}`]],
+  filtros:[],itens:()=>(D.skills.tools||[]).map(t=>({id:t.id,n:t.n,abas:[],f:{},x:[t.n,t.f,t.d,...Object.values(t.nos).flatMap(n=>[n.n,n.d])].join(" "),h:()=>cartaoFer(t)}))}),
  efeitos:()=>({ic:"minecraft:potion",t:"Efeitos",sub:"O que faz cada efeito que aparece no canto do inventário, e o que dá ele.",ph:"Nome do efeito ou o que ele faz",
   como:[["Ver os seus","Os efeitos ativos ficam à direita do inventário. Passe o mouse num deles e o jogo diz o que faz e quanto muda."],["Tirar um ruim",`${chip("item","minecraft:milk_bucket")} tira todos, bons e ruins. ${chip("item","farmersdelight:hot_cocoa")} tira <strong>um ruim</strong> só.`],["Ficar mais forte",`Efeito com número romano maior é mais forte. Muitos dos de classe <strong>acumulam</strong>.`]],
   abas:[["","Todos","minecraft:potion"],["mc","Minecraft normal","minecraft:grass_block"],["classe","Das classes","wizards:spell_book/fire"],["poder","De poder e relíquia","relics_rpgs:lesser_use_health"],["outro","Bichos, comida e outros","alexsmobs:animal_dictionary"]],
@@ -113,7 +119,7 @@ Object.assign(GUIAS,{
 });
 
 /* ---------------------------------------------------------------- teclas e comandos */
-const TECLAS_G=[["Lutar e se mexer",["R","Botão direito","2 a 9","Alt + número","G","X","W A D","Alt esquerdo","Tecla do lado do 1","Espaço"]],["Inventário e itens",["B","P","R / U","K","Shift"]],["Mapa",["M","Z","J","U","Y"]],["Tela e câmera",["C","F1","F5","F6","F7","=","-","H"]],["Shader e FPS",["I","F10","F9","Shift + F8","Alt + F8"]]];
+const TECLAS_G=[["Lutar e se mexer",["R","Botão direito","2 a 9","Alt + número","G","X","W A D","Alt esquerdo","Tecla do lado do 1","Espaço"]],["Inventário e itens",["B","P","R / U","K","V","Shift"]],["Mapa",["M","Z","J","U","Y"]],["Tela e câmera",["C","F1","F5","F6","F7","=","-","H"]],["Shader e FPS",["I","F10","F9","Shift + F8","Alt + F8"]]];
 const TECLAS_X=[["O","Mostra e esconde a lista de itens, com o inventário aberto"],["]","Configurações do mapa grande"]];
 /* [comando, o que faz, mecânica] : conferidos no código de cada mod. Só os que qualquer jogador usa */
 const COMANDOS=[
@@ -122,9 +128,10 @@ const COMANDOS=[
 ["/loja","Leva ao mercado: venda o que sobra, compre com esmeralda e beba na taverna. /loja sair traz de volta.","explorar-35"],
 ["/ferreiro","Leva ao ferreiro do mercado: derreta armadura, arma e ferramenta e receba parte do material. /loja sair traz de volta.","explorar-41"],
 ["/selaria","Leva à selaria do mercado: prove e compre skin, chapéu, roupa, olhos e rastro pra suas montarias. As 3 raras trocam junto com a vitrine da loja. /loja sair traz de volta.","explorar-42"],
-["/coroa","Abre a disputa pela coroa do server: dê seu lance, veja quem usa agora e escolha seu título.","explorar-44"],
+["/coroa","Abre a disputa pela coroa do server: dê seu lance, veja o que ela dá e desafie quem usa agora num Golpe de Estado.","explorar-44"],
 ["/terreno","Protege uma área sua no Overworld e outra no Nether, marcada numa vista por cima, e escolhe o que cada pessoa pode fazer nela.","explorar-45"],
 ["/banco","Abre seu cofre: deposite esmeraldas e saque quando quiser, em blocos ou em barras.","explorar-46"],
+["/impostometro","Mostra quantas esmeraldas você já gastou neste mês da loja e em quê. Só você vê.","explorar-59"],
 ["/afk opcoes","Troca o jeito de sair do AFK: outra tecla, um botão do mouse ou mexer o mouse.","explorar-29"],
 ["/arrumar","Liga e desliga, só pra você, os baús que se arrumam sozinhos ao fechar.","mochila-6"],
 ["/particulas","Abre a lista de efeitos que saem de você, com as cores.","explorar-31"],
@@ -134,15 +141,28 @@ const COMANDOS=[
 ["/gladiador","Chama quem está online pra lutar junto contra guerreiros controlados pelo jogo. Ainda em teste.","explorar-18"],
 ["/gladiador x1","Só você contra um guerreiro. Dá pra pôr o nível no fim: facil, medio ou dificil.","explorar-18"],
 ["/cassino","Leva você pro cassino. /cassino sair traz de volta.","explorar-24"],
+["/apostar","Põe o valor que você digitar, no jogo do cassino em que está sentado. Exemplo: /apostar 300.","explorar-24"],
 ["/blackjack","Vai pro cassino e já senta na mesa de blackjack.","explorar-24"],
 ["/creeper","Vai direto pro Creeper Crash.","explorar-25"],
 ["/truco","Vai direto pra mesa de truco. Lugar vazio vira bot.","explorar-26"],
 ["/roleta","Vai direto pra roleta.","explorar-32"],
 ["/dardos","Vai direto pro alvo de dardos.","explorar-34"],
 ["/bar","Vai pro bar do cassino e já senta. Sentado, abre o cardápio do Juarez, com a promoção do dia.","explorar-37"],
+["/bar rodada","No cassino, paga um chope pra todo mundo que está lá. Custa 2 esmeraldas por pessoa.","explorar-52"],
 ["/bar cardapio","No cassino, abre o cardápio do Juarez sem ir até o balcão. De pé e sem copo na mão, senta você no bar primeiro.","explorar-38"],
 ["/balada","Leva você pra balada, na calçada. /balada sair traz de volta.","explorar-47"],
 ["/balada volume","Muda o volume da música da balada, só pra você.","explorar-47"],
+["/fliperama","Leva você pro fliperama, com mini jogos valendo esmeralda. /fliperama sair traz de volta.","explorar-53"],
+["/fliperama frog","Vai pro fliperama e já entra na fila do Frog.","explorar-53"],
+["/fliperama spleef","Vai pro fliperama e já entra na fila do Spleef.","explorar-54"],
+["/fliperama corrida","Vai pro fliperama e já entra na fila da Corrida.","explorar-55"],
+["/fliperama parkour","Vai pro fliperama e já entra na fila do Parkour.","explorar-56"],
+["/fliperama quiz","Vai pro fliperama e já entra na fila do Quiz.","explorar-57"],
+["/fliperama tema","Na fila do Quiz, escolhe o tema das perguntas.","explorar-57"],
+["/fliperama kart","Vai pro fliperama e já entra na fila do Kart.","explorar-58"],
+["/fliperama sozinho corrida","Escolhe uma pista e corre sozinho, de graça, contra o relógio. Também vale com parkour.","explorar-55"],
+["/fliperama pista","Na fila da Corrida ou do Parkour, abre a escolha de pista.","explorar-55"],
+["/fliperama valendo <n>","Na fila de um jogo, muda quantas esmeraldas cada um paga pra entrar.","explorar-53"],
 ["/tell <nome> <mensagem>","Manda uma mensagem que só aquela pessoa vê.","explorar-22"],
 ["/r <mensagem>","Continua a última conversa privada, com quem você escreveu ou recebeu por último.","explorar-22"]];
 const filtraC=(ph)=>`<div class="g-barra"><input type="search" id="filtro" placeholder="${ph}" aria-label="${ph}" autocomplete="off"><span id="conta" role="status"></span></div>`;
@@ -230,8 +250,11 @@ const LJ_S=[
  <h3>Exemplo: Ana contra João</h3>${tabela(["O que aconteceu","Na frente","Lance"],[["Ana dá 700","Ana","700"],["João dá 720","João","720"],["Ana retira as 700 e dá 800","Ana","800"],["O tempo acaba","Ana leva","paga 800"]])}
  <p>As 720 do João voltam inteiras pra ele.</p>
  ${listaL(["Lance nos últimos 5 minutos estica o fim, pra dar tempo de responder.","Quem leva um Mending fica de fora do leilão seguinte.","Só vendendo, não dá pra juntar 800 entre um leilão e o outro. Explore, negocie com os amigos ou junte com alguém."])}<div class="chips">${chip("mecanica","encantar-2")}${chip("item","minecraft:emerald","Onde achar esmeralda")}</div>`],
-["lj-coroa","A coroa do server","minecraft:golden_helmet",()=>`<p>Uma pessoa usa a coroa por vez. Ela fica com uma corozinha flutuando em cima da cabeça, o nome dourado e uma estátua de ouro no mercado. É só enfeite: não muda nada na luta.</p>
+["lj-coroa","A coroa do server","minecraft:golden_helmet",()=>`<p>Uma pessoa usa a coroa por vez. Ela fica com uma corozinha flutuando em cima da cabeça, o nome dourado e uma estátua de ouro no mercado. Não dá força na luta.</p>
  ${listaL(["Digite <kbd>/coroa</kbd> ou clique na estátua, em cima do cofre.","Escolha o valor, a partir de 50, e clique em <b>Dar lance</b>. Você paga o valor que deu, na hora, igual ao leilão do Mending.","Passaram do seu lance? Pegue tudo de volta no botão <b>Retirar</b> e decida se cobre.","A cada 9h20 de jogo a disputa acaba. Quem está na frente leva a coroa, e a próxima disputa abre na hora.","Já tem a coroa? Dê um lance pra defender. Se ninguém der lance, o trono fica vago."],"ol")}
+ <p>O que a coroa dá:</p>
+ ${listaL(["Bebida de graça no Juarez, na taverna do mercado e na balada, um copo por vez.","Camarote da balada sem pulseira, com um convidado enquanto você estiver lá.","Uma rodada pra todos no Juarez, por conta da casa, a cada reinado.","Uma das três promoções da próxima semana da loja, à sua escolha.","Trombetas e tapete vermelho ao chegar no mercado, no cassino e na balada, e dois guardas no mercado."])}
+ <p><b>Golpe de Estado:</b> uma vez por reinado, qualquer um pode desafiar o rei na aba Reinado. Ele tem 1 minuto pra responder. Se aceitar, os dois lutam no coliseu. Se recusar, o chat conta que ele fugiu. Se perder, continua com a coroa, mas ela fica torta até o reinado acabar.</p>
  <p>Na mesma tela você escolhe o título, Rei, Rainha ou nenhum, e pode esconder a corozinha.</p>`],
 ["lj-duvidas","Perguntas","minecraft:writable_book",()=>LJ_P.map(([q,r])=>`<details class="bau lj-q"><summary><span>${q}</span>${sv("baixo")}</summary><div class="dentro"><div><p>${r}</p></div></div></details>`).join("")]];
 const secLoja=()=>`<div class="loja-g"><nav class="indice" aria-label="Nesta página">${LJ_S.map(([id,t,i])=>`<a href="#${id}" data-ir="${id}">${ic(i,22)}${t}</a>`).join("")}</nav>${LJ_S.map(([id,t,,f])=>secao(t,f(),id)).join("")}</div>`;

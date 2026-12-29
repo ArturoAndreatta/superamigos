@@ -1,18 +1,75 @@
 {
- "versao": "1.129.0",
- "data": "2026-12-28",
- "arquivo": "Distant-Horizons-Arturo-1.129.0.mrpack",
- "tamanho": 36065989,
- "mods": 258,
+ "versao": "1.131.0",
+ "data": "2026-12-29",
+ "arquivo": "Distant-Horizons-Arturo-1.131.0.mrpack",
+ "tamanho": 38323216,
+ "mods": 260,
  "mb": 654,
  "mudancas": [
-  "feat: a balada ganhou luz de verdade. Dentro ficou mais escuro, e cada neon, refletor e luminária joga a própria cor no chão e nas paredes",
-  "feat: na rua da balada, os postes, as vitrines e o letreiro iluminam a calçada e aparecem refletidos no asfalto",
-  "feat: a taverna da /loja abriu. A Vó Zilda, no andar de cima, mexe a panela, prova e serve nove bebidas, e você só paga ao pegar o copo no balcão",
-  "feat: dá pra sentar em qualquer sofá, cadeira e banqueta da /loja. Botão direito senta, agachar levanta",
-  "fix: o corrimão da /loja não tem mais vão entre os postes"
+  "feat: aposta livre no cassino. Acabou o máximo de 50: aposte quantas esmeraldas quiser. Só têm máximo cada número da roleta (100) e o Creeper Crash (500 por rodada)",
+  "feat: ficha de 100 no blackjack, no Creeper Crash e na roleta, e /apostar 300 põe o valor que você digitar em qualquer jogo",
+  "feat: prêmio grande que não cabe no inventário fica guardado e chega sozinho quando abrir espaço",
+  "fix: fragmento do altar do Golem de Pedra-negra ficou bem mais fácil no Piglin Bruto que nasce no mundo, 20 em cada 100, e subiu pra 2 em cada 100 nos que saem de spawner",
+  "feat: rodada pra todos no bar do cassino. Sente no balcão e pague um chope pra todo mundo por 2 esmeraldas por pessoa, no cardápio ou com /bar rodada",
+  "feat: a cada rodada o salão fica mais louco: os fregueses dançam em cima do balcão e das mesas, brigam, jogam copo, vomitam em tudo e enchem os crupiês, e o Juarez corre pra limpar e separar",
+  "fix: poça de chope no chão não aparece mais como um quadrado rosa",
+  "feat: fliperama. Digite /fliperama pra jogar mini jogos valendo esmeralda com a galera: cada um paga a entrada e quem ganha leva tudo",
+  "feat: Frog no fliperama. O chão de blocos coloridos vira neve e some, e o primeiro a pisar na lã vermelha ganha",
+  "feat: Spleef no fliperama. Quebre a neve embaixo dos outros e fique em pé por último",
+  "chore: status do server e página Batalhas agora ficam no projeto Netheria. Pra você, nada muda",
+  "feat: Corrida no fliperama, em 7 pistas: neon, bosque, Nether, End, neve, deserto e fundo do mar. Uma volta cheia de obstáculos, com amigos ou sozinho contra o relógio",
+  "feat: Parkour no fliperama, em 7 pistas: torre neon, árvore gigante, mar de lava, ilhas do End, caverna de cristal, nuvens e fábrica de doces. A primeira vez no fim de cada uma dá 10 esmeraldas",
+  "feat: na Corrida e no Parkour a fila escolhe a pista ou deixa no sorteio. Cada pista tem recorde próprio, e o melhor tempo da semana em cada uma ganha 5 esmeraldas",
+  "fix: torreta do Engenheiro desliga quando você fica a mais de 24 blocos dela, e liga sozinha quando você volta",
+  "fix: copo quebrando agora tem som de copo de verdade, gravado de um copo caindo no chão",
+  "fix: copo quebrando mais baixo de perto e sumindo aos poucos até 32 blocos, em vez de 64",
+  "fix: música da balada começa mais baixa, em 50%. Pra mudar do seu jeito, use /balada volume",
+  "fix: barcos aparecem no menu de montarias. Dá pra chamar, guardar e dar nome pra jangada, saveiro, galeão e navio roubado. Barco que já existe entra na lista de quem pegar o leme primeiro",
+  "feat: baús de Porto Caveira com loot próprio pra cada pessoa, uma vez só. Os piratas continuam voltando",
+  "fix: Laviatã, Endergrade e Tusklin aparecem no menu de montarias. O bicho é de quem pilotar primeiro, e o Laviatã chamado vem pra lava mais perto",
+  "feat: dançar na balada dá XP aos poucos, 4 por minuto, sozinho ou com alguém, com a barra de XP crescendo na tela",
+  "feat: beijo na balada dá 300 de XP com cada pessoa. Com a mesma pessoa, vale de novo depois de 20 minutos",
+  "fix: coisas de mods diferentes que tinham o mesmo nome agora têm nome próprio, no jogo e na wiki. São umas 90, como Gorila do Rei, Corvo do Cemitério, Taverna Grande, Poço Secreto e lança de caça. Só muda o nome, o que você já tem continua igual",
+  "feat: quem joga ganha XP a mais, até uns 2.000 por hora. Conta andar por lugar novo, matar monstro que nasceu no mundo, quebrar minério e abrir baú de estrutura",
+  "feat: trap de spawner dá até 1.500 de XP por hora com você jogando e até 500 parado, com torreta ou na mão. Parado é estar em /afk ou 5 minutos sem virar a câmera",
+  "feat: com todo mundo parado por perto, nasce metade dos bichos do spawner",
+  "feat: depois de 1 hora pescando no mesmo lugar, a pesca rende metade. Aparece um aviso, e andar uns 4 blocos resolve",
+  "feat: Quiz no fliperama. A pergunta aparece no telão, você corre pra cor da resposta certa e o chão das erradas some. São 329 perguntas de 11 temas, e a maior soma leva tudo",
+  "feat: Kart no fliperama, de 2 a 12 pessoas ou sozinho contra o relógio. Três voltas em 4 pistas: Cidade Neon, Vulcão do Nether, Serra Gelada e Orla do Sol. Tem caixa de item, e segurar o pulo na curva dá turbo",
+  "style: fliperama inteiro com mais de 400 blocos próprios: letreiro de lâmpadas, máquinas gigantes com tela animada, gabinetes, pinball, máquinas de pelúcia e carpete retrô",
+  "fix: a galera da balada desvia de você e não empurra mais quem está parado",
+  "fix: emote não para mais quando alguém esbarra em você, só quando você mesmo se mexe",
+  "feat: Mutante refeito. O dano do soco agora vem da sua vida máxima, cada soco cura um pouco e toda habilidade tem animação própria",
+  "feat: Gigante, a última habilidade do Mutante, no lugar do Frenesi. Ele cresce até 6,3 blocos por 12 segundos, com o dobro da vida de humano e soco que acerta em volta",
+  "feat: Mutante em forma humana também luta. O Arremesso vira um soco com o braço inchado, o Salto vira um pulo de uns 5 blocos sem dano de queda, e a vida volta depois de 5 segundos sem lutar",
+  "fix: a troca com piglin não dá mais fragmento do altar do Golem de Pedra-negra. O resto da troca continua igual, e o baú de bastião segue com 1 em cada 100",
+  "feat: impostômetro no mercado. Um painel pendurado na /loja conta quantas esmeraldas a galera gastou no mês, com os números girando na hora. Ninguém paga nada a mais, é só pra ver",
+  "feat: /impostometro mostra quanto você já pagou e em quê, e no fim do mês o chat anuncia o Contribuinte do Mês",
+  "feat: Ignar muito mais forte. São 2.600 de vida por pessoa na luta, golpes mais seguidos, e parte do dano dele atravessa qualquer armadura. Aguentar parado agora mata: desvie",
+  "feat: Ignar deixa um item só por vitória: uma peça de armadura ou a lâmina da Última Brasa, que vem em 1 de cada 3 e nunca falta por mais de duas seguidas",
+  "fix: o jogo podia cair no momento em que Ignar morria, e o server fechava junto",
+  "feat: picareta, machado, pá e enxada agora têm árvore própria. Abra o K e entre em Armas e Ferramentas: cada uma sobe de nível trabalhando e dá até 12 pontos. Na luta nada muda",
+  "feat: com a ferramenta na mão, V usa a primeira habilidade e Shift + V a segunda. A Britadeira abre parede de até 5x5, a Motosserra derruba até 8 árvores num golpe, o Lote Plano nivela um terreno de 10x10 e a Roça Nova deixa a roça pronta e plantada. São 16 no total, e você escolhe duas por ferramenta. Sem ferramenta na mão, V continua abrindo a pesca automática",
+  "feat: o Mestre, no topo de cada árvore, faz as habilidades recarregarem 25% mais rápido, e a ferramenta não quebra mais no trabalho",
+  "style: a aba das armas no K ficou com o jeito da aba das classes, com lista na esquerda, árvore no meio e habilidades na direita. Os números das armas não mudaram",
+  "feat: quem usa a coroa bebe de graça no Juarez, na taverna do mercado e na balada, um copo por vez",
+  "feat: a coroa abre o camarote da balada sem pulseira, com um convidado, e dá uma rodada pra todos por reinado",
+  "feat: quem usa a coroa escolhe uma das três promoções da próxima semana da loja, na aba Reinado do /coroa",
+  "feat: trombeta e tapete vermelho pra quem chega de coroa no mercado, no cassino e na balada, e dois guardas no mercado",
+  "feat: Golpe de Estado. Uma vez por reinado, desafie o rei no /coroa: se ele perder no coliseu, a coroa fica torta até o fim do reinado",
+  "fix: no K, as habilidades agora aparecem na direita em qualquer tamanho de tela. Antes, com a interface grande ou a janela pequena, esse painel sumia"
  ],
  "anteriores": [
+  {
+   "versao": "1.129.0",
+   "mudancas": [
+    "feat: a balada ganhou luz de verdade. Dentro ficou mais escuro, e cada neon, refletor e luminária joga a própria cor no chão e nas paredes",
+    "feat: na rua da balada, os postes, as vitrines e o letreiro iluminam a calçada e aparecem refletidos no asfalto",
+    "feat: a taverna da /loja abriu. A Vó Zilda, no andar de cima, mexe a panela, prova e serve nove bebidas, e você só paga ao pegar o copo no balcão",
+    "feat: dá pra sentar em qualquer sofá, cadeira e banqueta da /loja. Botão direito senta, agachar levanta",
+    "fix: o corrimão da /loja não tem mais vão entre os postes"
+   ]
+  },
   {
    "versao": "1.128.0",
    "mudancas": [
@@ -236,14 +293,6 @@
     "feat: armadura viva: gaste Ressonita pra mudar o visual de qualquer armadura, sem mexer nos números",
     "feat: Mercador do Abismo e o Grimpo, montaria que corre na parede",
     "fix: bichos da montanha e da selva voltam a brilhar com shader ligado"
-   ]
-  },
-  {
-   "versao": "1.86.1",
-   "mudancas": [
-    "fix: Ender Pearl e Bottle o' Enchanting custam bem mais na loja",
-    "fix: a lista de Vender da loja mostra 64 no ícone, porque o preço dela é de 64 itens",
-    "fix: Diamantes custam menos na loja"
    ]
   }
  ]

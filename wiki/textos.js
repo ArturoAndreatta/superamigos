@@ -9,7 +9,7 @@ const NOMES={
 "adventurez:brown_fungus":"Fungo Marrom","adventurez:red_fungus":"Fungo Vermelho","adventurez:crystal_beetle":"Besouro de Cristal",
 "adventurez:desert_rhino":"Rinoceronte do Deserto","adventurez:dragon":"Dragão","adventurez:dubious_pumpkin":"Abóbora Suspeita",
 "adventurez:ender_whale":"Baleia do End","adventurez:enderwarthog":"Javali do End","adventurez:iguana":"Iguana",
-"adventurez:mini_blackstone_golem":"Mini Golem de Pedra-negra","adventurez:necromancer":"Necromante","adventurez:nightmare":"Pesadelo",
+"adventurez:mini_blackstone_golem":"Mini Golem de Pedra-negra","adventurez:necromancer":"Necromante","adventurez:nightmare":"Corcel do Pesadelo","minecraft:guardian":"Guardian",
 "adventurez:orc":"Orc","adventurez:piglin_beast":"Fera Piglin","adventurez:shaman":"Xamã","adventurez:skeleton_vanguard":"Vanguarda Esquelética",
 "adventurez:soul_reaper":"Ceifador de Almas","adventurez:summoner":"Invocador","adventurez:terracotta_golem":"Golem de Terracota",
 "adventurez:the_eye":"O Olho","adventurez:void_shadow":"Sombra do Vazio","adventurez:void_shade":"Espectro do Vazio",
@@ -23,7 +23,20 @@ const NOMES={
 "naturalist:whale":"Baleia","naturalist:zebra":"Zebra","alexsmobs:centipede_head":"Centopeia das cavernas"
 };
 /* Não viram página: pedaço de outro bicho, coisa que não nasce ou que não é bicho. */
-const SEM_PAGINA=["naturalist:lizard_tail","alexsmobs:centipede_body","alexsmobs:centipede_tail","minecraft:player","minecraft:mannequin","minecraft:giant"];
+const SEM_PAGINA=["naturalist:lizard_tail","alexsmobs:centipede_body","alexsmobs:centipede_tail","minecraft:player","minecraft:mannequin","minecraft:giant","minecraft:armor_stand"];
+
+/* Mecânica que é o próprio bicho, item, bioma ou encantamento: não tem página separada. O texto dela aparece na página dele,
+   os links antigos caem lá e a busca mostra um resultado só. As das classes e a da loja entram sozinhas (moraEm, no wiki.js).
+   Mecânica nova com o mesmo assunto de uma página que já existe: pôr aqui. */
+const MORA={
+"chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-4":"c:alexsmobs:void_worm",
+"chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
+"chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-13":"c:minecraft:wither",
+"chefes-18":"c:zz_montanha:roc","chefes-24":"c:zz_selva:rei","chefes-31":"c:zz_abismo:warden","chefes-38":"c:zz_ignar:ignar",
+"perigo-3":"c:minecraft:warden","pesca-19":"c:navios:kraken","pesca-4":"c:fishofthieves:shoal","pesca-10":"b:fishofthieves:tropical_island",
+"cozinha-6":"farmersdelight:rich_soil","pesca-9":"fishofthieves:guardian_fruit","bichos-10":"naturalist:whistle","mochila-2":"travelersbackpack:hose",
+"encantar-7":"n:spell_power:magic_protection"
+};
 
 /* Chefes: [id, mecânica do Manual que explica como chamar ou enfrentar, vida quando conferida] */
 const CHEFES=[
@@ -36,7 +49,7 @@ const CHEFES=[
 ["zz_montanha:roc","chefes-18",900],
 ["zz_selva:rei","chefes-24",1200],
 ["zz_abismo:warden","chefes-31",2400],
-["zz_ignar:ignar","chefes-38",1200],
+["zz_ignar:ignar","chefes-38",2600],
 ["navios:kraken","pesca-19",900],["navios:capitao_pirata","pesca-18",300],["navios:megalodonte","pesca-20",260],
 ["mutantmonsters:mutant_zombie","perigo-5"],["mutantmonsters:mutant_skeleton","perigo-5"],["mutantmonsters:mutant_creeper","perigo-5"],["mutantmonsters:mutant_enderman","perigo-5"]
 ];
@@ -44,7 +57,7 @@ const CHEFES=[
 /* Texto de criatura que não tem livro dentro do jogo. Fonte: livro do AdventureZ (dentro do jar), wiki do Friends&Foes,
    página do The Graveyard pra 26.3, página do Variants&Ventures e o Manual. */
 const CRI={
-"navios:kraken":["Segura o barco com os tentáculos e bate no convés. Só aparece em oceano fundo, pra quem navega de Saveiro ou de Galeão, ou chamado com a [[navios:isca_do_kraken]].","Corte todos os tentáculos: ele fica tonto por 10 segundos e leva 50% a mais. Ver [[m:pesca-19]]."],
+"navios:kraken":["Segura o barco com os tentáculos e bate no convés. Só aparece em oceano fundo, pra quem navega de Saveiro ou de Galeão, ou chamado com a [[navios:isca_do_kraken]].","Corte todos os tentáculos: ele fica tonto por 10 segundos e leva 50% a mais."],
 "navios:tentaculo":["Parte do [[c:navios:kraken]]. Sai da água em volta do barco, bate no convés e pega gente.","Se ele estiver segurando alguém, bata nele até largar."],
 "navios:capitao_pirata":["Comanda o navio pirata. Avança com o sabre, atira de pistola e, vivo, deixa o porão trancado.","Ganha 100 de vida por pessoa a mais no seu barco. Ver [[m:pesca-18]]."],
 "navios:pirata":["Tripulação do navio pirata: uns lutam de sabre, outros atiram, e outros cuidam dos canhões. Os de Porto Caveira só atacam se alguém provocar: ver [[m:pesca-22]].","Empurrado pra fora do convés, ele nada e sobe de volta."],
@@ -80,7 +93,7 @@ const CRI={
 "zz_abismo:estilhaco":["Do Cânion dos Cristais. Atira de longe e, de perto, estoura depois de avisar. Às vezes deixa uma [[zz_abismo:ressonita]]."],
 "zz_abismo:bocarra":["Fica na beira do Lago Negro, puxa você com a língua e morde. Guarda a capela."],
 "zz_abismo:grimpo":["Montaria que corre na parede. Sai do [[zz_abismo:ovo_grimpo]]. Ver [[m:chefes-36]]."],
-"zz_ignar:ignar":["Fica ajoelhado e coberto de pedra na forja dele, no Nether. Acorda com o [[zz_ignar:coracao]]. Ver [[m:chefes-38]].","Quando ele crava a espada no chão, ela fica presa uns 4 segundos. Vencido, deixa sempre uma peça da [[m:chefes-39]]."],
+"zz_ignar:ignar":["Fica ajoelhado e coberto de pedra na forja dele, no Nether. Acorda com o [[zz_ignar:coracao]].","Quando ele crava a espada no chão, ela fica presa uns 4 segundos. Vencido, deixa uma peça da [[m:chefes-39]] ou a [[zz_ignar:lamina_inacabada]]."],
 "zz_selva:guarda":["Gorila de pedra e musgo que dorme nos [[m:chefes-22|santuários]] da [[m:chefes-21]]. Acorda quando alguém toca na joia apagada e pula em quem foge."],
 "zz_selva:macaco":["Anda em bando na copa da [[m:chefes-21]] e despenca em cima de quem passa. De noite vem mais. O [[c:zz_selva:rei|Rei Musgo]] também chama.","Deixa [[alexsmobs:banana]] de vez em quando."],
 "zz_selva:gorila":["O filhote aparece na arena quando o [[c:zz_selva:rei|Rei Musgo]] cai. Dome com [[alexsmobs:banana]] (1 chance em 4) e ele cresce até virar uma montaria de 9 blocos, com um pulo enorme.","Segue o dono desde filhote e bate em todo mob que mirar nele. Montado, corre com a tecla de correr e continua batendo em quem chega perto. Se morrer, fica caído no painel de montarias até você usar uma [[respawnable_pets:etheric_gem]]."],
@@ -143,7 +156,7 @@ const CRI={
 "mutantmonsters:mutant_skeleton":["Esqueleto gigante. Morre e se desmonta em 18 ossos: clique em cada um com o botão direito. Cada osso tem chance de virar item (crânio 35%, os outros 50%); o resto se desfaz. Os ossos fazem a [[mutantmonsters:mutant_skeleton_chestplate|armadura de esqueleto mutante]], e um conjunto completo pede uns 3 mutantes."],
 "mutantmonsters:mutant_creeper":["Creeper gigante."],
 "mutantmonsters:mutant_enderman":["Enderman gigante. Deixa a [[mutantmonsters:endersoul_hand]]."],
-"minecraft:wither":["A luta foi refeita: ele tem muito mais vida, que cresce com cada amigo na luta. Monte como sempre, com 4 [[minecraft:soul_sand|areias das almas]] e 3 crânios de Esqueleto-Wither. Solta caveira que persegue e chama esqueletos com nome e poder próprio.","Onde chamar e como vencer: [[m:chefes-13]]."],
+"minecraft:wither":["A luta foi refeita: ele tem muito mais vida, que cresce com cada amigo na luta. Monte como sempre, com 4 [[minecraft:soul_sand|areias das almas]] e 3 crânios de Esqueleto-Wither. Solta caveira que persegue e chama esqueletos com nome e poder próprio."],
 "minecraft:ender_dragon":["Mais vida, ataques novos e fases. Fica até 50% mais forte com o tempo."],
 "minecraft:camel_husk":["Camelo zumbi do deserto. Não nasce sozinho: às vezes o [[c:minecraft:husk|Husk]] já aparece montado nele."],
 "minecraft:creaking":["Nasce do [[minecraft:creaking_heart|coração de rangedor]] das árvores do Jardim Pálido, de noite. Bater nele não mata: só quebrando o coração."],
@@ -158,12 +171,12 @@ const PORTAIS=[
 ["comecar","Começando","minecraft:oak_sapling","O que muda em relação ao Minecraft normal.",["m:explorar-14","m:combate-3","m:mochila-0","m:mochila-4","m:explorar-8","m:perigo-0","m:arvore-0"]],
 ["combate","Combate","minecraft:iron_sword","Golpes, esquiva, qualidade dos itens e equipamento.",["cat:comparador","m:combate-0","m:combate-2","m:combate-3","m:combate-4","m:combate-5","cat:arm","cat:tool"]],
 ["exploracao","Exploração","explorerscompass:explorerscompass","Estruturas, bússolas, teleporte e mapa.",["m:explorar-7","m:explorar-8","m:explorar-9","m:explorar-16","cat:estruturas","cat:biomas"]],
-["magia","Magia e classes","wizards:spell_book/fire","Classes, feitiços, runas, árvore de habilidades e encantamento.",["cat:classes","cat:armasarv","m:classes-0","m:classes-1","m:runas-0","m:arvore-0","m:encantar-0","cat:encantos"]],
+["magia","Magia e classes","wizards:spell_book/fire","Classes, feitiços, runas, árvore de habilidades e encantamento.",["cat:classes","cat:armasarv","cat:ferramentasarv","m:classes-0","m:classes-1","m:runas-0","m:arvore-0","m:encantar-0","cat:encantos"]],
 ["criaturas","Criaturas","alexsmobs:animal_dictionary","Bichos, monstros, quem doma e o que cada um deixa.",["cat:criaturas","m:bichos-2","m:bichos-3","m:perigo-1","m:perigo-2"]],
 ["chefes","Chefes","adventurez:blackstone_golem_heart","Quem são, como chamar e o que deixam.",["cat:chefes","m:chefes-0","m:chefes-1","m:chefes-13"]],
 ["estruturas","Estruturas","minecraft:chest","Vilas, castelos, masmorras e o saque de cada baú.",["cat:estruturas","m:explorar-0","m:explorar-1","m:explorar-3","m:explorar-4"]],
 ["comida","Comida","farmersdelight:beef_stew","Pratos, horta, pesca e efeitos.",["cat:food","cat:pocoes","cat:efeitos","m:cozinha-0","m:cozinha-2","m:pesca-0"]],
-["ferramentas","Ferramentas e coleta","minecraft:diamond_pickaxe","Minerar, cortar, colher e guardar.",["cat:tool","m:coletar-0","m:coletar-1","m:coletar-2","m:mochila-6"]]
+["ferramentas","Ferramentas e coleta","minecraft:diamond_pickaxe","Minerar, cortar, colher e guardar.",["cat:ferramentasarv","cat:tool","m:coletar-0","m:coletar-1","m:coletar-2","m:mochila-6"]]
 ];
 
 /* Primeiros passos pra quem só jogou o Minecraft normal: [título, texto, links] */
@@ -192,12 +205,14 @@ const PROPRIOS=[
 ["Montarias Ancestrais","Uma em cada dez águias e gorilas nasce numa versão rara, com outra cor.",["m:chefes-19","m:chefes-26"],"zz_montanha:ovo_aguia"],
 ["Painel de montarias","Aba com uma sela no inventário, que chama e guarda todas as suas montarias e muda a aparência delas.",["m:chefes-20"],"minecraft:saddle"],
 ["Arqueiro mudado","A marca sai na hora e sem gastar flecha, as raízes viram armadilha e rolar também atira no alvo marcado.",["m:classes-20"],"minecraft:bow"],
-["Árvore por Classe","A árvore mostra uma classe por vez, com o livro dela do lado.",["m:arvore-9","cat:classes"],"wizards:spell_book/arcane"],
+["Árvore por Classe","A árvore mostra uma classe por vez, com o livro dela do lado. As armas e as ferramentas aparecem do mesmo jeito, na segunda aba.",["m:arvore-9","cat:classes","cat:armasarv"],"wizards:spell_book/arcane"],
+["Ferramentas","Picareta, machado, pá e enxada com nível, árvore própria e duas habilidades cada, só pra trabalhar: abrir parede de 3x3, derrubar três árvores num golpe, deixar o terreno reto e fazer uma roça pronta.",["cat:ferramentasarv","m:arvore-10","m:arvore-12"],"minecraft:diamond_pickaxe"],
 ["Partículas","Efeitos que saem de você e reagem ao que você faz. Comando /particulas.",["m:explorar-31"],"minecraft:firework_rocket"],
 ["Loja","Mercado com vendedores: venda o que sobra, compre o que falta e dispute o Mending num leilão. Comando /loja.",["m:explorar-35"],"minecraft:emerald"],
 ["Ferreiro","Derrete armadura, arma e ferramenta que sobraram e devolve até metade do material. Comando /ferreiro.",["m:explorar-41"],"minecraft:anvil"],
 ["Coroa do Netheria","Uma coroa pro server inteiro, que vai a leilão a cada 9h20 de jogo. Quem vence ganha nome dourado e uma estátua no mercado. Comando /coroa.",["m:explorar-44"],"minecraft:golden_helmet"],
 ["Banco","Cofre pra guardar suas esmeraldas e sacar de qualquer lugar, sem taxa. Comando /banco.",["m:explorar-46"],"minecraft:emerald_block"],
+["Impostômetro","Painel no mercado com quantas esmeraldas a galera gastou no mês da loja, e quem mais contribuiu. Comando /impostometro.",["m:explorar-59"],"minecraft:emerald"],
 ["Terreno","Protege uma área sua no Overworld e outra no Nether, e você escolhe o que cada pessoa pode fazer nela. Comando /terreno.",["m:explorar-45"],"minecraft:grass_block"],
 ["Selaria","Olhos, skin, chapéu, roupa e rastro pra qualquer montaria ou pet, com prévia. Comando /selaria.",["m:explorar-42"],"minecraft:saddle"],
 ["AFK","Pausa protegida: os bichos ignoram você até voltar. Comando /afk.",["m:explorar-29"],"minecraft:clock"],
@@ -221,6 +236,7 @@ const PROPRIOS=[
 ["Arena X1","Menu de luta entre amigos, com arena fora do mundo onde nada quebra e ninguém perde item. Tecla G.",["m:explorar-18","m:explorar-19"],"minecraft:diamond_sword"],
 ["Gladiador","Ainda em teste: você e os amigos lutam juntos contra guerreiros controlados pelo jogo, cada um com a sua classe. Comando /gladiador.",["m:explorar-18"],"minecraft:iron_sword"],
 ["Balada Obsidian","Balada fora do mundo, com fila, DJ, pista, bar e camarote, e a mesma música pra todo mundo. Comando /balada.",["m:explorar-47","m:explorar-48","m:explorar-49"],"minecraft:jukebox"],
+["Fliperama","Mini jogos valendo esmeralda, num salão fora do mundo: Frog, Spleef, Quiz, Kart, Corrida e Parkour, de 2 a 12 pessoas. O Quiz tem 329 perguntas de 11 temas. O Kart tem 4 pistas, itens e drift. Corrida e Parkour têm 7 pistas cada, com temas como Nether, End e doces, e também dá pra ir sozinho. Comando /fliperama.",["m:explorar-53","m:explorar-54","m:explorar-55","m:explorar-56","m:explorar-57","m:explorar-58"],"minecraft:red_wool"],
 ["Boteco","Cerveja, chope, vinho, hidromel, cachaça, uísque, caipirinha e o Drink Netheria, com barril e alambique pra fazer em casa, brinde entre amigos, porre e ressaca.",["m:cozinha-11","m:cozinha-12","m:cozinha-13","m:cozinha-14"],"boteco:chope"],
 ["Baseado","Pé de cannabis pra plantar, dichavador, isqueiro e baseado, com animação pra dichavar, bolar, acender e fumar, e andar diferente quando chapado.",["m:cozinha-7","m:cozinha-8","m:cozinha-9"],"baseado:baseado"],
 ["Cadeira de Praia","Cadeira listrada em 16 cores pra deitar, beber e relaxar.",["m:cozinha-10"],"cadeira:cadeira_de_praia_red"],
@@ -243,6 +259,7 @@ const PROPRIOS=[
 ["Placar dos Chefes","No fim da luta com um chefe grande, o dano, a cura e a distância de cada um, com a luta inteira na wiki. O melhor vira MVP, e a vitória em grupo dá esmeraldas.",["m:chefes-28"],"minecraft:netherite_sword"],
 ["XP dos Chefes","Todo chefe dá bem mais XP de encantamento, dividido por igual entre quem lutou.",["m:chefes-27"],"minecraft:experience_bottle"],
 ["Spawner Fraco","Bicho de spawner rende metade dos itens e do XP.",["m:perigo-9"],"minecraft:spawner"],
+["Jogo Ativo","Quem joga ganha XP a mais. Trap de spawner e pesca rendem menos pra quem fica parado.",["m:perigo-10","m:pesca-0"],"minecraft:experience_bottle"],
 ["Backup do Mundo","Toda vez que o mundo do server abre, uma cópia é guardada antes.",["m:explorar-12"],"minecraft:bookshelf"],
 ["Árvore em Português","Aba na árvore de habilidades com tudo traduzido.",["m:arvore-8"],"skill_tree_rpgs:orb_of_oblivion"]
 ];
@@ -345,7 +362,7 @@ const FAZ={
 "baseado:baseado_aceso":[["Cada tapa","são 8. Segure o botão direito pra dar um."],["Brisa","anda 5% mais devagar, ganha 1 de Sorte por nível e a tela balança. Sobe um nível a cada tapa e dura até 4 minutos."],["Também","um pouco de Regeneração, e Fome."],["Demais","um baseado e meio seguido dá Náusea."]]
 };
 /* Queda que o jogo faz por código, fora da tabela de saque: [criatura, [item, mínimo, máximo, chance]] */
-const CAI=[["navios:kraken",["navios:olho_do_kraken",1,1,100]],["navios:kraken",["minecraft:heart_of_the_sea",1,1,100]],["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_ignar:ignar",["zz_ignar:"+x,1,1,.25]]),["zz_ignar:ignar",["zz_ignar:lamina_inacabada",1,1,.47]],["zz_abismo:warden",["zz_abismo:placa",2,4,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_abismo:warden",["zz_abismo:"+x,1,1,.25]]),["zz_abismo:warden",["zz_abismo:garganta",1,1,.47]]];
+const CAI=[["navios:kraken",["navios:olho_do_kraken",1,1,100]],["navios:kraken",["minecraft:heart_of_the_sea",1,1,100]],["minecraft:wither",["minecraft:nether_star",1,1,100]],["zz_montanha:roc",["zz_montanha:pena_tormenta",1,1,100]],["zz_montanha:roc",["zz_montanha:ovo_aguia",1,1,100]],["zz_selva:rei",["zz_selva:punho_rei",1,1,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_ignar:ignar",["zz_ignar:"+x,1,1,.13]]),["zz_ignar:ignar",["zz_ignar:lamina_inacabada",1,1,.47]],["zz_abismo:warden",["zz_abismo:placa",2,4,100]],...["capacete","peitoral","calca","bota"].map(x=>["zz_abismo:warden",["zz_abismo:"+x,1,1,.25]]),["zz_abismo:warden",["zz_abismo:garganta",1,1,.47]]];
 /* Nome que o jogo repete em itens diferentes */
 const APELIDO={"graveyard:upper_bone_staff":"Fragmento de cajado de osso sinistro (ponta)","graveyard:middle_bone_staff":"Fragmento de cajado de osso sinistro (meio)","graveyard:lower_bone_staff":"Fragmento de cajado de osso sinistro (cabo)"};
 
@@ -355,7 +372,7 @@ const ICM={
 "explorar-0":"minecraft:bell","explorar-1":"minecraft:stone_bricks","explorar-3":"minecraft:mossy_stone_bricks","explorar-4":"graveyard:gravestone","explorar-6":"minecraft:end_stone_bricks","explorar-10":"minecraft:player_head","explorar-12":"minecraft:bookshelf",
 "explorar-11":"minecraft:clock","explorar-14":"minecraft:skeleton_skull","explorar-18":"minecraft:diamond_sword","explorar-19":"minecraft:shield","explorar-20":"minecraft:compass","explorar-21":"minecraft:soul_lantern","explorar-22":"minecraft:oak_sign","explorar-23":"minecraft:name_tag",
 "explorar-25":"minecraft:creeper_head","explorar-26":"minecraft:gold_nugget","explorar-27":"minecraft:note_block","explorar-28":"minecraft:recovery_compass",
-"perigo-0":"minecraft:compass","perigo-1":"minecraft:zombie_head","perigo-2":"c:alexsmobs:crocodile","perigo-3":"c:alexsmobs:skreecher","perigo-4":"c:takesapillage:legioner","perigo-5":"c:mutantmonsters:mutant_zombie","perigo-6":"c:graveyard:ghoul","perigo-8":"minecraft:end_stone","perigo-9":"minecraft:spawner",
+"perigo-0":"minecraft:compass","perigo-1":"minecraft:zombie_head","perigo-2":"c:alexsmobs:crocodile","perigo-3":"c:alexsmobs:skreecher","perigo-4":"c:takesapillage:legioner","perigo-5":"c:mutantmonsters:mutant_zombie","perigo-6":"c:graveyard:ghoul","perigo-8":"minecraft:end_stone","perigo-9":"minecraft:spawner","perigo-10":"minecraft:experience_bottle",
 "chefes-27":"minecraft:experience_bottle","chefes-29":"zz_abismo:chave","chefes-30":"zz_abismo:lacre","chefes-31":"c:zz_abismo:warden","chefes-32":"zz_abismo:peitoral","chefes-33":"zz_abismo:ressonita","chefes-34":"zz_abismo:lamina_estilhacada","chefes-35":"c:zz_abismo:mercador","chefes-36":"zz_abismo:ovo_grimpo","chefes-37":"c:zz_abismo:farejador","chefes-38":"c:zz_ignar:ignar","chefes-39":"zz_ignar:peitoral","chefes-40":"zz_ignar:ultima_brasa","chefes-28":"minecraft:netherite_sword","chefes-0":"c:adventurez:blackstone_golem","chefes-1":"c:adventurez:the_eye","chefes-2":"c:adventurez:void_shadow","chefes-3":"c:adventurez:dragon","chefes-4":"c:alexsmobs:void_worm","chefes-5":"c:alexsmobs:warped_mosco","chefes-6":"c:alexsmobs:farseer","chefes-7":"c:friendsandfoes:wildfire","chefes-8":"c:graveyard:lich",
 "chefes-9":"c:minecraft:ender_dragon","chefes-10":"c:adventurez:piglin_beast","chefes-11":"c:adventurez:summoner","chefes-12":"c:adventurez:necromancer","chefes-13":"c:minecraft:wither","chefes-14":"minecraft:snow_block","chefes-15":"minecraft:iron_boots","chefes-16":"minecraft:ice","chefes-17":"c:zz_montanha:lobo_gelo","chefes-18":"c:zz_montanha:roc","chefes-20":"minecraft:saddle","chefes-21":"minecraft:mossy_cobblestone","chefes-22":"c:zz_selva:guarda","chefes-23":"c:zz_selva:macaco","chefes-24":"c:zz_selva:rei","chefes-25":"zz_selva:punho_rei","chefes-26":"c:zz_selva:gorila",
 "combate-0":"minecraft:iron_sword","combate-1":"rogues:iron_dagger","combate-2":"minecraft:feather","combate-3":"minecraft:netherite_sword","classes-5":"wizards:staff_fire","classes-6":"paladins:crusader_armor_chest","classes-9":"minecraft:bell",

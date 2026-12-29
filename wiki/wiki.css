@@ -30,7 +30,7 @@ kbd{display:inline-block;font:600 .84em/1 var(--texto);border:1px solid var(--sl
 .pula{position:fixed;left:12px;top:-60px;z-index:60;background:var(--madeira);color:var(--letreiro);padding:10px 16px;border-radius:8px}.pula:focus{top:12px}
 
 /* ícones: o atlas do Manual (48 colunas) e os ovos de spawn (24 colunas) */
-.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=4a91a3b490) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
+.ic{display:inline-block;width:var(--z);height:var(--z);flex:none;background:url(/superamigos/atlas.webp?v=ab25d76b48) no-repeat;background-size:calc(var(--z)*48) auto;background-position:calc(var(--x)*var(--z)*-1) calc(var(--y)*var(--z)*-1)}
 .ic.ovo{background-image:url(/superamigos/wiki/criaturas.webp?v=9fd0fe1655);background-size:calc(var(--z)*24) auto;image-rendering:pixelated}
 .ic.extra{background-image:url(/superamigos/wiki/icones.webp?v=4447d65c42);background-size:calc(var(--z)*32) auto}
 .ic.bicho{background-image:url(/superamigos/wiki/bichos.webp?v=cc15e6cef8);background-size:calc(var(--z)*20) auto}

@@ -756,7 +756,7 @@ renderTabs&&0;
  };
  const lost=()=>{if(st!==undefined)return;box.dataset.s="off";put(T,"Server");P.innerHTML=`Não deu pra ver daqui se está aberto. O status ao vivo fica em <a href="${SITE}/#jogar" target="_blank" rel="noopener">arturoandreatta.github.io/superamigos</a>.`};
  try{
-  const es=new EventSource("https://modpack-superamigos-default-rtdb.firebaseio.com/status.json");
+  const es=new EventSource("https://netheria-default-rtdb.firebaseio.com/status.json");
   const got=e=>{const m=JSON.parse(e.data);const first=st===undefined;if(m.path==="/")st=e.type==="put"?m.data:{...st,...m.data};else st={...st,[m.path.slice(1)]:m.data};seen=first?(st&&st.visto||0):Date.now();draw()};
   es.addEventListener("put",got);es.addEventListener("patch",got);setTimeout(lost,8000);
  }catch{lost()}
