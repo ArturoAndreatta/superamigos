@@ -85,7 +85,7 @@ horizonte(e){e.className="seg";e.setAttribute("role","group");e.setAttribute("ar
 zoom(e){e.innerHTML='<button type="button" class="bt">Segure pra dar zoom</button>';const b=$("button",e),v=x=>Mundo.zoom(x?2.6:1);b.onpointerdown=ev=>{b.setPointerCapture(ev.pointerId);v(1)};b.onpointerup=b.onpointercancel=()=>v(0);b.oncontextmenu=ev=>ev.preventDefault();b.onkeydown=ev=>{if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();v(1)}};b.onkeyup=b.onblur=()=>v(0)},
 altares(e){
  e.innerHTML=`<div class="seg" role="group" aria-label="Altar">${ALTARES.map((a,i)=>`<button type="button" aria-pressed="${!i}">${a.t}</button>`).join("")}</div><div class="altar"><canvas role="img"></canvas><div><h3></h3><p class="sub">Clique num passo pra ver como fica até ali.</p><ol></ol></div></div>`;
- const cv=$("canvas",e),im=new Image();im.src="atlas.webp?v=ab25d76b48";let a=ALTARES[0],ate=a.passos.length;
+ const cv=$("canvas",e),im=new Image();im.src="atlas.webp?v=fe54b7926f";let a=ALTARES[0],ate=a.passos.length;
  const des=()=>desenhaAltar(cv,im,D.icons,D.cols,a,ate);
  const tudo=()=>{$("h3",e).textContent=a.onde;cv.setAttribute("aria-label",a.t+" montado");$("ol",e).innerHTML=a.passos.map((p,i)=>`<li><button type="button" class="passo" aria-pressed="${i===ate-1}">${icon(p[1],40)}<span><b>${p[0]} ${esc(nm(p[1]))}</b><br>${p[2]}</span></button></li>`).join("");des()};
  $(".seg",e).onclick=ev=>{const t=ev.target.closest("button");if(!t)return;const bs=$$(".seg button",e);aperta(bs,t);a=ALTARES[bs.indexOf(t)];ate=a.passos.length;tudo()};
@@ -124,7 +124,7 @@ arvore(e){
  const mexe=i=>{if(tem(i))tira(i);else{const a=aviso(i);if(a[0]==="nao"){avisa(a[1]);return}S[S.m].push(...caminho(i))}pinta();if(G.n[i][3]&&S.m==="classes"&&tem(i))S.foco=G.n[i][2].split(".")[0];guarda.poe("arvore",S)};
  const pinta=()=>{G.n.forEach((n,i)=>{const s=tem(i)?"on":fechado(i)!==undefined?"no":livre(i)&&S[S.m].length<G.max?"da":"";if(nd[i].dataset.s!==s)nd[i].dataset.s=s;nd[i].setAttribute("aria-pressed",tem(i))});
   G.l.forEach(([a,b],k)=>li[k].setAttribute("class",tem(a)&&tem(b)?"on":(tem(a)||tem(b))&&fechado(a)===undefined&&fechado(b)===undefined?"da":""));
-  const n=S[S.m].length;$(".arv-p ol",e).innerHTML=Array.from({length:G.max>20?Math.min(G.max,13*Math.ceil((n+1)/13)):G.max},(_,i)=>`<li${i<n?' class="on"':""}></li>`).join("");$(".arv-p span",e).innerHTML=`Pontos restantes: <b>${G.max-n}/${G.max}</b>`;if(sel>=0)mostra(sel)};
+  const n=S[S.m].length;$(".arv-p ol",e).innerHTML=Array.from({length:G.max>20?Math.min(G.max,28*Math.ceil((n+1)/28)):G.max},(_,i)=>`<li${i<n?' class="on"':""}></li>`).join("");$(".arv-p span",e).innerHTML=`Pontos restantes: <b>${G.max-n}/${G.max}</b>`;if(sel>=0)mostra(sel)};
  const mostra=i=>{sel=i;nd.forEach((b,k)=>b.classList.toggle("sel",toque&&k===i));if(!toque)return;const a=aviso(i);det.hidden=false;det.innerHTML=`${icon(dado(G.n[i][2]).i,44)}<div>${texto1(i)}</div><button type="button" class="bt" data-go ${a[0]==="nao"?"disabled":""}>${tem(i)?"Tirar":"Pegar"}</button>`};
  const balao=i=>{tt.innerHTML=texto1(i);tt.classList.add("arv-tt");if(tt.parentNode!==document.body)document.body.append(tt);tt.style.display="block"};
  const some1=()=>{some();tt.classList.remove("arv-tt");c.querySelectorAll(".ex").forEach(l=>l.remove())};
@@ -333,7 +333,7 @@ setInterval(()=>{if(st!==undefined)mostraServer()},15e3);
 fetch("pack.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{pack=p;mostraPack()}).catch(()=>{});
 
 /* ---------- começo ---------- */
-fetch("/superamigos/data.json?v=d28b825590").then(r=>r.json()).then(d=>{
+fetch("/superamigos/data.json?v=cdaaaae632").then(r=>r.json()).then(d=>{
  D=termosNoPack(d);$$("[data-i]").forEach(e=>e.outerHTML=icon(e.dataset.i,+e.dataset.z||24));fazPinos();poeDia(true);rota();mostraServer();
  return Mundo.iniciar({aoQuadro:poePinos}).then(()=>{raiz.dataset.mundo="on";window.chrome?.webview?.postMessage("pronta");aoRolar();Mundo.adianta(proximo)}).catch(e=>{raiz.dataset.mundo="off";console.info("Sem a foto do vale:",e.message)});
 }).catch(e=>{console.error(e);pag.innerHTML='<div class="folha" style="margin-top:40vh"><div class="col" style="padding-block:60px"><h1>O manual não carregou</h1><p style="margin:12px 0">Confira a internet e recarregue a página.</p><p><a href="classico.html">Abrir o manual clássico</a></p></div></div>'});

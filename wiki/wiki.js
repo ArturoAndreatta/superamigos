@@ -318,12 +318,18 @@ function niveisMochila(id){
  const passo=n=>n?`<span class="passo">${ic("minecraft:leather",22)}<i>+</i><a href="${url.item(NIVEIS[n-1])}">${ic(NIVEIS[n-1],24)}${esc(nomeItem(NIVEIS[n-1]))}</a><i>+</i>${ic(bp,24)}<span>nível ${mo[n-1][0]}</span></span>`:"Toda mochila começa aqui";
  return`${rec}<div class="rola"><table class="saque niveis"><thead><tr><th>Nível</th><th>Espaços</th><th>Melhorias</th><th>Ferramentas</th><th>Como chegar</th></tr></thead><tbody>${mo.map((m,n)=>`<tr${n===k+1&&k>=0?' class="aqui"':""}><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td><td>${passo(n)}</td></tr>`).join("")}</tbody></table></div><p class="nota-r">Um nível de cada vez, sem pular. Nível não é modelo: a ${chip("item","travelersbackpack:iron")} também começa no nível Couro.</p>`}
 /* pra que serve, em uma linha cada, no topo da página: [ícone, título, detalhe, seção] */
+/* armadura que a bancada de ferraria transforma em outra (cristal da Armory, netherite): o que gasta e no que vira */
+const melhorias=id=>D.recipes.filter(r=>r.t==="smithing"&&variantes(r.i[1]).includes(id)&&reverso().conj[r.o[0]]);
+function blocoMelhorias(l){
+ return`<p class="nota-r">Na ${chip("item","minecraft:smithing_table")}, junte esta peça com os dois itens de cada linha.${l.length>1?" Cada caminho dá uma armadura diferente: escolha um.":""}</p><ul class="destinos melhorias">${l.map(r=>{const a=armadura(reverso().conj[r.o[0]]),c=variantes(r.i[2])[0];
+  return`<li><div class="fila">${slot(r.i[0])}${slot(r.i[2])}<span class="vai">${sv("seta")}</span>${slot(r.o[0],true)}</div><div><b><a href="${url.item(r.o[0])}">${esc(nomeItem(r.o[0]))}</a></b><p>Com ${chip("item",c)} e ${chip("item",variantes(r.i[0])[0])}</p>${efeitos(a)}</div></li>`}).join("")}</ul>`}
 function servePra(id,p){
  const out=[],k=NIVEIS.indexOf(id),mo=W.us.mo,um=l=>nomeItem(l[0][0])+(l.length>1?` e mais ${l.length-1}`:"");
  if(k>=0)out.push(["travelersbackpack:standard","Melhora a mochila",`Do nível ${mo[k][0]} pro ${mo[k+1][0]}`,"niveis"]);
  if(p.uso.length)out.push([p.uso[0][0],p.uso[0][1],p.uso.length>1?`e mais ${p.uso.length-1}`:"Veja como","serve"]);
  if(p.ge.length)out.push(["jewelry:jewelers_kit","Dá pra lapidar",`${p.ge.length} cortes, cada um com um bônus`,"lapida"]);
  if(p.vira.length)out.push([p.vira[0][0],"Vira outro item",um(p.vira),"vira"]);
+ if(p.me.length)out.push([variantes(p.me[0].i[2])[0],"Dá pra melhorar",p.me.map(r=>nomeItem(variantes(r.i[2])[0])).join(", "),"melhora"]);
  if(p.usa.length)out.push([p.usa[0][0],"Entra em receita",um(p.usa),"usado"]);
  if(p.po.length)out.push(["minecraft:brewing_stand","Faz poção",p.po.length>1?`${p.po.length} poções`:p.po[0][2],"pocoes"]);
  if(p.co.length)out.push(["minecraft:anvil","Conserta",um(p.co.map(x=>[x])),"conserta"]);
@@ -372,7 +378,9 @@ function pItem(id){
  const js=jeitos(id),jl=(l,t)=>`<nav class="jeitos" aria-label="${t}">${l.map(j=>`<a href="#${j[3]}" data-ir="${j[3]}">${ic(j[0],34)}<span><b>${j[1]}</b><small>${esc(j[2])}</small></span></a>`).join("")}</nav>`;
  const usaT=[...(R.usa[id]||new Map())].filter(([x,{r}])=>x!==id&&!(r.t==="brewing"&&POCOES.includes(x))).sort((a,b)=>(D.items[b[0]]?1:0)-(D.items[a[0]]?1:0)||nomeItem(a[0]).localeCompare(nomeItem(b[0])));
  const p={uso:[...(USO[id]||[]),...usoGrupo(id)],ge:W.us.ge[id]||[],vira:usaT.filter(([,{r}])=>VIRA[r.t]&&!variantes(r.tool).includes(id)),po:Object.entries(W.us.po).flatMap(([c,l])=>l.filter(x=>c===id||x[0]===id).map(x=>[c,...x])),compra:R.compra[id]||[],co:W.us.co[id]||[],come:(R.come[id]||[]).sort((a,b)=>nomeC(a).localeCompare(nomeC(b)))};
- p.usa=usaT.filter(x=>!p.vira.includes(x));
+ /* cristal primeiro, netherite no fim */
+ p.me=melhorias(id).sort((a,b)=>variantes(a.i[0])[0].startsWith("minecraft:")-variantes(b.i[0])[0].startsWith("minecraft:"));
+ p.usa=usaT.filter(x=>!p.vira.includes(x)&&!p.me.some(r=>r.o[0]===x[0]));
  const sp=servePra(id,p);
  if(sp.length)corpo+=`<h2 class="mini-t">Pra que serve</h2>`+jl(sp,"Pra que serve");
  if(js.length>1||js.length&&js[0][3]!=="fazer")corpo+=(sp.length?`<h2 class="mini-t">Como conseguir</h2>`:"")+jl(js,"Jeitos de conseguir");
@@ -382,6 +390,7 @@ function pItem(id){
  corpo+=secao("Outros usos",p.uso.length?`<ul class="destinos">${p.uso.map(([i,t,x])=>`<li>${ic(i,40)}<div><b>${esc(t)}</b><p>${texto(x)}</p></div></li>`).join("")}</ul>`:"","serve");
  corpo+=secao("Lapidação",p.ge.length?`<p>No ${chip("item","jewelry:jewelers_kit")}, a gema vira um destes cortes, e você escolhe qual. Depois, na bigorna, encaixe numa peça com engaste (${chip("item","jewelry:socket_mount")}).</p><table class="saque"><thead><tr><th>Corte</th><th>Bônus</th></tr></thead><tbody>${p.ge.map(([a,b])=>`<tr><td>${ic(id,24)} <b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>`:"","lapida");
  corpo+=secao("No que vira",p.vira.length?`<div class="usos">${p.vira.map(([u,{r}])=>`<a class="uso" href="${url.item(u)}" data-dica="${esc(u)}">${ic(u,34)}<span><b>${esc(nomeItem(u))}</b><small>${VIRA[r.t]}</small></span></a>`).join("")}</div>${[...new Set(p.vira.map(([,{r}])=>r.dica))].map(d=>`<p class="nota-r">${esc(d)}</p>`).join("")}`:"","vira");
+ corpo+=secao("Melhorar esta peça",p.me.length?blocoMelhorias(p.me):"","melhora");
  if(cj)corpo+=secao(W.cj[cj].filter(Boolean).length>1?"O conjunto completo":"No comparador",blocoConjunto(cj,id),"conjunto");
  const cai=[...(R.cai[id]||[])].sort((a,b)=>b[1][3]-a[1][3]);
  corpo+=secao("Quem deixa",cai.length?`<table class="saque"><thead><tr><th>Criatura</th><th>Quantidade</th><th>Chance</th></tr></thead><tbody>${cai.slice(0,60).map(([c,d])=>`<tr><td>${chip("criatura",c)}</td><td>${qtd(d[1],d[2])}</td><td>${pct(d[3])}${d[4]?' <span class="obs">se você matar</span>':""}${d[5]?' <span class="obs">em certos casos</span>':""}</td></tr>`).join("")}</tbody></table>`:"","deixa");
@@ -612,9 +621,13 @@ function listaArm(){
   if(AC.cl&&(AC.cl==="livre"?a.classe:a.classe!==AC.cl))return false;if(AC.tp&&(AC.tp==="conj")!==(a.h.length>1))return false;if(AC.ef==="sim"&&!a.ef.length||AC.ef==="conj"&&!a.conj)return false;
   a.f||(a.f=norm([a.n,a.classe,modDe(a.mod),a.ef.flat().join(" "),a.extras.map(x=>x[0]).join(" "),...a.h.map(nomeItem),...a.h.map(enItem),...vemDe(a).flatMap(([i,cs])=>[nomeItem(i),enItem(i),...cs.flatMap(c=>[nomeC(c),X.criaturas[c].e])])].join(" ")));return ps.every(t=>a.f.includes(t))});
  const f=ORDENS[AC.o][1];return l.sort((a,b)=>f?f(b)-f(a)||a.n.localeCompare(b.n):a.n.localeCompare(b.n))}
+/* no cartão do comparador: com que cristal o conjunto melhora, ou qual cristal ele gasta pra ser feito */
+function cristaisArm(a){const cr=i=>/_upgrade_crystal$/.test(i),feito=[...new Set(a.h.flatMap(receitasDe).flatMap(r=>(r.i||[]).flatMap(variantes)).filter(cr))],
+  vai=[...new Map(a.h.flatMap(melhorias).filter(r=>cr(variantes(r.i[2])[0])).map(r=>[r.i[2],armadura(reverso().conj[r.o[0]])])).entries()],lk=i=>`<a class="cristal" href="${url.item(i)}">${ic(i,20)}${esc(nomeItem(i))}</a>`;
+ return(feito.length?`<p>Feita com ${feito.map(lk).join(" ou ")}</p>`:"")+vai.map(([c,b])=>`<p>${lk(c)} vira ${esc(b.n)}</p>`).join("")}
 function cartaoArm(a){const on=AC.c.includes(a.k);
  return`<article class="arma${on?" marcada":""}" data-k="${a.k}"><div class="arma-i">${a.ps.map((i,p)=>i?slot(i):a.h.length>1?`<span class="slot vazio" title="Sem peça de ${PECA[p].toLowerCase()}"></span>`:"").join("")}</div>
- <div class="arma-t"><h3>${esc(a.n)}</h3><p>${[a.classe||"Sem classe",a.h.length>1?"":PECA[a.ps.indexOf(a.h[0])],esc(modDe(a.mod))].filter(Boolean).join(" · ")}</p>${vemDe(a).length?`<p>Vem de ${[...new Set(vemDe(a).flatMap(x=>x[1]))].slice(0,3).map(c=>`<a href="${url.criatura(c)}">${esc(nomeC(c))}</a>`).join(", ")}</p>`:""}</div>
+ <div class="arma-t"><h3>${esc(a.n)}</h3><p>${[a.classe||"Sem classe",a.h.length>1?"":PECA[a.ps.indexOf(a.h[0])],esc(modDe(a.mod))].filter(Boolean).join(" · ")}</p>${vemDe(a).length?`<p>Vem de ${[...new Set(vemDe(a).flatMap(x=>x[1]))].slice(0,3).map(c=>`<a href="${url.criatura(c)}">${esc(nomeC(c))}</a>`).join(", ")}</p>`:""}${cristaisArm(a)}</div>
  <div class="arma-n"><div title="Armadura total"><span>Armadura</span>${barra(a.arm,26)}</div><div title="Dureza total"><span>Dureza</span>${barra(a.dur,16)}</div><div title="Durabilidade da peça mais fraca"><span>Durabilidade</span>${barra(a.usos,752,fmt(a.usos))}</div></div>
  <div class="arma-e">${a.extras.length?`<ul class="atrs">${a.extras.map(([x,v])=>`<li><b>${v}</b> ${esc(x.toLowerCase())}</li>`).join("")}</ul>`:""}${a.emp?`<ul class="atrs"><li><b>+${n1(a.emp*100)}%</b> resistência a empurrão</li></ul>`:""}${efeitos(a)}</div>
  <button type="button" class="marca" data-marca="${a.k}" aria-pressed="${on}">${sv(on?"certo":"mais")}<span>${on?"Na comparação":"Comparar"}</span></button></article>`}

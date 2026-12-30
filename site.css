@@ -27,7 +27,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
 kbd{display:inline-block;font:600 .84em/1 var(--texto);border:1px solid var(--slot-b);border-bottom-width:3px;border-radius:5px;padding:.28em .5em;background:var(--bg);white-space:nowrap}
-.ic{display:inline-block;width:var(--z,32px);height:var(--z,32px);background:url(atlas.webp?v=ab25d76b48) no-repeat;background-size:calc(var(--z,32px)*48) auto;background-position:calc(var(--x)*var(--z,32px)*-1) calc(var(--y)*var(--z,32px)*-1);image-rendering:auto;flex:none}
+.ic{display:inline-block;width:var(--z,32px);height:var(--z,32px);background:url(atlas.webp?v=fe54b7926f) no-repeat;background-size:calc(var(--z,32px)*48) auto;background-position:calc(var(--x)*var(--z,32px)*-1) calc(var(--y)*var(--z,32px)*-1);image-rendering:auto;flex:none}
 .ic.none{background:repeating-conic-gradient(var(--slot-b) 0 25%,var(--slot) 0 50%) 0 0/50% 50%}
 .sv{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pula{position:fixed;left:12px;top:-60px;z-index:60;background:var(--madeira);color:var(--letreiro);padding:12px 18px;border-radius:8px}.pula:focus{top:12px}
