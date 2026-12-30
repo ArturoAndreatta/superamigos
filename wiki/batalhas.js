@@ -3,7 +3,7 @@
    Tudo que vem do banco passa pelo esc ou vira número. */
 const BT_URL="https://netheria-default-rtdb.firebaseio.com/batalhas",BT_MAX=300;
 /* os chefes que têm placar e quantas esmeraldas pagam aos três primeiros: igual ao mod-placar-chefes/res/placar_chefes.json */
-const BT_PREMIO={"zz_abismo:warden":[20,12,8],"zz_ignar:ignar":[20,12,8],"zz_selva:rei":[20,12,8],"zz_montanha:roc":[20,12,8],"navios:kraken":[20,12,8],"navios:capitao_pirata":[8,5,3],"minecraft:wither":[20,12,8],"minecraft:ender_dragon":[14,8,5],"minecraft:warden":[8,5,3],"adventurez:void_shadow":[20,12,8],"adventurez:the_eye":[20,12,8],"adventurez:blackstone_golem":[14,8,5],"graveyard:lich":[14,8,5],"alexsmobs:void_worm":[8,5,3],"alexsmobs:farseer":[8,5,3],"alexsmobs:warped_mosco":[8,5,3]},BT_CHEFES=Object.keys(BT_PREMIO);
+const BT_PREMIO={"zz_abismo:warden":[20,12,8],"zz_ignar:ignar":[20,12,8],"zz_selva:rei":[20,12,8],"zz_montanha:roc":[20,12,8],"navios:kraken":[20,12,8],"navios:capitao_pirata":[8,5,3],"minecraft:wither":[20,12,8],"minecraft:ender_dragon":[14,8,5],"adventurez:void_shadow":[20,12,8],"adventurez:the_eye":[20,12,8],"adventurez:blackstone_golem":[14,8,5],"graveyard:lich":[14,8,5],"alexsmobs:void_worm":[8,5,3],"alexsmobs:farseer":[8,5,3],"alexsmobs:warped_mosco":[8,5,3]},BT_CHEFES=Object.keys(BT_PREMIO);
 const btPaga=id=>BT_PREMIO[id]&&BT_PREMIO[id].join(", ").replace(/, (\d+)$/," e $1");
 let BT={l:null,f:{chefe:"",quem:"",r:""},n:20};
 const btTempo=s=>s<60?s+"s":s<3600?`${Math.floor(s/60)}min ${s%60}s`:`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}min`;
@@ -11,6 +11,7 @@ const btData=s=>new Date(s*1000).toLocaleString("pt-BR",{day:"2-digit",month:"2-
 const btN=x=>Number(x)||0,btR=x=>fmt(Math.round(btN(x)));
 const btDist=m=>btN(m)>=1000?(btN(m)/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" km":btR(m)+" m";
 const btLista=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
+/* o Warden comum saiu do placar por não ser chefe: as lutas antigas dele somem da lista, e o link de cada uma ainda abre */
 /* arruma o que veio do banco: lista vazia some lá, e número pode faltar. A ordem de quem lutou é a do mod: o primeiro é o MVP */
 const btLe=b=>b&&b.chefe&&b.em?{...b,id:String(b.id),chefe:String(b.chefe),dur:Math.max(1,btN(b.dur)),gente:btLista(b.gente).map(p=>({...p,n:String(p.n),armas:btLista(p.armas)}))}:null;
 const btNome=b=>X.criaturas[b.chefe]?nomeC(b.chefe):b.nome;
@@ -24,7 +25,7 @@ const btTopo=(t,s,m)=>`${migalha(m)}<header class="titulo com-ic"><span class="i
 
 function pBatalhas(q){
  BT.f={chefe:q.get("chefe")||"",quem:q.get("quem")||"",r:q.get("fim")||""};BT.n=20;
- return btTopo("Batalhas","Toda luta com os chefes grandes, ganha ou perdida, com o que cada um fez.",[[url.cat("chefes"),"Chefes"],[null,"Batalhas"]])+`<div class="q-como"><div><b>O que conta</b><p>Dano, cura, distância, golpe segurado e mortes de cada um. No fim da luta sai um resumo no chat, com o link pra página dela.</p></div><div><b>MVP</b><p>Com duas pessoas ou mais, é quem mais ajudou: dano no chefe, cura nos amigos e golpe segurado. Morrer desconta.</p></div><div><b>Esmeraldas</b><p>Na vitória em grupo, os três primeiros ganham de ${btPaga("minecraft:wither")} nos chefes mais difíceis a ${btPaga("minecraft:warden")} nos mais fáceis. O valor de cada um está em <a href="${url.cat("chefes")}">Chefes</a>.</p></div></div><div id="bt-l">${btEspera("Buscando as batalhas...")}</div>`}
+ return btTopo("Batalhas","Toda luta com os chefes grandes, ganha ou perdida, com o que cada um fez.",[[url.cat("chefes"),"Chefes"],[null,"Batalhas"]])+`<div class="q-como"><div><b>O que conta</b><p>Dano, cura, distância, golpe segurado e mortes de cada um. No fim da luta sai um resumo no chat, com o link pra página dela.</p></div><div><b>MVP</b><p>Com duas pessoas ou mais, é quem mais ajudou: dano no chefe, cura nos amigos e golpe segurado. Morrer desconta.</p></div><div><b>Esmeraldas</b><p>Na vitória em grupo, os três primeiros ganham de ${btPaga("minecraft:wither")} nos chefes mais difíceis a ${btPaga("alexsmobs:farseer")} nos mais fáceis. O valor de cada um está em <a href="${url.cat("chefes")}">Chefes</a>.</p></div></div><div id="bt-l">${btEspera("Buscando as batalhas...")}</div>`}
 function pBatalha(id){
  return btTopo("Batalha","O que cada um fez nessa luta.",[[url.cat("chefes"),"Chefes"],[BASE+"batalhas","Batalhas"],[null,"Batalha"]]).replace('class="titulo','id="bt-t" class="titulo')+`<div id="bt-u" data-id="${esc(id)}">${btEspera("Buscando a batalha...")}</div>`}
 
@@ -62,7 +63,7 @@ function btDetalhe(b){
 
 function ligaBatalhas(){
  const l=$("#bt-l"),u=$("#bt-u");
- if(l)btPega(BT_URL+`.json?orderBy=%22%24key%22&limitToLast=${BT_MAX}`).then(d=>{BT.l=Object.values(d||{}).map(btLe).filter(Boolean).sort((a,b)=>b.em-a.em);if(l.isConnected)btDesenha(true)}).catch(()=>{if(l.isConnected)l.innerHTML=btErro("Não deu pra buscar as batalhas.","Confere a internet e recarrega a página.")});
+ if(l)btPega(BT_URL+`.json?orderBy=%22%24key%22&limitToLast=${BT_MAX}`).then(d=>{BT.l=Object.values(d||{}).map(btLe).filter(b=>b&&b.chefe!=="minecraft:warden").sort((a,b)=>b.em-a.em);if(l.isConnected)btDesenha(true)}).catch(()=>{if(l.isConnected)l.innerHTML=btErro("Não deu pra buscar as batalhas.","Confere a internet e recarrega a página.")});
  if(!u)return;
  /* quem clica no link do chat pode chegar antes da luta: tenta por um minuto */
  const id=u.dataset.id;if(!/^[a-z0-9]{6,14}$/.test(id)){u.innerHTML=btErro("Essa batalha não existe.",`Veja <a href="${BASE}batalhas">todas as batalhas</a>.`);return}
