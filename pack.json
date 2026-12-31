@@ -1,21 +1,53 @@
 {
- "versao": "1.160.0",
+ "versao": "1.170.0",
  "data": "2026-12-31",
- "arquivo": "Distant-Horizons-Arturo-1.160.0.mrpack",
- "tamanho": 46546414,
- "mods": 265,
+ "arquivo": "Distant-Horizons-Arturo-1.170.0.mrpack",
+ "tamanho": 46827067,
+ "mods": 266,
  "mb": 651,
  "mudancas": [
-  "fix: todo golpe de arma conta inteiro; antes, golpe rápido demais ou dado junto com o de um amigo no mesmo monstro sumia ou era cortado",
-  "fix: o dano guardado da Marca Mortal do Ninja não é mais cortado quando estoura logo depois de um golpe",
-  "feat: Ladino e Ninja reequilibrados pra isso: adaga e foice batem a 75% por golpe, lâmina de pulso a 80%, e o Retalhar soma 6% de dano por acerto em vez de 10%. No total, os dois ficam mais fortes que antes contra monstros",
-  "feat: o painel da direita do inventário, com vida, armadura e efeitos, agora minimiza: clique nas setinhas no canto dele",
-  "fix: Shift e clique no livro de receitas agora fixa ele aberto de verdade",
-  "fix: as animações do Juarez ficaram fluidas, sem travadinha: um movimento passa pro outro sem parar, e a cabeça vira de leve",
-  "fix: Página Perdida: cada lugar (cripta, cidade, mina ou ruína) dá no máximo 1 pra cada pessoa; antes, uma cripta só rendia o Grimório inteiro",
-  "fix: Página Perdida custa 300 esmeraldas na vitrine da loja, em vez de 800"
+  "feat: aperfeicoamentos em comandos",
+  "feat: a chegada do Abismo agora tem um waystone, já na lista de todo mundo com o nome Abismo",
+  "feat: Impostor todo animado: quem é pego é enrolado num fio de gosma e vira casulo, o impostor pula no duto e sai do outro lado, e porta, alavanca, reunião e expulsão também têm cena",
+  "feat: nova opção no mapa (tecla Y, configurações de waypoint, Jogadores só com zoom): o nome dos amigos no mundo só aparece enquanto você segura Z",
+  "fix: no Impostor o mapa não mostra mais onde está cada um, nem o nome atrás da parede",
+  "fix: a tela não mostra mais vida cheia quando você tomou dano e o equipamento mudou no mesmo instante",
+  "fix: o Golem de Pedra-negra agora solta 1 Netherite Scrap e 3 a 5 diamantes, com um equipamento por luta em vez de dois, e os golens pequenos só soltam Blackstone",
+  "style: o chat mostra o que você recebeu na troca em lista, um item por linha e com as pilhas iguais somadas",
+  "feat: as mesmas pessoas em todos os lugares: quem está na balada, no cassino, no mercado e no fliperama anda entre os quatro, uma em cada lugar por vez",
+  "feat: a memória vai junto: bateu em alguém no mercado, ela continua brava no cassino; quem ficou com você na balada reconhece você no fliperama",
+  "feat: quem viu você ganhar na roleta, levar a peça da vitrine ou bater recorde conta pros outros em outro lugar",
+  "feat: eles se chamam pra sair (\"bora pra balada?\") e vão mesmo, pela porta; na balada, a visita conta do lugar dela",
+  "feat: 299 conversas novas entre eles, mais 32 de roda na balada e 41 no fliperama, de quem joga, come ou descansa lado a lado",
+  "feat: conquista nova: Eu conheço você!",
+  "fix: sete pessoas tinham o nome repetido e mudaram de nome",
+  "fix: Shift + botão direito com a Última Brasa volta a abrir o portal entre Overworld e Nether, em vez de lançar a habilidade da espada; com fenda aberta, crava e explode",
+  "feat: o Grimório de Netheria agora leva até 5 habilidades, em vez de 4. O livro comum de cada classe continua com 4",
+  "style: menu inicial e menu do Esc maiores quando sobra espaço na tela, com letras e links maiores também",
+  "feat: a rolada (R) agora rola de verdade: mergulha, passa por cima do ombro e levanta andando, pra frente, pro lado ou de costas, com poeira da cor do chão",
+  "feat: em primeira pessoa, a câmera abaixa junto com a rolada; com View Bobbing desligado ela não mexe",
+  "fix: a rolada não anda mais quase metade do caminho num instante; a distância é a mesma, com o movimento repartido pela rolada inteira",
+  "fix: tomar dano sem empurrão no meio da rolada não para mais você no lugar",
+  "feat: todo chefe do Netheria machuca invocação e pet por perto, 12% da vida de cada um a cada 2 segundos",
+  "feat: no Ignar, invocação tira metade do dano e gelo tira 70% do normal, porque ele é de fogo",
+  "fix: todo escudo agora pega qualidade na reforja, como os de ferro, diamante e netherite; antes só o de madeira e o Casco do Colosso pegavam",
+  "feat: pódio Os Mais Ricos na parede do cofre do mercado, com o rosto e o saldo das três pessoas com mais esmeraldas no banco, até de quem está fora do server",
+  "feat: /ricos mostra só pra você o pódio, o seu lugar e quanto falta pra subir"
  ],
  "anteriores": [
+  {
+   "versao": "1.160.0",
+   "mudancas": [
+    "fix: todo golpe de arma conta inteiro; antes, golpe rápido demais ou dado junto com o de um amigo no mesmo monstro sumia ou era cortado",
+    "fix: o dano guardado da Marca Mortal do Ninja não é mais cortado quando estoura logo depois de um golpe",
+    "feat: Ladino e Ninja reequilibrados pra isso: adaga e foice batem a 75% por golpe, lâmina de pulso a 80%, e o Retalhar soma 6% de dano por acerto em vez de 10%. No total, os dois ficam mais fortes que antes contra monstros",
+    "feat: o painel da direita do inventário, com vida, armadura e efeitos, agora minimiza: clique nas setinhas no canto dele",
+    "fix: Shift e clique no livro de receitas agora fixa ele aberto de verdade",
+    "fix: as animações do Juarez ficaram fluidas, sem travadinha: um movimento passa pro outro sem parar, e a cabeça vira de leve",
+    "fix: Página Perdida: cada lugar (cripta, cidade, mina ou ruína) dá no máximo 1 pra cada pessoa; antes, uma cripta só rendia o Grimório inteiro",
+    "fix: Página Perdida custa 300 esmeraldas na vitrine da loja, em vez de 800"
+   ]
+  },
   {
    "versao": "1.156.0",
    "mudancas": [
@@ -211,16 +243,6 @@
     "feat: trombeta e tapete vermelho pra quem chega de coroa no mercado, no cassino e na balada, e dois guardas no mercado",
     "feat: Golpe de Estado. Uma vez por reinado, desafie o rei no /coroa: se ele perder no coliseu, a coroa fica torta até o fim do reinado",
     "fix: no K, as habilidades agora aparecem na direita em qualquer tamanho de tela. Antes, com a interface grande ou a janela pequena, esse painel sumia"
-   ]
-  },
-  {
-   "versao": "1.129.0",
-   "mudancas": [
-    "feat: a balada ganhou luz de verdade. Dentro ficou mais escuro, e cada neon, refletor e luminária joga a própria cor no chão e nas paredes",
-    "feat: na rua da balada, os postes, as vitrines e o letreiro iluminam a calçada e aparecem refletidos no asfalto",
-    "feat: a taverna da /loja abriu. A Vó Zilda, no andar de cima, mexe a panela, prova e serve nove bebidas, e você só paga ao pegar o copo no balcão",
-    "feat: dá pra sentar em qualquer sofá, cadeira e banqueta da /loja. Botão direito senta, agachar levanta",
-    "fix: o corrimão da /loja não tem mais vão entre os postes"
    ]
   }
  ]
