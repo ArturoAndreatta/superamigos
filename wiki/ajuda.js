@@ -130,7 +130,15 @@ const COMANDOS=[
 ["/ferreiro","Leva ao ferreiro do mercado: derreta armadura, arma e ferramenta e receba parte do material. /loja sair traz de volta.","explorar-41"],
 ["/selaria","Leva à selaria do mercado: prove e compre skin, chapéu, roupa, olhos e rastro pra suas montarias. As 3 raras trocam junto com a vitrine da loja. /loja sair traz de volta.","explorar-42"],
 ["/coroa","Abre a disputa pela coroa do server: dê seu lance, veja o que ela dá, desafie quem usa agora num Golpe de Estado e, com a coroa, escolha quem pode vir falar com você.","explorar-44"],
-["/terreno","Protege uma área sua no Overworld e outra no Nether, marcada numa vista por cima, e escolhe o que cada pessoa pode fazer nela.","explorar-45"],
+["/terreno","Protege uma área sua no Overworld e outra no Nether, marcada numa vista por cima, e escolhe o que cada pessoa pode fazer nela. Em Melhorias, esmeraldas compram tamanho, visual, moradores e festa. /terreno recado deixa um recado na casa em que você está.","explorar-45"],
+["/mordomo","Abre a despensa do seu mordomo: pedir item dos baús, marcar baús e ver o diário dele. Dentro do seu terreno, depois de contratar.","explorar-73"],
+["/cozinheira","Abre o cardápio da sua cozinheira: escolher os pratos que ela mantém prontos, ver o que falta e o diário dela. Dentro do seu terreno, depois de contratar.","explorar-74"],
+["/lavrador","Abre a roça do seu lavrador: quantas plantas estão prontas, quais ele pode colher e o diário dele. Dentro do seu terreno, depois de contratar.","explorar-75"],
+["/barman","Abre o cardápio do bar da casa: pedir bebida e, se o terreno é seu, escolher o que a visita bebe e ver o diário dele. Vale pra quem pode entrar no terreno.","explorar-76"],
+["/tratador","Abre o curral: até quantos de cada bicho criar, lã, ovo, leite e o diário dele. Dentro do seu terreno, depois de contratar.","explorar-77"],
+["/forja","Abre a forja da casa: pedir o conserto de uma peça do baú, ligar o conserto sozinho e ver o diário do ferreiro. Dentro do seu terreno, depois de contratar.","explorar-78"],
+["/correio","Abre o correio: mandar itens dos seus baús pro baú de um amigo. /correio aqui, olhando pra um baú do seu terreno, escolhe onde as encomendas chegam; /correio parar deixa de receber.","explorar-79"],
+["/jardineiro","Abre o jardineiro: ligar ou desligar tochas, flores e o corte do mato no seu terreno.","explorar-80"],
 ["/banco","Abre seu cofre: deposite, saque, transfira pros amigos, cobre e veja o extrato.","explorar-46"],
 ["/trocar","Troca itens e esmeraldas do banco com um amigo, de qualquer distância. Sem nome, mostra quem está no server.","explorar-60"],
 ["/ricos","Mostra as três pessoas com mais esmeraldas no banco, o seu lugar e quanto falta pra subir. Só você vê.","explorar-70"],
@@ -167,6 +175,7 @@ const COMANDOS=[
 ["/fliperama quiz","Vai pro fliperama e já entra na fila do Quiz.","explorar-57"],
 ["/fliperama tema","Na fila do Quiz, escolhe o tema das perguntas.","explorar-57"],
 ["/fliperama impostor","Vai pro fliperama e já entra na fila do Impostor.","explorar-64"],
+["/fliperama ludo","Vai pro fliperama e já entra na fila do Ludo.","explorar-71"],
 ["/fliperama kart","Vai pro fliperama e já entra na fila do Kart.","explorar-58"],
 ["/fliperama sozinho corrida","Escolhe uma pista e corre sozinho, de graça, contra o relógio. Também vale com parkour.","explorar-55"],
 ["/fliperama pista","Na fila da Corrida ou do Parkour, abre a escolha de pista.","explorar-55"],
@@ -238,7 +247,7 @@ const LJ_P=[
 ["Passaram o meu lance no leilão. Perdi as esmeraldas?",`Não. Elas voltam inteiras: aba <b>Vitrine</b>, ${tela("Guardado pra você")}, botão <b>Retirar</b>. Deixe espaço no inventário, porque elas vêm em bloco.`],
 ["Não consegui entrar no mercado.","Não dá pra ir no meio de um combate, de uma luta na arena ou de dentro do cassino. Espere acabar e tente de novo."]];
 const LJ_S=[
-["lj-ideia","Entenda em 1 minuto","minecraft:emerald",()=>`<ol class="lj-ideia">${[["minecraft:chest","1. Junte","Peixe, carne, colheita, minério, drop de mob, bloco. A loja compra 145 itens."],["minecraft:emerald","2. Venda","Ela paga em esmeralda, na hora. O item vai pra prateleira."],["minecraft:clock","3. Espere","Cada jogador tem um limite de venda. Acabou o seu? Ele sobe de novo com o tempo."],["minecraft:bricks","4. Compre","Leve bloco, material ou raridade. O que outro jogador vendeu também está lá."]].map(([i,t,x])=>`<li>${ic(i,36)}<b>${t}</b><p>${x}</p></li>`).join("")}</ol>`],
+["lj-ideia","Entenda em 1 minuto","minecraft:emerald",()=>`<ol class="lj-ideia">${[["minecraft:chest","1. Junte","Peixe, carne, colheita, minério, drop de mob, bloco. A loja compra 149 itens."],["minecraft:emerald","2. Venda","Ela paga em esmeralda, na hora. O item vai pra prateleira."],["minecraft:clock","3. Espere","Cada jogador tem um limite de venda. Acabou o seu? Ele sobe de novo com o tempo."],["minecraft:bricks","4. Compre","Leve bloco, material ou raridade. O que outro jogador vendeu também está lá."]].map(([i,t,x])=>`<li>${ic(i,36)}<b>${t}</b><p>${x}</p></li>`).join("")}</ol>`],
 ["lj-vender","Como vender","minecraft:iron_ingot",()=>listaL(["Digite <kbd>/loja</kbd> no chat. Você aparece dentro do mercado.","Clique em qualquer vendedor e depois na aba <b>Vender</b>. Ela mostra tudo que a loja compra, com o que você tem no inventário primeiro.","Clique no item. A lista mostra quanto você recebe por 64.","Escolha quantos com <b>-</b> e <b>+</b>. Clique no número entre eles pra pôr o máximo.","Clique em <b>Vender</b>. As esmeraldas caem na sua conta do <kbd>/banco</kbd>."],"ol")+`<p class="nota-r">A loja só olha o seu inventário. O que está na mochila ou no baú não conta: tire antes.</p>`],
 ["lj-limite","Quanto dá pra vender","minecraft:clock",()=>`<p>Cada jogador tem o <b>seu</b> limite de venda. Se um amigo vender muito, o seu continua igual.</p>
  <div class="q-como"><div><b>Começa em 60</b><p>Na primeira vez que entra no server, você já pode vender 60 esmeraldas em itens.</p></div><div><b>Sobe 20 por vez</b><p>A cada 2h20 de jogo ele sobe 20. Vale até com você offline, desde que alguém esteja jogando.</p></div><div><b>Junta até 200</b><p>Não vendeu? Vai acumulando. Em 200 ele para de subir, até você vender de novo.</p></div></div>

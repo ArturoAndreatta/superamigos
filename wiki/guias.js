@@ -219,8 +219,11 @@ const MODX={
 "wither":["bicho","A luta refeita contra o Wither, e dois encantamentos."],
 "zz_montanha":["bicho","Feito pro pack: a Montanha da Tormenta, a Águia-rainha e a águia de montaria."],
 "zz_selva":["bicho","Feito pro pack: a Selva do Rei, o Rei Musgo e o gorila de montaria."],
+"zz_jarl":["bicho","Feito pro pack: a geleira do Jarl Quebra-Gelo, o Porrete e o Coração de Gelo."],
+"zz_enxame":["bicho","Feito pro pack: a colmeia da Rainha do Enxame, o Ferrão Real e a vespa de montaria."],
 "zz_ignar":["bicho","Feito pro pack: Ignar, o chefe de fogo do Nether, com a Armadura do Forjador e a Última Brasa."],
 "zz_abismo":["bicho","Feito pro pack: o Abismo, com ruínas, Colosso e armas de Ressonita, e o Warden Primordial."],
+"varas":["bicho","Feito pro pack: a Vara de Magma, que pesca na lava do Nether e tira o peixe já assado, os três peixes de lá, e a Vara de Três Linhas, que joga três boias de uma vez."],
 "navios":["mundo","Feito pro pack: jangada, saveiro e galeão pra navegar, pescar e enfrentar piratas, Kraken e outros bichos do mar. Tem também uma ilha pirata."],
 "terralith":["mundo","Quase cem biomas novos no mundo normal, feitos só com blocos do Minecraft."],
 "nullscape":["mundo","Um End novo, com relevo alto e biomas próprios."],
@@ -273,7 +276,7 @@ function conteudoMod(ns){const q=o=>Object.keys(o).filter(i=>i.startsWith(ns+":"
 function cartaoMod(ns,c,m){return`<article class="g-card"><a class="g-topo" href="${url.mod(ns)}">${icDe({t:"mod",id:ns},40)}<span><b>${esc(modDe(ns))}</b></span></a>${m[1]?`<p class="g-p">${esc(m[1])}</p>`:""}${gEtiqs(c.map(x=>gEtiq(plural(...x))))}</article>`}
 
 /* ---------------------------------------------------------------- chefes: página própria, separados por como aparecem */
-const GCH=[["ritual","Chefes que você chama ou procura","Os maiores do pack. A maioria só vem com altar, ritual ou se você for até a casa dele.",["zz_abismo:warden","zz_ignar:ignar","zz_selva:rei","zz_montanha:roc","navios:kraken","minecraft:wither","adventurez:void_shadow","adventurez:the_eye","adventurez:blackstone_golem","minecraft:ender_dragon","graveyard:lich","alexsmobs:void_worm","alexsmobs:farseer","alexsmobs:warped_mosco","friendsandfoes:wildfire","minecraft:elder_guardian"]],
+const GCH=[["ritual","Chefes que você chama ou procura","Os maiores do pack. A maioria só vem com altar, ritual ou se você for até a casa dele.",["zz_abismo:warden","zz_ignar:ignar","zz_selva:rei","zz_enxame:rainha","zz_jarl:jarl","zz_montanha:roc","navios:kraken","minecraft:wither","adventurez:void_shadow","adventurez:the_eye","adventurez:blackstone_golem","minecraft:ender_dragon","graveyard:lich","alexsmobs:void_worm","alexsmobs:farseer","alexsmobs:warped_mosco","friendsandfoes:wildfire","minecraft:elder_guardian"]],
 ["mutante","Mutantes","Versões gigantes de zumbi, esqueleto, creeper e enderman. Fuja se estiver sem armadura boa.",["mutantmonsters:mutant_zombie","mutantmonsters:mutant_skeleton","mutantmonsters:mutant_creeper","mutantmonsters:mutant_enderman"]],
 ["mini","Chefes menores","Não precisam de altar nem de ritual: cada um aparece no seu canto do mundo.",["adventurez:piglin_beast","adventurez:summoner","adventurez:blaze_guardian","adventurez:necromancer","adventurez:soul_reaper","adventurez:amethyst_golem","adventurez:desert_rhino","adventurez:terracotta_golem","adventurez:shaman","navios:capitao_pirata","navios:megalodonte"]]];
 function pChefes(){

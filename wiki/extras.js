@@ -28,6 +28,16 @@ const semente=(nome,visual)=>[["É só visual",`cobre a armadura com ${visual}. 
  ["Pra tirar","é de graça na mesma tela, mas a semente não volta."],
  ["Sorteio",`o Mercador traz uma semente só por visita, entre Geada, Brasa e Breu.`]];
 const FAZ_X={
+"varas:vara_de_magma":[["Na lava do Nether","jogue a boia na lava e espere a mordida. Só vêm os três peixes de lá, quartzo, creme de magma e vara de blaze. Fora do Nether a lava não funciona."],
+ ["Na água","pesca o mesmo que a vara comum, com o peixe já assado. Baiacu e peixe tropical vêm crus."],
+ ["Encantar","aceita Lure, Luck of the Sea, Unbreaking e Mending, e a reforja. Com Lure II ou III o peixe da lava também escapa às vezes."],
+ ["Consertar","com linha na bigorna. São 128 usos, e ela não queima se cair na lava."]],
+"varas:vara_de_tres_linhas":[["As três boias","saem juntas, e cada uma tem a própria mordida. A do meio traz peixe, tesouro e XP. As dos lados só trazem peixe."],
+ ["Puxar","o peixe das boias dos lados fica preso, com a água respingando, até você puxar. A puxada traz tudo e gasta 1 uso."],
+ ["Quanto rende","cerca do dobro de peixes da vara comum em 1 hora com Lure III. Tesouro e XP ficam iguais."],
+ ["Quando só a do meio funciona","depois de 1 hora pescando no mesmo lugar, ou em /afk. Ande mais de 3 blocos e lance de novo."],
+ ["Encantar","aceita Lure, Luck of the Sea, Unbreaking e Mending, e a reforja. Com Lure II ou III o peixe dos lados também escapa às vezes."],
+ ["Consertar","com linha na bigorna. São 192 usos."]],
 "zz_abismo:ressonita":[["Armadura viva","vista a armadura, segure a Ressonita e clique com o botão direito. A tela mostra o estilo em você antes de pagar. É só visual, não dá bônus."],
  ["Quanto custa","capacete 20, peitoral 32, calça 28 e bota 16. O corpo todo dá 96. Trocar de estilo paga de novo."],["Pra tirar","é de graça, mas a Ressonita não volta."]],
 "zz_abismo:semente_geada":semente("Geada","cristais azuis de gelo"),
@@ -41,6 +51,9 @@ const FOTOS_X={"zz_abismo:semente_geada":["geada"],"zz_abismo:semente_brasa":["b
 /* De onde vem o que não tem receita, saque nem vendedor na lista */
 const FALTA_MOD=m=>`Não dá pra conseguir aqui: a receita usa material do ${m}, que não está no pack.`;
 const FONTE_X={
+"varas:sardinha_brasa":"Pesque na lava do Nether com a Vara de Magma: 6 em cada 10 peixes. A /loja também vende, quando tem na prateleira.",
+"varas:linguado_basalto":"Pesque na lava do Nether com a Vara de Magma: 3 em cada 10 peixes. A /loja também vende, quando tem na prateleira.",
+"varas:enguia_magma":"Pesque na lava do Nether com a Vara de Magma: 1 em cada 10 peixes. A /loja também vende, quando tem na prateleira.",
 "archers:crystal_longbow":FALTA_MOD("BetterEnd"),"archers:crystal_shortbow":FALTA_MOD("BetterEnd"),"wizards:staff_crystal_arcane":FALTA_MOD("BetterEnd"),"wizards:staff_smaragdant_frost":FALTA_MOD("BetterEnd"),"wizards:staff_ruby_fire":FALTA_MOD("BetterNether"),
 "navios:navio_pirata":"Roube o navio dos piratas em Porto Caveira e guarde ele com o machado.",
 "minecraft:cinnabar":"Faixas de pedra vermelha nas Sulfur Caves, no subsolo. Quebre com picareta.",
@@ -52,6 +65,15 @@ const FONTE_X={
 /* Pra que serve, em uma frase. Item com texto no data.json não passa por aqui. */
 const DESC_X={};
 const poe=(t,s)=>{for(const l of s.trim().split("\n")){const k=l.indexOf("=");DESC_X[t+":"+l.slice(0,k)]=l.slice(k+1)}};
+poe("zz_enxame",`ferrao_real=Adaga da Rainha do Enxame. Cada golpe deixa uma dose de veneno no alvo, e a quinta estoura e tira 6 a mais. Conserta com favo de mel na bigorna.
+ovo_vespa=Ponha no chão e nasce uma vespa sua, pronta pra montar e voar. Uma em cada dez é Ancestral.`);
+poe("zz_jarl",`porrete=Martelo de duas mãos do Jarl. Levanta pilares de gelo que rasgam o chão, e dá pra bater neles, comer ou subir em cima.
+coracao=No inventário, congela a água embaixo de você, da montaria e do barco. Botão direito liga e desliga.`);
+poe("varas",`vara_de_magma=Vara que pesca na lava do Nether. Na água, tira o peixe já assado.
+vara_de_tres_linhas=Vara com três boias, que traz até três peixes por puxada.
+sardinha_brasa=Peixe da lava do Nether, que já vem assado. Enche 2 coxinhas e meia. É o mais comum dos três.
+linguado_basalto=Peixe da lava do Nether, que já vem assado. Enche 3 coxinhas.
+enguia_magma=Peixe da lava do Nether, que já vem assado. Enche 4 coxinhas. É a mais rara dos três.`);
 poe("zz_abismo",`tronco=Tronco das árvores gigantes do Abismo. Bloco de construção.
 tabua=Tábua feita do tronco do Abismo. Bloco de construção.
 cristal_ciano=Cristal azul que ilumina, dos grupos de cristais do Abismo. Bloco de enfeite.
