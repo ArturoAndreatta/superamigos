@@ -145,7 +145,7 @@ function montaIndice(){
  for(const[id,v]of Object.entries(X.biomas))add("bioma",id,v.n,v.e,"bioma "+DIMN[v.d],2);
  for(const[id,v]of Object.entries(X.encantos))add("encanto",id,v.n,v.e,"encantamento "+v.x,3);
  for(const m of Object.values(MEC))if(!moraEm(m.id))add("mecanica",m.id,m.t,"",m.capN+" "+puro(m.x+" "+m.como+" "+m.aviso),4);
- for(const[k,c]of Object.entries(CATS))add("cat",k,c.t,"",k==="villagers"?"aldeao aldeoes villager profissao troca trocas":k==="classes"?"classe habilidade habilidades livro":k==="ferramentasarv"?"arvore habilidade minerador lenhador escavador fazendeiro picareta machado pa enxada "+(D.skills.tools||[]).flatMap(t=>Object.values(t.nos).map(n=>n.n)).join(" "):k==="comparador"?"comparar armadura conjunto set":k==="qualidades"?"qualidade raridade tier tiered reforja reforge comum incomum raro epico legendario unico common uncommon rare epic legendary unique":"categoria lista",["comparador","qualidades","villagers","classes"].includes(k)?4.5:3);
+ for(const[k,c]of Object.entries(CATS))add("cat",k,c.t,"",k==="villagers"?"aldeao aldeoes villager profissao troca trocas":k==="classes"?"classe habilidade habilidades livro":k==="ferramentasarv"?"arvore habilidade minerador lenhador escavador fazendeiro reparador picareta machado pa enxada bigorna martelo consertar conserto "+(D.skills.tools||[]).flatMap(t=>Object.values(t.nos).map(n=>n.n)).join(" "):k==="comparador"?"comparar armadura conjunto set":k==="qualidades"?"qualidade raridade tier tiered reforja reforge comum incomum raro epico legendario unico common uncommon rare epic legendary unique":"categoria lista",["comparador","qualidades","villagers","classes"].includes(k)?4.5:3);
  for(const c of Object.keys(CLASSE))add("classe",c,SKN[c],"","classe class livro feiticos habilidade habilidades skill "+c+" "+CLASSE[c][2]+" "+habs(c).map(h=>h.n+" "+h.e).join(" "),4.5);
  for(const c of Object.keys(CLASSE))for(const h of habs(c))add("habilidade",c+"#"+h.i.split(":")[1],h.n,h.e,"habilidade feitico skill "+SKN[c],3);
  for(const n of Object.keys(TRAB))add("villager",slug(n),n,"","villager aldeao profissao troca trocas vende compra "+(TRAB[n][0]?nomeItem(TRAB[n][0]):""),3.5);
@@ -594,7 +594,7 @@ function pInicio(){
 function pNada(){return`<div class="nada-pag"><h1>Essa página não existe</h1><p>Pode ser que o nome tenha mudado ou que isso não esteja no pack. Tente a busca lá em cima.</p><a class="botao" href="${BASE}">Voltar pro começo</a></div>`}
 
 /* ---------------------------------------------------------------- armaduras: dados de cada conjunto e o comparador */
-const PECA=["Cabeça","Peito","Pernas","Pés"],CLASSES=["Guerreiro","Paladino","Ladino","Arqueiro","Mago","Sacerdote"];
+const PECA=["Cabeça","Peito","Pernas","Pés"],CLASSES=["Guerreiro","Paladino","Ladino","Arqueiro","Mago","Sacerdote","Enxofre","Engenheiro","Guardião","Monge","Ninja","Tritão","Mutante"];
 const ARM={};
 function armadura(k){
  if(ARM[k])return ARM[k];const ps=W.cj[k],h=ps.filter(Boolean),a=ARMADURAS[k],jogo=D.jogo[h[0]],tot={};let classe=a&&a[1]||"",ef=a?a[2].slice():[];

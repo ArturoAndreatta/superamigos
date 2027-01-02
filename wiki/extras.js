@@ -28,6 +28,7 @@ const semente=(nome,visual)=>[["É só visual",`cobre a armadura com ${visual}. 
  ["Pra tirar","é de graça na mesma tela, mas a semente não volta."],
  ["Sorteio",`o Mercador traz uma semente só por visita, entre Geada, Brasa e Breu.`]];
 const FAZ_X={
+"ferramentas:martelo_de_reparador":[["Abra as habilidades","no K, aba Armas e Ferramentas, Reparador. A Martelada fica logo no começo da árvore e o Mutirão mais em cima. Você sobe consertando na bigorna."],["Fique fora de luta","por 10 segundos, sem bater nem apanhar, e leve o material das peças e alguns níveis de XP. Com o martelo na mão, V usa a Martelada e Shift + V o Mutirão."]],
 "varas:vara_de_magma":[["Na lava do Nether","jogue a boia na lava e espere a mordida. Só vêm os três peixes de lá, quartzo, creme de magma e vara de blaze. Fora do Nether a lava não funciona."],
  ["Na água","pesca o mesmo que a vara comum, com o peixe já assado. Baiacu e peixe tropical vêm crus."],
  ["Encantar","aceita Lure, Luck of the Sea, Unbreaking e Mending, e a reforja. Com Lure II ou III o peixe da lava também escapa às vezes."],
