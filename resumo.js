@@ -182,6 +182,7 @@ arvore:[
  [5,"minecraft:diamond_sword","Árvore pra cada arma","20 armas, cada uma com nível e 8 pontos só dela. Sobe a que está na sua mão quando você mata um monstro.","<kbd>K</kbd>, aba Armas e Ferramentas."],
  [6,"skill_tree_rpgs:orb_of_oblivion","Refazer","O [[skill_tree_rpgs:orb_of_oblivion]] devolve todos os pontos."],
  [8,"minecraft:book","Em português","A bandeira do Brasil, no canto da árvore, traduz tudo."],
+ [19,"rogues:diamond_double_axe","Machado quebra o set","Os dois machados racham a armadura do alvo, e contra outro jogador gastam o set dele. Com a árvore e o livro do Guerreiro, gastam o dobro.","<kbd>K</kbd>, aba Armas e Ferramentas."],
  ["h","Ferramentas"],
  [[10,11],"minecraft:iron_pickaxe","Árvore pra cada ferramenta","Picareta, machado, pá e enxada têm nível e 12 pontos só delas. Sobem trabalhando e não mudam nada na luta.","<kbd>K</kbd>, aba Armas e Ferramentas."],
  [[12,17],"minecraft:golden_pickaxe","Duas habilidades em cada","Só com a ferramenta na mão. A recarga aparece do lado da barra de itens.","<kbd>V</kbd> usa a primeira, <kbd>Shift</kbd> + <kbd>V</kbd> a segunda."],
@@ -189,7 +190,8 @@ arvore:[
  [14,"minecraft:diamond_axe","Lenhador","Derruba a mata em volta num golpe, desmonta casa de madeira e planta um bosque na hora."],
  [15,"minecraft:diamond_shovel","Escavador","Cava 3x3 pra qualquer lado, faz estrada correndo, deixa o terreno reto e garimpa na terra."],
  [16,"minecraft:diamond_hoe","Fazendeiro","Colhe 5x5 de uma vez, limpa folha e mato e faz uma roça pronta de 10x10."],
- [18,"minecraft:anvil","Reparador","Conserta gastando menos, reforça a peça e arruma o set da turma inteira. Sobe consertando na bigorna.","<kbd>V</kbd> e <kbd>Shift</kbd> + <kbd>V</kbd> com o [[ferramentas:martelo_de_reparador]] na mão."],
+ [18,"minecraft:anvil","Reparador","Conserta gastando menos, arruma o set da turma, derrete sucata e refaz o que o creeper explodiu. Sobe consertando na bigorna.","<kbd>V</kbd> e <kbd>Shift</kbd> + <kbd>V</kbd> com o [[ferramentas:martelo_de_reparador]] na mão."],
+ [20,"minecraft:brewing_stand","Alquimista","Poção que dura mais, uma só pro grupo inteiro e o que sobrou do efeito de volta no frasco. Sobe fazendo poção no suporte.","<kbd>V</kbd> e <kbd>Shift</kbd> + <kbd>V</kbd> com a [[ferramentas:frasqueira]] numa mão e a poção na outra."],
 ],
 encantar:[
  ["h","Encantar"],
